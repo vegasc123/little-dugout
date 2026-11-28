@@ -99,8 +99,8 @@ h2{margin:0;font-weight:400;font-size:20px;line-height:28px;color:var(--navy)}
 @keyframes deal{from{transform:translateY(40px) rotateY(80deg) rotate(-6deg);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.track,.hang,.slot{transition:none}.slot.swing .hang{animation:none}}
 #products{position:relative}
-#products h2.big{font:900 italic clamp(34px,6vw,56px)/.95 var(--display);text-transform:uppercase;letter-spacing:.01em;color:var(--navy)}
-#products .kicker{margin:10px 0 0;color:var(--muted);font-size:14px}
+h2.big{font:900 italic clamp(34px,6vw,56px)/.95 var(--display);text-transform:uppercase;letter-spacing:.01em;color:var(--navy)}
+.kicker{margin:10px 0 0;color:var(--muted);font-size:14px}
 .cards{display:flex;flex-wrap:wrap;justify-content:center;gap:40px 28px;margin-top:36px}
 .pcard{flex:0 1 320px;min-width:0;display:flex;flex-direction:column;gap:14px}
 .pc{perspective:1200px;aspect-ratio:5/7}
@@ -247,18 +247,10 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
   </div>
 </section>
 
-<section class="showroom" id="products">
-  <div class="wrap block">
-    <h2 class="big" data-i18n="cardsTitle"></h2>
-    <p class="kicker" data-i18n="cardsKicker"></p>
-    <div class="rack" id="rack" tabindex="0" role="region" aria-roledescription="carousel" data-i18n-aria="cardsTitle">
-      <div class="floor"></div><div class="post l"></div><div class="post r"></div><div class="rail"></div>
-      <div class="track" id="track"></div>
-      <button class="rbtn prev" id="rPrev" type="button" data-i18n-aria="prevPiece"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <button class="rbtn next" id="rNext" type="button" data-i18n-aria="nextPiece"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
-    </div>
-    <div class="htag" id="htag" aria-live="polite"></div>
-  </div>
+<section class="wrap block" id="products">
+  <h2 class="big" data-i18n="cardsTitle"></h2>
+  <p class="kicker" data-i18n="cardsKicker"></p>
+  <div class="cards" id="grid"></div>
 </section>
 <dialog class="dlg" id="cardDlg"><button class="dlg-x" id="dlgX" type="button" data-i18n-aria="closeCard">&times;</button><div id="dlgCard"></div></dialog>
 
@@ -323,6 +315,20 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
       </div>
       <p class="note" data-i18n="previewNote"></p>
     </div>
+  </div>
+</section>
+
+<section class="showroom" id="showroom">
+  <div class="wrap block">
+    <h2 class="big" data-i18n="roomTitle"></h2>
+    <p class="kicker" data-i18n="roomKicker"></p>
+    <div class="rack" id="rack" tabindex="0" role="region" aria-roledescription="carousel" data-i18n-aria="roomTitle">
+      <div class="floor"></div><div class="post l"></div><div class="post r"></div><div class="rail"></div>
+      <div class="track" id="track"></div>
+      <button class="rbtn prev" id="rPrev" type="button" data-i18n-aria="prevPiece"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="rbtn next" id="rNext" type="button" data-i18n-aria="nextPiece"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="htag" id="htag" aria-live="polite"></div>
   </div>
 </section>
 
@@ -391,7 +397,7 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
       bar: 'Design your own · Made to order', navAria: 'Sections', navProducts: 'Products', navDesign: 'Design', navContact: 'Contact',
       bag: 'Bag', yourBag: 'Your bag', bagEmpty: 'Nothing in your bag yet.', subtotal: 'Subtotal', checkoutSoon: 'Checkout is coming soon.', bagClear: 'Empty bag', remove: 'Remove', less: 'One less', more1: 'One more',
       videoPh: '[Video: kids playing in the gear · goes here, muted]', eyebrow: 'Baseball for kids', headline: 'A jersey, a cap and a ball. You design them.', startDesign: 'Start designing',
-      cardsTitle: 'Meet the lineup', cardsKicker: 'Walk the rack. Open a piece to see its player card.', seeCard: 'See the card', prevPiece: 'Previous piece', nextPiece: 'Next piece', closeCard: 'Close card', pieceOf: function (i, n) { return 'Piece ' + i + ' of ' + n; }, flip: 'Flip card', from: 'From', scouting: 'Scouting report', stPrice: 'Price', stSizes: 'Sizes', stCustom: 'Custom', stMade: 'Made', madeTo: 'To order, one by one', series: 'Little Dugout · 2026 Series',
+      cardsTitle: 'Meet the lineup', cardsKicker: 'Three pieces, one team. Tap a card to flip it.', roomTitle: 'The showroom', roomKicker: 'Walk the rack. Open a piece to see its player card.', seeCard: 'See the card', prevPiece: 'Previous piece', nextPiece: 'Next piece', closeCard: 'Close card', pieceOf: function (i, n) { return 'Piece ' + i + ' of ' + n; }, flip: 'Flip card', from: 'From', scouting: 'Scouting report', stPrice: 'Price', stSizes: 'Sizes', stCustom: 'Custom', stMade: 'Made', madeTo: 'To order, one by one', series: 'Little Dugout · 2026 Series',
       roles: { jersey: 'Leadoff', cap: 'Cleanup', ball: 'Closer' }, customs: { jersey: 'Name, number and logo', cap: 'Your logo', ball: 'Engraved text or artwork' },
       threePieces: 'Three pieces', designLink: 'Design it', design: 'Design', product: 'Product',
       nameLabel: 'Name · back, up to 12 letters', numberLabel: 'Number · front and back', engraveLabel: 'Engraved text · up to 16 letters',
@@ -423,7 +429,7 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
       bar: 'Diseña la tuya · Hecho a pedido', navAria: 'Secciones', navProducts: 'Productos', navDesign: 'Diseñar', navContact: 'Contacto',
       bag: 'Bolsa', yourBag: 'Tu bolsa', bagEmpty: 'Todavía no has agregado nada.', subtotal: 'Subtotal', checkoutSoon: 'El pago estará disponible pronto.', bagClear: 'Vaciar bolsa', remove: 'Quitar', less: 'Uno menos', more1: 'Uno más',
       videoPh: '[Video: niños jugando con las piezas · va aquí, sin sonido]', eyebrow: 'Béisbol para niños', headline: 'Un jersey, una gorra y una pelota. Tú los diseñas.', startDesign: 'Empezar a diseñar',
-      cardsTitle: 'Conoce la alineación', cardsKicker: 'Recorre el perchero. Abre una pieza para ver su tarjeta de jugador.', seeCard: 'Ver la tarjeta', prevPiece: 'Pieza anterior', nextPiece: 'Pieza siguiente', closeCard: 'Cerrar tarjeta', pieceOf: function (i, n) { return 'Pieza ' + i + ' de ' + n; }, flip: 'Voltear tarjeta', from: 'Desde', scouting: 'Reporte del scout', stPrice: 'Precio', stSizes: 'Tallas', stCustom: 'Personaliza', stMade: 'Hecho', madeTo: 'A pedido, uno por uno', series: 'Little Dugout · Serie 2026',
+      cardsTitle: 'Conoce la alineación', cardsKicker: 'Tres piezas, un equipo. Toca una tarjeta para darle vuelta.', roomTitle: 'El showroom', roomKicker: 'Recorre el perchero. Abre una pieza para ver su tarjeta de jugador.', seeCard: 'Ver la tarjeta', prevPiece: 'Pieza anterior', nextPiece: 'Pieza siguiente', closeCard: 'Cerrar tarjeta', pieceOf: function (i, n) { return 'Pieza ' + i + ' de ' + n; }, flip: 'Voltear tarjeta', from: 'Desde', scouting: 'Reporte del scout', stPrice: 'Precio', stSizes: 'Tallas', stCustom: 'Personaliza', stMade: 'Hecho', madeTo: 'A pedido, uno por uno', series: 'Little Dugout · Serie 2026',
       roles: { jersey: 'Primer bate', cap: 'Cuarto bate', ball: 'Cerrador' }, customs: { jersey: 'Nombre, número y logo', cap: 'Tu logo', ball: 'Texto grabado o diseño' },
       threePieces: 'Tres piezas', designLink: 'Diseñar', design: 'Diseñar', product: 'Producto',
       nameLabel: 'Nombre · espalda, hasta 12 letras', numberLabel: 'Número · frente y espalda', engraveLabel: 'Texto grabado · hasta 16 letras',
@@ -528,6 +534,7 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
   var slots = [];
   function svg(inner) { return '<svg viewBox="0 0 340 440" aria-hidden="true">' + inner + '</svg>'; }
   function renderGrid() {
+    fill($('grid'), CAT.map(makeCard));
     var tr = $('track'); slots = [];
     fill(tr, CAT.map(function (p, i) {
       var sl = el('div', 'slot'), h = el('div', 'hang'), im = el('img');
