@@ -50,6 +50,54 @@ h2{margin:0;font-weight:400;font-size:20px;line-height:28px;color:var(--navy)}
   .userlogo,.ov.mv{cursor:move}
 }
 /* ---- Product player cards ---- */
+/* ---- Showroom: the pieces hang on a rack and slide along the rail ---- */
+.showroom{background:linear-gradient(#fbf7ee,#f3ecdc);border-top:1px solid var(--line);overflow:hidden}
+.showroom .wrap{position:relative}
+.showroom .block{padding-block:56px 64px}
+.rack{--sw:min(340px,68vw);position:relative;margin-top:28px;height:calc(var(--sw) * 1.02 + 30px);outline:none;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.rack:focus-visible{outline:2px solid var(--navy);outline-offset:6px;border-radius:8px}
+.rack::before{content:"";position:absolute;left:50%;top:calc(var(--sw) * .3);width:min(620px,90vw);height:min(620px,90vw);transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0));pointer-events:none}
+.rail{position:absolute;left:-40px;right:-40px;top:calc(var(--sw) * .0364 - 6px);height:12px;border-radius:6px;background:linear-gradient(#f4f6f9,#aeb6c2 45%,#7d8696 60%,#d9dee5);box-shadow:0 3px 6px rgba(17,28,51,.25);z-index:1}
+.post{position:absolute;top:calc(var(--sw) * .0364 - 14px);width:14px;height:calc(var(--sw) * 1.02 + 44px);border-radius:7px;background:linear-gradient(90deg,#d9dee5,#8f98a7 55%,#c8ced7);z-index:1}
+.post.l{left:4%}.post.r{right:4%}
+.post::after{content:"";position:absolute;left:-18px;right:-18px;bottom:0;height:10px;border-radius:5px;background:#7d8696}
+.floor{position:absolute;left:-40px;right:-40px;bottom:0;height:22px;background:repeating-linear-gradient(90deg,#c9a77a 0 90px,#c19c6c 90px 180px);border-top:3px solid #a9855a;z-index:0}
+.track{position:absolute;left:0;top:0;display:flex;z-index:2;transition:transform .75s cubic-bezier(.22,.8,.25,1)}
+.slot{position:relative;width:var(--sw);aspect-ratio:340/440;flex:none;cursor:pointer;transition:opacity .5s,filter .5s}
+.slot:not(.on){opacity:.5;filter:saturate(.6)}
+.hang{position:absolute;inset:0;transform-origin:50% 3.64%;transition:transform .6s}
+.slot:not(.on) .hang{transform:scale(.8)}
+.slot.swing .hang{animation:swing 1.5s cubic-bezier(.3,.6,.3,1)}
+@keyframes swing{0%{rotate:calc(9deg * var(--dir,1))}28%{rotate:calc(-5deg * var(--dir,1))}52%{rotate:calc(2.5deg * var(--dir,1))}76%{rotate:calc(-1deg * var(--dir,1))}100%{rotate:0deg}}
+.hang svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hang img{position:absolute;display:block;height:auto;filter:drop-shadow(0 14px 14px rgba(17,28,51,.22))}
+.slot[data-id=jersey] img{left:5.9%;width:88.2%;top:20.9%}
+.slot[data-id=cap] img{left:14.7%;width:70.6%;top:15.9%}
+.slot[data-id=ball] img{left:20.6%;width:58.8%;top:21.8%}
+.rbtn{position:absolute;z-index:4;top:calc(var(--sw) * .42);width:52px;height:52px;border-radius:50%;border:3px solid #fdfaf2;background:var(--navy);color:var(--gold);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px -6px rgba(17,28,51,.5);cursor:pointer}
+.rbtn:disabled{opacity:.35;cursor:default}
+.rbtn.prev{left:max(4px,calc(50% - var(--sw) * .5 - 76px))}.rbtn.next{right:max(4px,calc(50% - var(--sw) * .5 - 76px))}
+.rbtn svg{width:22px;height:22px}
+.htag{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:10px;margin:22px auto 0;text-align:center}
+.htag .role{color:var(--gold-text)}
+.htag h3{margin:0;font:900 italic clamp(30px,5vw,44px)/1 var(--display);text-transform:uppercase;color:var(--navy)}
+.htag .price{font:700 18px/1 Barlow,sans-serif;color:var(--ink)}
+.htag .btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:6px}
+.htag .ghost{min-height:48px;padding:0 22px;border:2px solid var(--navy);background:transparent;color:var(--navy);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.htag .cta{display:inline-flex;align-items:center;text-decoration:none}
+.dots{display:flex;gap:8px;margin-top:6px}
+.dots button{width:28px;height:28px;padding:0;border:0;background:none;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.dots button::after{content:"";width:10px;height:10px;border-radius:50%;background:#c8ccd6;transition:background .3s,transform .3s}
+.dots button[aria-current=true]::after{background:var(--gold);transform:scale(1.3)}
+.dlg{border:0;padding:0;background:transparent;overflow:visible;width:min(340px,86vw);max-height:none}
+.dlg::backdrop{background:rgba(17,28,51,.72)}
+.dlg .pcard{flex:none;width:100%}
+.dlg .pc-actions .linkbtn{color:#fdfaf2}
+.dlg .pc-actions .cta{background:var(--gold);color:var(--navy)}
+.dlg-x{position:absolute;right:-8px;top:-56px;width:44px;height:44px;border-radius:50%;border:2px solid #fdfaf2;background:transparent;color:#fdfaf2;font-size:24px;line-height:1;cursor:pointer}
+@media (prefers-reduced-motion:no-preference){.dlg[open] .pcard{animation:deal .6s cubic-bezier(.2,.8,.25,1)}}
+@keyframes deal{from{transform:translateY(40px) rotateY(80deg) rotate(-6deg);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.track,.hang,.slot{transition:none}.slot.swing .hang{animation:none}}
 #products{position:relative}
 #products h2.big{font:900 italic clamp(34px,6vw,56px)/.95 var(--display);text-transform:uppercase;letter-spacing:.01em;color:var(--navy)}
 #products .kicker{margin:10px 0 0;color:var(--muted);font-size:14px}
@@ -199,11 +247,20 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
   </div>
 </section>
 
-<section class="wrap block" id="products">
-  <h2 class="big" data-i18n="cardsTitle"></h2>
-  <p class="kicker" data-i18n="cardsKicker"></p>
-  <div class="cards" id="grid"></div>
+<section class="showroom" id="products">
+  <div class="wrap block">
+    <h2 class="big" data-i18n="cardsTitle"></h2>
+    <p class="kicker" data-i18n="cardsKicker"></p>
+    <div class="rack" id="rack" tabindex="0" role="region" aria-roledescription="carousel" data-i18n-aria="cardsTitle">
+      <div class="floor"></div><div class="post l"></div><div class="post r"></div><div class="rail"></div>
+      <div class="track" id="track"></div>
+      <button class="rbtn prev" id="rPrev" type="button" data-i18n-aria="prevPiece"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="rbtn next" id="rNext" type="button" data-i18n-aria="nextPiece"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="htag" id="htag" aria-live="polite"></div>
+  </div>
 </section>
+<dialog class="dlg" id="cardDlg"><button class="dlg-x" id="dlgX" type="button" data-i18n-aria="closeCard">&times;</button><div id="dlgCard"></div></dialog>
 
 <section id="design" style="border-top:1px solid var(--line)">
   <div class="wrap block design">
@@ -322,6 +379,7 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
     'https://www.instagram.com/p/DfIdUyYztmI/',
     'https://www.instagram.com/p/Dfk0SiETSBl/'
   ];
+  var CUT = { jersey: 'img/cut/jersey.webp', cap: 'img/cut/cap.webp', ball: 'img/cut/ball.webp' };
   var IMG = { jf: 'img/jersey-front.jpg', jb: 'img/jersey-back.jpg', cap: 'img/cap.jpg', ball: 'img/ball.jpg' };
   var CAT = [
     { id: 'jersey', price: 34.99, img: IMG.jf, back: IMG.jb, sizes: ['toddler', 'youth'], logo: [50, 52, 22] },
@@ -333,7 +391,7 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
       bar: 'Design your own · Made to order', navAria: 'Sections', navProducts: 'Products', navDesign: 'Design', navContact: 'Contact',
       bag: 'Bag', yourBag: 'Your bag', bagEmpty: 'Nothing in your bag yet.', subtotal: 'Subtotal', checkoutSoon: 'Checkout is coming soon.', bagClear: 'Empty bag', remove: 'Remove', less: 'One less', more1: 'One more',
       videoPh: '[Video: kids playing in the gear · goes here, muted]', eyebrow: 'Baseball for kids', headline: 'A jersey, a cap and a ball. You design them.', startDesign: 'Start designing',
-      cardsTitle: 'Meet the lineup', cardsKicker: 'Three pieces, one team. Tap a card to flip it.', flip: 'Flip card', from: 'From', scouting: 'Scouting report', stPrice: 'Price', stSizes: 'Sizes', stCustom: 'Custom', stMade: 'Made', madeTo: 'To order, one by one', series: 'Little Dugout · 2026 Series',
+      cardsTitle: 'Meet the lineup', cardsKicker: 'Walk the rack. Open a piece to see its player card.', seeCard: 'See the card', prevPiece: 'Previous piece', nextPiece: 'Next piece', closeCard: 'Close card', pieceOf: function (i, n) { return 'Piece ' + i + ' of ' + n; }, flip: 'Flip card', from: 'From', scouting: 'Scouting report', stPrice: 'Price', stSizes: 'Sizes', stCustom: 'Custom', stMade: 'Made', madeTo: 'To order, one by one', series: 'Little Dugout · 2026 Series',
       roles: { jersey: 'Leadoff', cap: 'Cleanup', ball: 'Closer' }, customs: { jersey: 'Name, number and logo', cap: 'Your logo', ball: 'Engraved text or artwork' },
       threePieces: 'Three pieces', designLink: 'Design it', design: 'Design', product: 'Product',
       nameLabel: 'Name · back, up to 12 letters', numberLabel: 'Number · front and back', engraveLabel: 'Engraved text · up to 16 letters',
@@ -365,7 +423,7 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
       bar: 'Diseña la tuya · Hecho a pedido', navAria: 'Secciones', navProducts: 'Productos', navDesign: 'Diseñar', navContact: 'Contacto',
       bag: 'Bolsa', yourBag: 'Tu bolsa', bagEmpty: 'Todavía no has agregado nada.', subtotal: 'Subtotal', checkoutSoon: 'El pago estará disponible pronto.', bagClear: 'Vaciar bolsa', remove: 'Quitar', less: 'Uno menos', more1: 'Uno más',
       videoPh: '[Video: niños jugando con las piezas · va aquí, sin sonido]', eyebrow: 'Béisbol para niños', headline: 'Un jersey, una gorra y una pelota. Tú los diseñas.', startDesign: 'Empezar a diseñar',
-      cardsTitle: 'Conoce la alineación', cardsKicker: 'Tres piezas, un equipo. Toca una tarjeta para darle vuelta.', flip: 'Voltear tarjeta', from: 'Desde', scouting: 'Reporte del scout', stPrice: 'Precio', stSizes: 'Tallas', stCustom: 'Personaliza', stMade: 'Hecho', madeTo: 'A pedido, uno por uno', series: 'Little Dugout · Serie 2026',
+      cardsTitle: 'Conoce la alineación', cardsKicker: 'Recorre el perchero. Abre una pieza para ver su tarjeta de jugador.', seeCard: 'Ver la tarjeta', prevPiece: 'Pieza anterior', nextPiece: 'Pieza siguiente', closeCard: 'Cerrar tarjeta', pieceOf: function (i, n) { return 'Pieza ' + i + ' de ' + n; }, flip: 'Voltear tarjeta', from: 'Desde', scouting: 'Reporte del scout', stPrice: 'Precio', stSizes: 'Tallas', stCustom: 'Personaliza', stMade: 'Hecho', madeTo: 'A pedido, uno por uno', series: 'Little Dugout · Serie 2026',
       roles: { jersey: 'Primer bate', cap: 'Cuarto bate', ball: 'Cerrador' }, customs: { jersey: 'Nombre, número y logo', cap: 'Tu logo', ball: 'Texto grabado o diseño' },
       threePieces: 'Tres piezas', designLink: 'Diseñar', design: 'Diseñar', product: 'Producto',
       nameLabel: 'Nombre · espalda, hasta 12 letras', numberLabel: 'Número · frente y espalda', engraveLabel: 'Texto grabado · hasta 16 letras',
@@ -428,8 +486,8 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
   $('langBtn').addEventListener('click', function () { lang = lang === 'en' ? 'es' : 'en'; save('ld-lang', lang); applyLang(); });
 
   var CARD_NO = { jersey: '15', cap: '02', ball: '03' };
-  function renderGrid() {
-    fill($('grid'), CAT.map(function (p) {
+  function makeCard(p) {
+    {
       var tx = L().p[p.id], Lx = L();
       var a = el('article', 'pcard'), pc = el('div', 'pc'), inn = el('div', 'pc-in');
       pc.setAttribute('role', 'button'); pc.tabIndex = 0; pc.setAttribute('aria-label', Lx.flip + ': ' + tx.name); pc.setAttribute('aria-pressed', 'false');
@@ -453,12 +511,87 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
       pc.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
       // actions under the card
       var act = el('div', 'pc-actions'), go = el('a', 'cta', Lx.designLink + ' · ' + money(p.price));
-      go.href = '#design'; go.addEventListener('click', function () { pick(p.id); });
+      go.href = '#design'; go.addEventListener('click', function () { closeCard(); pick(p.id); });
       var fl = el('button', 'linkbtn caps u', Lx.flip); fl.type = 'button'; fl.addEventListener('click', toggle);
       act.appendChild(go); act.appendChild(fl);
       a.appendChild(pc); a.appendChild(act); return a;
-    }));
+    }
   }
+
+  // ---- Showroom rack ----
+  var HANG = {
+    jersey: { back: '<path d="M170 98V36c0-8 10-10 10-20a10 10 0 0 0-20 0" fill="none" stroke="#8f98a7" stroke-width="4" stroke-linecap="round"/><path d="M170 96L40 124q-12 4-6 10h272q6-6-6-10z" fill="#a8743f" stroke="#7a522b" stroke-width="2" stroke-linejoin="round"/>', front: '' },
+    cap: { back: '<path d="M170 60V36c0-8 10-10 10-20a10 10 0 0 0-20 0" fill="none" stroke="#8f98a7" stroke-width="4" stroke-linecap="round"/>', front: '<rect x="158" y="56" width="24" height="26" rx="4" fill="#d9a441" stroke="#1b2a4a" stroke-width="2.5"/><line x1="163" y1="64" x2="177" y2="64" stroke="#1b2a4a" stroke-width="2"/>' },
+    ball: { back: '<path d="M170 74V36c0-8 10-10 10-20a10 10 0 0 0-20 0" fill="none" stroke="#8f98a7" stroke-width="4" stroke-linecap="round"/><path d="M170 74L76 236M170 74l94 162" stroke="#d9a441" stroke-width="3"/><circle cx="170" cy="76" r="6" fill="#d9a441" stroke="#7a560f" stroke-width="2"/><path d="M76 236a94 15 0 0 1 188 0" fill="none" stroke="#b78a33" stroke-width="4"/>', front: '<path d="M76 236a94 15 0 0 0 188 0" fill="none" stroke="#d9a441" stroke-width="5" stroke-linecap="round"/>' }
+  };
+  st.room = st.room || 0;
+  var slots = [];
+  function svg(inner) { return '<svg viewBox="0 0 340 440" aria-hidden="true">' + inner + '</svg>'; }
+  function renderGrid() {
+    var tr = $('track'); slots = [];
+    fill(tr, CAT.map(function (p, i) {
+      var sl = el('div', 'slot'), h = el('div', 'hang'), im = el('img');
+      sl.setAttribute('data-id', p.id);
+      im.src = CUT[p.id]; im.alt = L().p[p.id].name; im.draggable = false;
+      h.innerHTML = svg(HANG[p.id].back); h.appendChild(im);
+      if (HANG[p.id].front) h.insertAdjacentHTML('beforeend', svg(HANG[p.id].front));
+      sl.appendChild(h);
+      sl.addEventListener('click', function () { if (i === st.room) openCard(p); else go(i); });
+      slots.push(sl); return sl;
+    }));
+    go(st.room, true);
+  }
+  function go(i, quiet) {
+    var n = CAT.length; i = Math.max(0, Math.min(n - 1, i));
+    var dir = i > st.room ? 1 : -1, moved = i !== st.room; st.room = i;
+    var rack = $('rack'), sw = slots[0] ? slots[0].offsetWidth : 0;
+    $('track').style.transform = 'translateX(' + (rack.clientWidth / 2 - (i + .5) * sw) + 'px)';
+    slots.forEach(function (sl, k) {
+      sl.classList.toggle('on', k === i); sl.setAttribute('aria-hidden', k === i ? 'false' : 'true');
+      if (moved && !quiet) { sl.style.setProperty('--dir', dir); sl.classList.remove('swing'); void sl.offsetWidth; sl.classList.add('swing'); }
+    });
+    $('rPrev').disabled = i === 0; $('rNext').disabled = i === n - 1;
+    var p = CAT[i], tx = L().p[p.id], t = $('htag');
+    t.innerHTML = '';
+    t.appendChild(el('span', 'caps role', L().roles[p.id] + ' · No. ' + CARD_NO[p.id]));
+    t.appendChild(el('h3', '', tx.name));
+    t.appendChild(el('span', 'price', money(p.price)));
+    var b = el('div', 'btns'), see = el('button', 'ghost', L().seeCard), d = el('a', 'cta', L().designLink);
+    see.type = 'button'; see.addEventListener('click', function () { openCard(p); });
+    d.href = '#design'; d.addEventListener('click', function () { pick(p.id); });
+    b.appendChild(see); b.appendChild(d); t.appendChild(b);
+    var dots = el('div', 'dots');
+    CAT.forEach(function (c, k) {
+      var x = el('button'); x.type = 'button'; x.setAttribute('aria-label', L().pieceOf(k + 1, n) + ' · ' + L().p[c.id].name);
+      x.setAttribute('aria-current', k === i ? 'true' : 'false'); x.addEventListener('click', function () { go(k); }); dots.appendChild(x);
+    });
+    t.appendChild(dots);
+  }
+  function openCard(p) {
+    var dl = $('cardDlg'), box = $('dlgCard');
+    box.innerHTML = ''; box.appendChild(makeCard(p));
+    if (dl.showModal) { if (!dl.open) dl.showModal(); } else dl.setAttribute('open', '');
+  }
+  function closeCard() { var dl = $('cardDlg'); if (dl.open) { if (dl.close) dl.close(); else dl.removeAttribute('open'); } }
+  $('dlgX').addEventListener('click', closeCard);
+  $('cardDlg').addEventListener('click', function (e) { if (e.target === e.currentTarget) closeCard(); });
+  $('rPrev').addEventListener('click', function () { go(st.room - 1); });
+  $('rNext').addEventListener('click', function () { go(st.room + 1); });
+  $('rack').addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(st.room - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(st.room + 1); }
+  });
+  (function () {
+    var sx = null, sy = 0, rack = $('rack');
+    rack.addEventListener('pointerdown', function (e) { if (e.target.closest('.rbtn')) return; sx = e.clientX; sy = e.clientY; });
+    rack.addEventListener('pointerup', function (e) {
+      if (sx == null) return; var dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { swallow = true; go(st.room + (dx < 0 ? 1 : -1)); setTimeout(function () { swallow = false; }, 0); }
+    });
+    var swallow = false;
+    rack.addEventListener('click', function (e) { if (swallow) { e.stopPropagation(); e.preventDefault(); } }, true);
+    window.addEventListener('resize', function () { $('track').style.transition = 'none'; go(st.room, true); void $('track').offsetWidth; $('track').style.transition = ''; });
+  })();
   function pick(id) { st.prod = id; st.angle = 0; $('logoMsg').textContent = ''; $('addMsg').textContent = ''; $('logo').value = ''; render(); }
 
   var artEls = []; // uploaded-file elements, in the same order as arts()
