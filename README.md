@@ -9,7 +9,7 @@ Baseball gear for kids that the customer designs: a jersey, a trucker cap and an
 - Shop section: each piece is a flippable baseball player card with a Design it button.
 - A showroom rack below the designer: the three pieces hang on a rail and slide into place one at a time; each opens its player card.
 - Three products, each with its own designer.
-  - **Jersey:** name on the back, number on the front and back in four lettering styles (or the customer's own name and number artwork), each one draggable and resizable, plus the customer's own logo placed anywhere.
+  - **Jersey:** name on the back, number on the front and back in four lettering styles (or the customer's own name and number artwork), each one draggable and resizable inside a print area that keeps clear of the collar, buttons and sleeves, plus the customer's own logo placed anywhere.
   - **Cap:** the customer's logo on the front panel.
   - **Ball:** engraved text or the customer's own artwork.
 - Logo upload with checks: PNG only, up to 10 MB, and a warning when the image is under 1000 px.

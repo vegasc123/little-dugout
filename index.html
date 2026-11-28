@@ -178,6 +178,11 @@ input[type=file]{min-height:44px;font-size:14px}
 .engrave{left:32%;right:32%;top:45%;font-family:Yellowtail,'Brush Script MT',cursive;font-size:11cqw;line-height:1.1;color:var(--navy);white-space:nowrap}
 .ov.mv{transform:translate(-50%,-50%);white-space:nowrap;pointer-events:auto;cursor:move;touch-action:none;-webkit-user-select:none;user-select:none;outline-offset:.8cqw}
 .ov.mv.on{outline:1px dashed var(--ctl)}
+.zone{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .25s}
+.zone path{fill:rgba(217,164,65,.07);stroke:var(--gold);stroke-width:1.5;stroke-dasharray:6 5;vector-effect:non-scaling-stroke}
+.zones-on .zone{opacity:.75}
+.zones-hot .zone{opacity:1}
+.zones-hot .zone path{stroke-width:2.5}
 .userlogo{position:absolute;height:auto;transform:translate(-50%,-50%);cursor:move;touch-action:none;outline:1px dashed var(--ctl);outline-offset:4px}
 .turn{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
 .turn input{flex:1 1 160px;min-width:0}
@@ -297,12 +302,12 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
         <div class="spin" id="spin">
           <div class="face" id="front">
             <img class="base" id="frontImg" alt="" draggable="false">
-            <div class="ov mv num front" id="numFront"></div>
+            <div id="zonesFront"></div><div class="ov mv num front" id="numFront"></div>
             <div class="ov engrave" id="engrave"></div>
           </div>
           <div class="face back" id="back">
             <img class="base" id="backImg" alt="" draggable="false">
-            <div class="ov mv name backn" id="nameBack"></div>
+            <div id="zonesBack"></div><div class="ov mv name backn" id="nameBack"></div>
             <div class="ov mv num backn" id="numBack"></div>
           </div>
         </div>
@@ -402,7 +407,7 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
       threePieces: 'Three pieces', designLink: 'Design it', design: 'Design', product: 'Product',
       nameLabel: 'Name · back, up to 12 letters', numberLabel: 'Number · front and back', engraveLabel: 'Engraved text · up to 16 letters',
       logoLabel: 'Your logo or artwork · PNG files', pieces: 'Uploaded files', fileWord: 'File ', maxFiles: 'You can add up to 6 files per piece.', ownHint: 'Upload your name and number as PNG files below, then drag each one into place.', logoNote: 'PNG with a transparent background, at least 1000 px on the long side, up to 10 MB.', dragHint: 'Drag each file on the piece to place it anywhere. Pick a file to resize or remove it.',
-      textTools: 'Placement and size · name and numbers', textHint: 'Drag the name or a number on the jersey to move it. Pick one to change its size.', tNumFront: 'Front number', tName: 'Name', tNumBack: 'Back number', textSize: 'Size of this text', saving: 'Saving your design…', notSaved: 'We could not save this design online yet, so it is kept on this device only.', designWord: 'Design ', textReset: 'Reset placement', customPlace: 'custom placement',
+      textTools: 'Placement and size · name and numbers', textHint: 'Drag the name or a number on the jersey to move it. Pick one to change its size. Everything stays inside the dashed print area, away from the collar, buttons and sleeves.', tNumFront: 'Front number', tName: 'Name', tNumBack: 'Back number', textSize: 'Size of this text', saving: 'Saving your design…', notSaved: 'We could not save this design online yet, so it is kept on this device only.', designWord: 'Design ', textReset: 'Reset placement', customPlace: 'custom placement',
       logoSide: 'Side', logoSize: 'Size of this file', logoRemove: 'Remove this file', size: 'Size', addTo: 'Add to bag', added: 'Added: ',
       front: 'Front', back: 'Back', rotate: 'Rotate', previewNote: 'On-screen preview; final artwork is reviewed before production.',
       frontView: ', front view', backView: 'Back of the jersey', yourLogo: 'Your logo',
@@ -434,7 +439,7 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
       threePieces: 'Tres piezas', designLink: 'Diseñar', design: 'Diseñar', product: 'Producto',
       nameLabel: 'Nombre · espalda, hasta 12 letras', numberLabel: 'Número · frente y espalda', engraveLabel: 'Texto grabado · hasta 16 letras',
       logoLabel: 'Tu logo o diseño · archivos PNG', pieces: 'Archivos subidos', fileWord: 'Archivo ', maxFiles: 'Puedes agregar hasta 6 archivos por pieza.', ownHint: 'Sube tu nombre y tu número como archivos PNG aquí abajo y arrastra cada uno a su lugar.', logoNote: 'PNG con fondo transparente, mínimo 1000 px por lado, hasta 10 MB.', dragHint: 'Arrastra cada archivo sobre la pieza para ponerlo donde quieras. Elige un archivo para cambiar su tamaño o quitarlo.',
-      textTools: 'Posición y tamaño · nombre y números', textHint: 'Arrastra el nombre o un número sobre el jersey para moverlo. Elige uno para cambiar su tamaño.', tNumFront: 'Número del frente', tName: 'Nombre', tNumBack: 'Número de la espalda', textSize: 'Tamaño de este texto', saving: 'Guardando tu diseño…', notSaved: 'Todavía no pudimos guardar este diseño en línea; queda solo en este dispositivo.', designWord: 'Diseño ', textReset: 'Restablecer posición', customPlace: 'posición personalizada',
+      textTools: 'Posición y tamaño · nombre y números', textHint: 'Arrastra el nombre o un número sobre el jersey para moverlo. Elige uno para cambiar su tamaño. Todo se queda dentro del área de impresión punteada, lejos del cuello, los botones y las mangas.', tNumFront: 'Número del frente', tName: 'Nombre', tNumBack: 'Número de la espalda', textSize: 'Tamaño de este texto', saving: 'Guardando tu diseño…', notSaved: 'Todavía no pudimos guardar este diseño en línea; queda solo en este dispositivo.', designWord: 'Diseño ', textReset: 'Restablecer posición', customPlace: 'posición personalizada',
       logoSide: 'Lado', logoSize: 'Tamaño de este archivo', logoRemove: 'Quitar este archivo', size: 'Talla', addTo: 'Agregar a la bolsa', added: 'Agregado: ',
       front: 'Frente', back: 'Espalda', rotate: 'Girar', previewNote: 'Vista previa de pantalla; el arte final se revisa antes de producir.',
       frontView: ', vista de frente', backView: 'Espalda del jersey', yourLogo: 'Tu logo',
@@ -608,6 +613,55 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
   function defPos() { var o = {}; for (var k in DEF) o[k] = { x: DEF[k].x, y: DEF[k].y, s: DEF[k].s }; return o; }
   st.pos = defPos(); st.tsel = 'numFront';
   function moved() { var o = {}, any = false; for (var k in DEF) { var a = st.pos[k], d = DEF[k]; if (a.x !== d.x || a.y !== d.y || a.s !== d.s) { o[k] = [a.x, a.y, Math.round(a.s * 100)]; any = true; } } return any ? o : null; }
+  // ---- Print areas: artwork, name and numbers must stay inside these boxes (x0, y0, x1, y1 in % of the photo).
+  // Front: two chest columns beside the button placket and the belly below it. Back: between the sleeves.
+  var ZONES = { jersey: { front: [[32, 23, 46, 76], [54, 23, 68, 76], [32, 39, 68, 76]], back: [[31, 19, 69, 74]] } };
+  // Outline of each face's print area as drawn on screen (same shape as the boxes above, merged).
+  var OUTLINE = { jersey: { front: 'M32 23H46V39H54V23H68V76H32Z', back: 'M31 19H69V74H31Z' } };
+  function zonesFor(side) { var z = ZONES[st.prod]; return z ? z[side] : null; }
+  // Best spot for a box of w x h (%) wanted at x, y: inside the nearest print area, shrunk (k < 1) only if it cannot fit.
+  function fit(side, x, y, w, h) {
+    var zs = zonesFor(side), best = null;
+    if (!zs || !w || !h) return { x: x, y: y, k: 1 };
+    zs.forEach(function (z) {
+      var k = Math.min(1, (z[2] - z[0]) / w, (z[3] - z[1]) / h), ww = w * k, hh = h * k;
+      var cx = Math.max(z[0] + ww / 2, Math.min(z[2] - ww / 2, x)), cy = Math.max(z[1] + hh / 2, Math.min(z[3] - hh / 2, y));
+      var d = (cx - x) * (cx - x) + (cy - y) * (cy - y) + (1 - k) * 1e5;
+      if (!best || d < best.d) best = { x: cx, y: cy, k: k, d: d };
+    });
+    return best;
+  }
+  var r1 = function (v) { return Math.round(v * 10) / 10; };
+  function boxOf(node) { var f = node.parentNode; return f && f.offsetWidth && f.offsetHeight > f.offsetWidth * .6 && node.offsetWidth ? { w: node.offsetWidth / f.offsetWidth * 100, h: node.offsetHeight / f.offsetHeight * 100 } : null; }
+  function drawZones() {
+    [['front', 'zonesFront'], ['back', 'zonesBack']].forEach(function (z) {
+      var box = $(z[1]); box.innerHTML = '';
+      var o = OUTLINE[st.prod] && OUTLINE[st.prod][z[0]];
+      if (o) box.innerHTML = '<svg class="zone" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="' + o + '"/></svg>';
+    });
+    $('stage').classList.toggle('zones-on', !!ZONES[st.prod]);
+  }
+  function hot(on) { $('stage').classList.toggle('zones-hot', on); }
+  // Puts every name, number and file back inside the print areas. Returns true if a text had to shrink.
+  function keepInside() {
+    if (!ZONES[st.prod]) return false;
+    var shrunk = false;
+    TEXTS.forEach(function (t) {
+      var n = $(t[0]); if (n.hidden) return;
+      var b = boxOf(n); if (!b) return;
+      var a = st.pos[t[0]], f = fit(n.parentNode.id === 'back' ? 'back' : 'front', a.x, a.y, b.w, b.h);
+      a.x = r1(f.x); a.y = r1(f.y); n.style.left = a.x + '%'; n.style.top = a.y + '%';
+      if (f.k < .999) { a.s = Math.max(.5, Math.floor(a.s * f.k * 100) / 100); shrunk = true; }
+    });
+    arts().forEach(function (lg, i) {
+      var im = artEls[i]; if (!im) return;
+      var b = boxOf(im); if (!b) return;
+      var f = fit(lg.side === 'back' ? 'back' : 'front', lg.x, lg.y, b.w, b.h);
+      if (f.k < .999) { lg.w = Math.max(4, Math.floor(lg.w * f.k * 10) / 10); im.style.width = lg.w + '%'; f = fit(lg.side === 'back' ? 'back' : 'front', lg.x, lg.y, b.w * f.k, b.h * f.k); }
+      lg.x = r1(f.x); lg.y = r1(f.y); im.style.left = lg.x + '%'; im.style.top = lg.y + '%';
+    });
+    return shrunk;
+  }
   function placeText() {
     TEXTS.forEach(function (t) {
       var e = $(t[0]), a = st.pos[t[0]];
@@ -626,17 +680,19 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
       var a = st.pos[t[0]], r = e.parentNode.getBoundingClientRect();
       drag = { r: r, dx: a.x - (ev.clientX - r.left) / r.width * 100, dy: a.y - (ev.clientY - r.top) / r.height * 100 };
       if (st.tsel !== t[0]) { st.tsel = t[0]; placeText(); }
+      hot(true);
       try { e.setPointerCapture(ev.pointerId); } catch (err) {}
     });
     e.addEventListener('pointermove', function (ev) {
       if (!drag) return;
       ev.stopPropagation();
       var a = st.pos[t[0]];
-      a.x = Math.round(Math.max(8, Math.min(92, (ev.clientX - drag.r.left) / drag.r.width * 100 + drag.dx)));
-      a.y = Math.round(Math.max(8, Math.min(92, (ev.clientY - drag.r.top) / drag.r.height * 100 + drag.dy)));
+      var x = (ev.clientX - drag.r.left) / drag.r.width * 100 + drag.dx, y = (ev.clientY - drag.r.top) / drag.r.height * 100 + drag.dy;
+      var b = boxOf(e), f = b ? fit(t[2] ? 'back' : 'front', x, y, b.w, b.h) : { x: x, y: y };
+      a.x = r1(Math.max(5, Math.min(95, f.x))); a.y = r1(Math.max(5, Math.min(95, f.y)));
       e.style.left = a.x + '%'; e.style.top = a.y + '%';
     });
-    var end = function (ev) { ev.stopPropagation(); drag = null; };
+    var end = function (ev) { ev.stopPropagation(); drag = null; hot(false); };
     e.addEventListener('pointerup', end); e.addEventListener('pointercancel', end);
   });
   $('textS').addEventListener('input', function (e) { st.pos[st.tsel].s = (Number(e.target.value) || 100) / 100; render(); });
@@ -658,18 +714,20 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
         e.stopPropagation(); e.preventDefault();
         if (st.sel[p.id] !== idx) { st.sel[p.id] = idx; syncTools(); }
         if (p.back) { st.angle = lg.side === 'back' ? 180 : 0; applyAngle(); }
-        drag = face.getBoundingClientRect();
+        drag = face.getBoundingClientRect(); hot(true);
         try { im.setPointerCapture(e.pointerId); } catch (err) {}
       });
       im.addEventListener('pointermove', function (e) {
         if (!drag) return;
         e.stopPropagation();
-        lg.x = Math.round(Math.max(5, Math.min(95, (e.clientX - drag.left) / drag.width * 100)));
-        lg.y = Math.round(Math.max(5, Math.min(95, (e.clientY - drag.top) / drag.height * 100)));
+        var x = (e.clientX - drag.left) / drag.width * 100, y = (e.clientY - drag.top) / drag.height * 100;
+        var b = boxOf(im), f = b ? fit(lg.side === 'back' ? 'back' : 'front', x, y, b.w, b.h) : { x: x, y: y };
+        lg.x = r1(Math.max(5, Math.min(95, f.x))); lg.y = r1(Math.max(5, Math.min(95, f.y)));
         im.style.left = lg.x + '%'; im.style.top = lg.y + '%';
       });
-      var end = function (e) { e.stopPropagation(); drag = null; };
+      var end = function (e) { e.stopPropagation(); drag = null; hot(false); };
       im.addEventListener('pointerup', end); im.addEventListener('pointercancel', end);
+      im.addEventListener('load', function () { keepInside(); });
       face.appendChild(im); artEls.push(im);
     });
     syncTools();
@@ -708,15 +766,16 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
     var size = st.size[p.id] || p.sizes[0];
     fill($('sizes'), p.sizes.map(function (s) { return chip(L().sizes[s], s === size, function () { st.size[p.id] = s; render(); }); }));
     $('add').textContent = L().addTo + ' · ' + money(p.price);
-    $('frontImg').src = p.img; $('frontImg').alt = tx.name + L().frontView;
-    $('back').hidden = !p.back; if (p.back) { $('backImg').src = p.back; $('backImg').alt = L().backView; }
+    if ($('frontImg').getAttribute('src') !== p.img) $('frontImg').src = p.img; $('frontImg').alt = tx.name + L().frontView;
+    $('back').hidden = !p.back; if (p.back) { if ($('backImg').getAttribute('src') !== p.back) $('backImg').src = p.back; $('backImg').alt = L().backView; }
     $('turn').hidden = !p.back; $('stage').style.cursor = p.back ? 'grab' : 'default';
     $('numFront').hidden = !isJ || own; $('numFront').textContent = st.numero; $('numBack').textContent = st.numero; $('numBack').hidden = own;
     var nb = $('nameBack'); nb.textContent = st.nombre; nb.hidden = own;
     var n = Math.max(st.nombre.length, 1); nb.style.fontSize = ((n <= 6 ? 8 : Math.max(3.8, 8 * 6 / n)) * fo[2] * st.pos.nameBack.s).toFixed(2) + 'cqw';
     var en = $('engrave'); en.hidden = !isB; en.textContent = st.texto;
     var t = Math.max(st.texto.length, 1); en.style.fontSize = (t <= 6 ? 8 : Math.max(3, 8 * 6 / t)).toFixed(2) + 'cqw';
-    placeText(); placeLogo(); applyAngle();
+    drawZones(); placeText(); placeLogo(); applyAngle();
+    if (keepInside() && !render.again) { render.again = true; render(); render.again = false; }
   }
   $('nombre').addEventListener('input', function (e) { st.nombre = e.target.value.toUpperCase().replace(/[^A-ZÁÉÍÓÚÑÜ .'-]/g, '').slice(0, 12); render(); });
   $('numero').addEventListener('input', function (e) { st.numero = e.target.value.replace(/[^0-9]/g, '').slice(0, 2); render(); });
@@ -766,6 +825,7 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
     lg.w = Number(e.target.value) || 28;
     var i = arts().indexOf(lg);
     if (artEls[i]) artEls[i].style.width = lg.w + '%';
+    keepInside(); e.target.value = lg.w;
   });
   $('logoRemove').addEventListener('click', function () {
     var list = arts(), i = list.indexOf(sel());
@@ -877,7 +937,9 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
     if (REELS.length) { var sc = el('script'); sc.async = true; sc.src = 'https://www.instagram.com/embed.js'; document.body.appendChild(sc); }
   })();
 
+  ['frontImg', 'backImg'].forEach(function (id) { $(id).addEventListener('load', function () { render(); }); });
   applyLang();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { render(); });
 })();
 </script>
 </body>
