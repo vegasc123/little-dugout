@@ -136,6 +136,9 @@ h2.big{font:900 italic clamp(34px,6vw,56px)/.95 var(--display);text-transform:up
 .pc-frame::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,var(--gold) 34%,transparent 37%) 0 0/2.6cqw 2.6cqw;-webkit-mask:linear-gradient(160deg,#000 0,transparent 38%,transparent 62%,#000 100%);mask:linear-gradient(160deg,#000 0,transparent 38%,transparent 62%,#000 100%);opacity:.8}
 .pc-photo{position:relative;height:100%;border:1.2cqw solid #fdfaf2;border-radius:3px;overflow:hidden;background:var(--tile)}
 .pc-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+/* The ball is round: show all of it, centred between the top banner and the name plate */
+.pc-photo.fit{background:radial-gradient(circle at 50% 42%,#fff,var(--tile) 70%)}
+.pc-photo.fit img{object-fit:contain;object-position:50% 50%;box-sizing:border-box;padding:16% 9% 30%;filter:drop-shadow(0 3cqw 3cqw rgba(17,28,51,.25))}
 .pc-team{position:absolute;z-index:2;left:2.5cqw;top:2.2cqw;padding:.4cqw 3cqw .6cqw 2.4cqw;background:var(--gold);color:var(--navy);font:900 italic 9cqw/1 var(--display);text-transform:uppercase;letter-spacing:.02em;transform:skewX(-10deg);box-shadow:.9cqw .9cqw 0 var(--deep)}
 .pc-no{position:absolute;z-index:2;right:4cqw;top:3.4cqw;color:#fdfaf2;font:700 3.6cqw/1 Barlow,sans-serif;letter-spacing:.14em;text-transform:uppercase}
 .pc-no b{display:block;font:900 italic 7cqw/1 var(--display);color:var(--gold);text-align:right;letter-spacing:0}
@@ -525,7 +528,7 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
       pc.setAttribute('role', 'button'); pc.tabIndex = 0; pc.setAttribute('aria-label', Lx.flip + ': ' + tx.name); pc.setAttribute('aria-pressed', 'false');
       // front
       var f = el('div', 'pc-f front'), fr = el('div', 'pc-frame'), ph = el('div', 'pc-photo'), im = el('img');
-      im.src = p.img; im.alt = tx.name + ' — Little Dugout'; im.draggable = false; ph.appendChild(im);
+      im.src = p.id === 'ball' ? CUT.ball : p.img; if (p.id === 'ball') ph.className += ' fit'; im.alt = tx.name + ' — Little Dugout'; im.draggable = false; ph.appendChild(im);
       var team = el('div', 'pc-team', tx.short), no = el('div', 'pc-no', 'No.'); no.appendChild(el('b', '', CARD_NO[p.id]));
       var plate = el('div', 'pc-plate'); plate.appendChild(el('small', '', Lx.roles[p.id])); plate.appendChild(el('strong', '', tx.name));
       var seal = el('div', 'pc-seal'); seal.appendChild(el('span', '', Lx.from)); seal.appendChild(el('b', '', money(p.price)));
