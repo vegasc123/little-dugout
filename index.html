@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Little Dugout — Baseball for kids</title>
 <meta name="description" content="A baseball jersey, cap and ball for kids. Design your own: name, number and your logo.">
+<link rel="preload" href="fonts/dugout-varsity.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -20,8 +21,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow:wght@400;500;600&family=Bebas+Neue&family=Big+Shoulders+Display:wght@700;800;900&family=Graduate&family=Racing+Sans+One&family=Yellowtail&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow:wght@400;500;600&family=Bebas+Neue&family=Big+Shoulders+Display:wght@700;800;900&family=Racing+Sans+One&family=Yellowtail&display=swap">
 <style>
+@font-face{font-family:'Dugout Varsity';src:url(fonts/dugout-varsity.woff2) format('woff2'),url(fonts/dugout-varsity.woff) format('woff');font-display:swap}
 :root{--navy:#1b2a4a;--deep:#111c33;--gold:#d9a441;--gold-text:#7a560f;--white:#fff;--ink:#1b2233;--muted:#4b5163;--tile:#e7e8ed;--line:#e2e5ea;--ctl:#7b8794;--night-muted:#b3bccf;--display:'Big Shoulders Display','Arial Narrow',Impact,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -189,9 +191,9 @@ input[type=file]{min-height:44px;font-size:14px}
 .face.back{position:absolute;inset:0;transform:rotateY(180deg)}
 .face>img.base{display:block;width:100%;height:auto;pointer-events:none}
 .ov{position:absolute;text-align:center;pointer-events:none;line-height:1}
-.num{font-family:var(--letter,Graduate),Georgia,serif;font-weight:400;color:var(--gold);paint-order:stroke fill}
+.num{font-family:var(--letter,'Dugout Varsity'),Georgia,serif;font-weight:400;color:var(--gold);paint-order:stroke fill}
 .num.front{font-size:calc(9cqw * var(--k,1) * var(--s,1));-webkit-text-stroke:.4cqw #fff}
-.name.backn{font:400 9cqw/1 var(--letter,Graduate),Georgia,serif;letter-spacing:.04em;text-transform:uppercase;color:var(--gold);-webkit-text-stroke:.4cqw #fff;paint-order:stroke fill;white-space:nowrap}
+.name.backn{font:400 9cqw/1 var(--letter,'Dugout Varsity'),Georgia,serif;letter-spacing:.04em;text-transform:uppercase;color:var(--gold);-webkit-text-stroke:.4cqw #fff;paint-order:stroke fill;white-space:nowrap}
 .num.backn{font-size:calc(28cqw * var(--k,1) * var(--s,1));letter-spacing:.02em;-webkit-text-stroke:1cqw #fff}
 .engrave{left:32%;right:32%;top:45%;font-family:Yellowtail,'Brush Script MT',cursive;font-size:11cqw;line-height:1.1;color:var(--navy);white-space:nowrap}
 .ov.mv{transform:translate(-50%,-50%);white-space:nowrap;pointer-events:auto;cursor:move;touch-action:none;-webkit-user-select:none;user-select:none;outline-offset:.8cqw}
@@ -402,7 +404,7 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
   // ---- Settings you can edit ----
   var CONTACT_EMAIL = 'lucabaseball15@gmail.com'; // inbox that receives the contact form
   // Lettering styles for the jersey: id, font family, size factor (wider fonts get a smaller factor).
-  var FONTS = [['varsity', 'Graduate', 1], ['slab', "'Alfa Slab One'", 0.92], ['block', "'Bebas Neue'", 1.3], ['speed', "'Racing Sans One'", 1.08]];
+  var FONTS = [['varsity', "'Dugout Varsity'", 0.78], ['slab', "'Alfa Slab One'", 0.92], ['block', "'Bebas Neue'", 1.3], ['speed', "'Racing Sans One'", 1.08]];
   var REELS = [
     'https://www.instagram.com/p/DexU8K7TvC4/',
     'https://www.instagram.com/p/DfDXkkyzGbm/',
