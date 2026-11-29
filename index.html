@@ -41,9 +41,11 @@ header{border-bottom:1px solid var(--line);background:var(--white)}
 .head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px;padding-block:8px}
 .brand{display:flex;align-items:center;min-height:44px;text-decoration:none;color:var(--navy);font:800 24px/1 var(--display);letter-spacing:.04em;text-transform:uppercase}
 .brand img{display:block;height:52px;width:auto}
-.hero-logo{display:block;width:min(440px,72vw);height:auto;margin-bottom:8px}
-.hero.night{min-height:600px}.hero.night .ph{bottom:150px;gap:10px}.hero.night .ph .play{width:48px;height:48px}
-@media (max-width:720px){.hero.night{min-height:640px}.hero.night .ph{bottom:250px}}
+.hero-logo{display:block;width:min(220px,50vw);height:auto;margin-bottom:14px}
+.hero.night{min-height:min(78vh,680px);overflow:hidden}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--deep)}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,28,51,0) 40%,rgba(17,28,51,.55) 72%,rgba(17,28,51,.92))}
+@media (max-width:720px){.hero.night{min-height:620px}.hero-video{object-position:50% 40%}}
 .wall-sign{position:absolute;right:32px;top:40px;width:150px;height:auto;padding:14px 16px;background:var(--navy);border-radius:6px;box-shadow:0 10px 22px -10px rgba(17,28,51,.55)}
 @media (max-width:720px){.wall-sign{display:none}}
 nav.main{display:flex;flex-wrap:wrap;gap:0 32px}
@@ -268,9 +270,10 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
 
 <main>
 <section class="hero night" id="top">
-  <div class="ph"><img class="hero-logo" src="img/logo-reverse.svg" alt="" width="440" height="261"><div class="play" aria-hidden="true"><i></i></div><div class="label" style="color:inherit" data-i18n="videoPh"></div></div>
+  <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto" poster="img/hero-poster.jpg" aria-hidden="true"><source src="video/hero.mp4" type="video/mp4"></video>
+  <div class="hero-shade" aria-hidden="true"></div>
   <div class="wrap cap">
-    <div><div class="label eyebrow" data-i18n="eyebrow"></div><h1 data-i18n="headline"></h1></div>
+    <div><img class="hero-logo" src="img/logo-reverse.svg" alt="Little Dugout" width="220" height="130"><div class="label eyebrow" data-i18n="eyebrow"></div><h1 data-i18n="headline"></h1></div>
     <a class="caps" href="#design" data-i18n="startDesign"></a>
   </div>
 </section>
@@ -962,6 +965,13 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
   })();
 
   ['frontImg', 'backImg'].forEach(function (id) { $(id).addEventListener('load', function () { render(); }); });
+  // Hero video: still poster for visitors who ask their device for less motion.
+  (function () {
+    var v = $('heroVideo'); if (!v) return;
+    var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    var apply = function () { if (mq && mq.matches) { v.removeAttribute('autoplay'); v.pause(); } else { var p = v.play(); if (p && p.catch) p.catch(function () {}); } };
+    apply(); if (mq && mq.addEventListener) mq.addEventListener('change', apply);
+  })();
   applyLang();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { render(); });
 })();
