@@ -49,6 +49,10 @@ def stem(x, y0=0, y1=H, top=True, bot=True, sl=True, sr=True, w=W):
 
 CLIP = R(-200, 0, 2000, H)
 
+def slant_spur(xat, d, y=YC, size=34, half=50):
+    """Spur on a slanted edge: xat(y) gives the edge's x at height y."""
+    return Polygon([(xat(y - half), y - half), (xat(y) + d * size, y), (xat(y + half), y + half)])
+
 def U(*g): return unary_union(list(g))
 
 G = {}
@@ -56,7 +60,8 @@ G = {}
 G['A'] = U(Polygon([(0, 0), (600, 0), (400, H), (200, H)]).difference(
              U(Polygon([(170, 0), (430, 0), (385, 160), (215, 160)]),        # gap between the legs
                Polygon([(222, 268), (378, 268), (300, 530)]))),               # counter above the crossbar
-           R(-E, 0, 195, SH), R(405, 0, 600 + E, SH))
+           R(-E, 0, 195, SH), R(405, 0, 600 + E, SH),
+           slant_spur(lambda y: 200 * y / H, -1), slant_spur(lambda y: 600 - 200 * y / H, 1))
 G['B'] = U(octo(0, 0, 500, 375, 110, '0110'), octo(0, 345, 470, H, 105, '0110'), stem(0, sr=False)).difference(
          U(octo(150, 120, 350, 260, 40, '0110'), octo(150, 450, 320, 585, 40, '0110')))
 G['B'] = U(G['B'], spur(500, 1, 190), spur(470, 1, 520))
