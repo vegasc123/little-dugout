@@ -15,6 +15,7 @@ Baseball gear for kids that the customer designs: a jersey, a trucker cap and an
 - Logo upload with checks: PNG only, up to 10 MB, and a warning when the image is under 1000 px.
 - Front/back preview of the jersey that the customer can rotate.
 - Bag with quantities and subtotal, kept in the browser so it survives a reload.
+- Brand: the Little Dugout logo in the header, hero, showroom wall and footer (`img/logo.svg`, and `img/logo-reverse.svg` for dark backgrounds), an LD favicon and a link-sharing image.
 - English by default with a Spanish switch; the choice is remembered.
 - Contact form for custom requests and an Instagram section with embedded reels.
 
