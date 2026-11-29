@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Little Dugout — Baseball for kids</title>
 <meta name="description" content="A baseball jersey, cap and ball for kids. Design your own: name, number and your logo.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#1b2a4a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Little Dugout">
+<meta property="og:title" content="Little Dugout — Baseball for kids">
+<meta property="og:description" content="A baseball jersey, cap and ball for kids. Design your own: name, number and your logo.">
+<meta property="og:url" content="https://little-dugout.vercel.app/">
+<meta property="og:image" content="https://little-dugout.vercel.app/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow:wght@400;500;600&family=Bebas+Neue&family=Big+Shoulders+Display:wght@700;800;900&family=Graduate&family=Racing+Sans+One&family=Yellowtail&display=swap">
@@ -25,7 +38,12 @@ button,input{font:inherit}
 header{border-bottom:1px solid var(--line);background:var(--white)}
 .head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px;padding-block:8px}
 .brand{display:flex;align-items:center;min-height:44px;text-decoration:none;color:var(--navy);font:800 24px/1 var(--display);letter-spacing:.04em;text-transform:uppercase}
-.brand span{color:var(--gold-text);margin-left:6px}
+.brand img{display:block;height:52px;width:auto}
+.hero-logo{display:block;width:min(440px,72vw);height:auto;margin-bottom:8px}
+.hero.night{min-height:600px}.hero.night .ph{bottom:150px;gap:10px}.hero.night .ph .play{width:48px;height:48px}
+@media (max-width:720px){.hero.night{min-height:640px}.hero.night .ph{bottom:250px}}
+.wall-sign{position:absolute;right:32px;top:40px;width:150px;height:auto;padding:14px 16px;background:var(--navy);border-radius:6px;box-shadow:0 10px 22px -10px rgba(17,28,51,.55)}
+@media (max-width:720px){.wall-sign{display:none}}
 nav.main{display:flex;flex-wrap:wrap;gap:0 32px}
 nav.main a{text-decoration:none;padding:14px 0}
 .linkbtn{min-height:44px;padding:0;border:0;background:none;color:var(--navy);cursor:pointer}
@@ -226,7 +244,7 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
 <div class="bar" data-i18n="bar"></div>
 <header>
   <div class="wrap head">
-    <a class="brand" href="#top" aria-label="Little Dugout">Little <span>Dugout</span></a>
+    <a class="brand" href="#top"><img src="img/logo.svg" alt="Little Dugout" width="88" height="52"></a>
     <nav class="main caps" data-i18n-aria="navAria"><a href="#products" data-i18n="navProducts"></a><a href="#design" data-i18n="navDesign"></a><a href="#instagram">Instagram</a><a href="#contact" data-i18n="navContact"></a></nav>
     <div class="tools">
       <button class="lang caps" id="langBtn" type="button"></button>
@@ -245,7 +263,7 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
 
 <main>
 <section class="hero night" id="top">
-  <div class="ph"><div class="play" aria-hidden="true"><i></i></div><div class="label" style="color:inherit" data-i18n="videoPh"></div></div>
+  <div class="ph"><img class="hero-logo" src="img/logo-reverse.svg" alt="" width="440" height="261"><div class="play" aria-hidden="true"><i></i></div><div class="label" style="color:inherit" data-i18n="videoPh"></div></div>
   <div class="wrap cap">
     <div><div class="label eyebrow" data-i18n="eyebrow"></div><h1 data-i18n="headline"></h1></div>
     <a class="caps" href="#design" data-i18n="startDesign"></a>
@@ -325,6 +343,7 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
 
 <section class="showroom" id="showroom">
   <div class="wrap block">
+    <img class="wall-sign" src="img/logo-reverse.svg" alt="" width="150" height="89">
     <h2 class="big" data-i18n="roomTitle"></h2>
     <p class="kicker" data-i18n="roomKicker"></p>
     <div class="rack" id="rack" tabindex="0" role="region" aria-roledescription="carousel" data-i18n-aria="roomTitle">
@@ -375,7 +394,7 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
     <nav data-i18n-aria="helpNav"><div class="label" data-i18n="helpNav"></div><a href="#top" data-i18n="sizeGuide"></a><a href="#top" data-i18n="shipping"></a><a href="#top" data-i18n="returns"></a></nav>
     <nav data-i18n-aria="more"><div class="label" data-i18n="more"></div><a href="#top" data-i18n="terms"></a><a href="#top" data-i18n="privacy"></a><a href="https://www.instagram.com/lucabaseball15/">Instagram</a></nav>
   </div>
-  <div class="wrap legal"><div class="brand">Little <span>Dugout</span></div><div data-i18n="legal"></div></div>
+  <div class="wrap legal"><div class="brand"><img src="img/logo-reverse.svg" alt="Little Dugout" width="88" height="52"></div><div data-i18n="legal"></div></div>
 </footer>
 
 <script>
