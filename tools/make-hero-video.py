@@ -5,14 +5,16 @@ import glob, subprocess, math
 import numpy as np
 from PIL import Image, ImageFilter
 
-W, H, FPS = 1280, 720, 24
+import sys
+W, H, FPS = 1920, 1080, 24
+S = W / 1280          # positions below are written for 1280x720 and scaled
 NAVY_DEEP = (17, 28, 51)
 SRC = {k: glob.glob(f'/mnt/user-data/uploads/*{k}-360{s}.mp4')[0] for k, s in [('ball', ''), ('cap', ''), ('jersey', '-b')]}
 
 def frames(path, start, end, speed=1.5):
     """Decoded RGB frames from start..end seconds, sped up by `speed`."""
     cmd = ['ffmpeg', '-v', 'error', '-ss', str(start), '-to', str(end), '-i', path,
-           '-vf', f'setpts=PTS/{speed},fps={FPS},scale={W}:{H}', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-']
+           '-vf', f'setpts=PTS/{speed},fps={FPS},scale={W}:{H}:flags=lanczos,unsharp=5:5:0.5', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-']
     raw = subprocess.run(cmd, capture_output=True, check=True).stdout
     return [np.frombuffer(raw[i:i + W * H * 3], np.uint8).reshape(H, W, 3) for i in range(0, len(raw), W * H * 3)]
 
@@ -21,7 +23,7 @@ def still(path, t):
 
 def logo(name, width):
     im = Image.open(f'/home/claude/vid/logos/{name}.png').convert('RGBA')
-    im = im.crop(im.getbbox())
+    im = im.crop(im.getbbox()); width = round(width * S)
     return im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
 
 def ease_out_back(t):
@@ -37,17 +39,19 @@ def stamp(base, lg, cx, cy, t_in, t, hold):
     a = min(1, k / 0.18) * min(1, (t_in + hold - t) / 0.18)
     l = lg.resize((max(1, round(lg.width * s)), max(1, round(lg.height * s))), Image.LANCZOS)
     alpha = np.asarray(l)[..., 3].astype(float) * a / 255
-    shadow = Image.fromarray((alpha * 120).astype(np.uint8)).filter(ImageFilter.GaussianBlur(6))
+    shadow = Image.fromarray((alpha * 120).astype(np.uint8)).filter(ImageFilter.GaussianBlur(6 * S))
     img = Image.fromarray(base).convert('RGBA')
+    cx, cy = cx * S, cy * S
     x, y = round(cx - l.width / 2), round(cy - l.height / 2)
     sh = Image.new('RGBA', l.size, (0, 0, 0, 0)); sh.putalpha(shadow)
-    img.alpha_composite(sh, (x + 3, y + 5))
+    img.alpha_composite(sh, (x + round(3 * S), y + round(5 * S)))
     ll = l.copy(); ll.putalpha(Image.fromarray((alpha * 255).astype(np.uint8)))
     img.alpha_composite(ll, (x, y))
     return np.asarray(img.convert('RGB'))
 
 def zoom(fr, z, cx, cy):
     if abs(z - 1) < 1e-4: return fr
+    cx, cy = cx * S, cy * S
     im = Image.fromarray(fr); w, h = W / z, H / z
     box = (cx - w * cx / W, cy - h * cy / H, cx - w * cx / W + w, cy - h * cy / H + h)
     return np.asarray(im.resize((W, H), Image.BICUBIC, box=box))
@@ -113,10 +117,10 @@ seq = fade_to(seq, NAVY_DEEP, 12)
 bg = np.zeros((H, W, 3), np.uint8); bg[:] = NAVY_DEEP
 end_logo = logo('ld-reverse', 560)
 for i in range(round(2.6 * FPS)):
-    seq.append(stamp(bg, end_logo, W // 2, H // 2, 0.1, i / FPS, 2.35))
+    seq.append(stamp(bg, end_logo, 640, 360, 0.1, i / FPS, 2.35))
 
 enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-                        '-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '26', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', 'hero.mp4'],
+                        '-an', '-c:v', 'libx264', '-preset', 'slow', '-tune', 'film', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', 'hero-1080.mp4']  # web copies: re-encode at crf 21 (1080p) and crf 22 (720p),
                        stdin=subprocess.PIPE)
 for f in seq: enc.stdin.write(np.ascontiguousarray(f).tobytes())
 enc.stdin.close(); enc.wait()

@@ -13,7 +13,7 @@ Baseball gear for kids that the customer designs: a jersey, a trucker cap and an
   - **Cap:** the customer's logo on the front panel.
   - **Ball:** engraved text or the customer's own artwork.
 - Logo upload with checks: PNG only, up to 10 MB, and a warning when the image is under 1000 px.
-- Hero video (`video/hero.mp4`, 22 s, ~2.2 MB): 360° turns of the ball, cap and jersey made with Adobe Firefly, logos stamped on each piece and a Little Dugout end card (`tools/make-hero-video.py`), silent and looping, with a still poster for visitors who prefer less motion.
+- Hero video (`video/hero.mp4` 1080p ~12 MB for computers, `video/hero-720.mp4` ~4.7 MB for phones, 22 s): 360° turns of the ball, cap and jersey made with Adobe Firefly, logos stamped on each piece and a Little Dugout end card (`tools/make-hero-video.py`), silent and looping, with a still poster for visitors who prefer less motion.
 - Front/back preview of the jersey that the customer can rotate.
 - Bag with quantities and subtotal, kept in the browser so it survives a reload.
 - Brand: the Little Dugout logo in the header, hero, showroom wall and footer (`img/logo.svg`, and `img/logo-reverse.svg` for dark backgrounds), an LD favicon and a link-sharing image.
