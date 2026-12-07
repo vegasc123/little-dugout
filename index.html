@@ -249,7 +249,7 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
 
 /* Ready-to-wear tees (Mini Baller series) */
 .eyebrow-s{display:block;margin-bottom:10px;color:var(--gold-text)}
-#tees{position:relative;border-top:1px solid var(--line);background:linear-gradient(#f6f1e4,#fdfaf2)}
+#tees{position:relative;background:linear-gradient(#f6f1e4,#fdfaf2)}
 .pc-photo.tee{background:radial-gradient(circle at 50% 38%,#fff,var(--tile) 75%)}
 .pc-photo.tee img{object-fit:contain;object-position:50% 50%;padding:6% 4% 24%;background:transparent}
 .slot-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.4cqw;padding:0 8cqw 22cqw;text-align:center;color:var(--muted)}
@@ -258,6 +258,12 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
 .slot-empty span{position:relative;font:600 3.2cqw/1.2 Barlow,sans-serif;letter-spacing:.14em;text-transform:uppercase}
 #teeGrid .pcard{flex-basis:270px}
 .pc-actions .cta[disabled]{opacity:.55;cursor:not-allowed}
+.bridge{padding:64px 0;text-align:center;background:var(--navy);color:#fdfaf2}
+.bridge h2{margin:10px auto 0;max-width:820px;font:900 italic clamp(28px,5vw,46px)/1 var(--display);text-transform:uppercase;color:#fdfaf2}
+.bridge p{margin:14px auto 0;max-width:620px;color:var(--night-muted);font-size:15px;line-height:24px}
+.bridge .eyebrow{color:var(--gold)}
+.bridge a{display:inline-flex;align-items:center;min-height:48px;margin-top:22px;padding:0 26px;background:var(--gold);color:var(--navy);text-decoration:none;font-weight:600}
+.bridge a:hover{color:var(--navy);filter:brightness(1.08)}
 </style>
 </head>
 <body>
@@ -265,7 +271,7 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
 <header>
   <div class="wrap head">
     <a class="brand" href="#top"><img src="img/logo.svg" alt="Little Dugout" width="88" height="52"></a>
-    <nav class="main caps" data-i18n-aria="navAria"><a href="#products" data-i18n="navProducts"></a><a href="#design" data-i18n="navDesign"></a><a href="#tees" data-i18n="navTees"></a><a href="#instagram">Instagram</a><a href="#contact" data-i18n="navContact"></a></nav>
+    <nav class="main caps" data-i18n-aria="navAria"><a href="#tees" data-i18n="navTees"></a><a href="#products" data-i18n="navProducts"></a><a href="#design" data-i18n="navDesign"></a><a href="#instagram">Instagram</a><a href="#contact" data-i18n="navContact"></a></nav>
     <div class="tools">
       <button class="lang caps" id="langBtn" type="button"></button>
       <button class="linkbtn caps" id="bagBtn" type="button" aria-expanded="false" aria-controls="bag"><span data-i18n="bag"></span> (<span id="bagCount">0</span>)</button>
@@ -287,6 +293,24 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
   <div class="wrap cap">
     <div><div class="label eyebrow" data-i18n="eyebrow"></div><h1 data-i18n="headline"></h1></div>
     <a class="caps" href="#design" data-i18n="startDesign"></a>
+  </div>
+</section>
+
+<section id="tees">
+  <div class="wrap block">
+    <div class="label eyebrow-s" data-i18n="teeEyebrow"></div>
+    <h2 class="big" data-i18n="teeTitle"></h2>
+    <p class="kicker" data-i18n="teeKicker"></p>
+    <div class="cards" id="teeGrid"></div>
+  </div>
+</section>
+
+<section class="night bridge" id="custom">
+  <div class="wrap">
+    <div class="label eyebrow" data-i18n="bridgeEyebrow"></div>
+    <h2 data-i18n="bridgeTitle"></h2>
+    <p data-i18n="bridgeText"></p>
+    <a class="caps" href="#products" data-i18n="bridgeCta"></a>
   </div>
 </section>
 
@@ -377,15 +401,6 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
   </div>
 </section>
 
-<section id="tees">
-  <div class="wrap block">
-    <div class="label eyebrow-s" data-i18n="teeEyebrow"></div>
-    <h2 class="big" data-i18n="teeTitle"></h2>
-    <p class="kicker" data-i18n="teeKicker"></p>
-    <div class="cards" id="teeGrid"></div>
-  </div>
-</section>
-
 <section id="instagram" style="border-top:1px solid var(--line)">
   <div class="wrap block">
     <div class="ighead">
@@ -420,7 +435,7 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
       <form id="news"><input id="email" type="email" placeholder="you@email.com" autocomplete="email" required><button type="submit" data-i18n="subscribe"></button></form>
       <div class="msg" id="newsMsg" aria-live="polite"></div>
     </div>
-    <nav data-i18n-aria="shop"><div class="label" data-i18n="shop"></div><a href="#products" data-i18n="navProducts"></a><a href="#design" data-i18n="navDesign"></a><a href="#tees" data-i18n="navTees"></a><a href="#contact" data-i18n="navContact"></a></nav>
+    <nav data-i18n-aria="shop"><div class="label" data-i18n="shop"></div><a href="#tees" data-i18n="navTees"></a><a href="#products" data-i18n="navProducts"></a><a href="#design" data-i18n="navDesign"></a><a href="#contact" data-i18n="navContact"></a></nav>
     <nav data-i18n-aria="helpNav"><div class="label" data-i18n="helpNav"></div><a href="#top" data-i18n="sizeGuide"></a><a href="#top" data-i18n="shipping"></a><a href="#top" data-i18n="returns"></a></nav>
     <nav data-i18n-aria="more"><div class="label" data-i18n="more"></div><a href="#top" data-i18n="terms"></a><a href="#top" data-i18n="privacy"></a><a href="https://www.instagram.com/lucabaseball15/">Instagram</a></nav>
   </div>
@@ -448,10 +463,10 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
   ];
   var T = {
     en: {
-      bar: 'Design your own · Made to order', navAria: 'Sections', navProducts: 'Products', navDesign: 'Design', navContact: 'Contact',
+      bar: 'Design your own · Made to order', navAria: 'Sections', navProducts: 'Custom', navDesign: 'Design', navContact: 'Contact',
       bag: 'Bag', yourBag: 'Your bag', bagEmpty: 'Nothing in your bag yet.', subtotal: 'Subtotal', checkoutSoon: 'Checkout is coming soon.', bagClear: 'Empty bag', remove: 'Remove', less: 'One less', more1: 'One more',
       videoPh: '[Video: kids playing in the gear · goes here, muted]', eyebrow: 'Baseball for kids', headline: 'A jersey, a cap and a ball. You design them.', startDesign: 'Start designing',
-      cardsTitle: 'Design your own', cardsKicker: 'Three pieces you make yours: name, number and logo. Tap a card to flip it.', roomTitle: 'The showroom', roomKicker: 'Walk the rack. Open a piece to see its player card.', seeCard: 'See the card', prevPiece: 'Previous piece', nextPiece: 'Next piece', closeCard: 'Close card', pieceOf: function (i, n) { return 'Piece ' + i + ' of ' + n; }, flip: 'Flip card', from: 'From', scouting: 'Scouting report', stPrice: 'Price', stSizes: 'Sizes', stCustom: 'Custom', stMade: 'Made', madeTo: 'To order, one by one', series: 'Little Dugout · 2026 Series', customEyebrow: 'Custom shop', navTees: 'Tees', teeEyebrow: 'Ready to wear', teeTitle: 'The Mini Baller series', teeKicker: 'Seven tees drawn by us. No design needed: pick your favorite, pick your size. Tap a card to flip it.', batting: 'Batting order', teeStyle: 'Style', teeStyleVal: 'Ready to wear, ready to play', teeSeries: 'Little Dugout · Mini Baller Series', comingSoon: 'Coming soon', mockSoon: 'Photo coming soon', teeAria: 'Tee',
+      cardsTitle: 'Design your own', cardsKicker: 'Three pieces you make yours: name, number and logo. Tap a card to flip it.', roomTitle: 'The showroom', roomKicker: 'Walk the rack. Open a piece to see its player card.', seeCard: 'See the card', prevPiece: 'Previous piece', nextPiece: 'Next piece', closeCard: 'Close card', pieceOf: function (i, n) { return 'Piece ' + i + ' of ' + n; }, flip: 'Flip card', from: 'From', scouting: 'Scouting report', stPrice: 'Price', stSizes: 'Sizes', stCustom: 'Custom', stMade: 'Made', madeTo: 'To order, one by one', series: 'Little Dugout · 2026 Series', customEyebrow: 'Custom shop', bridgeEyebrow: 'Made your way', bridgeTitle: 'Looking for something special for a loved one, or a bigger order?', bridgeText: 'Make it yours. Add a name, a number and your own logo to a jersey, a cap or a baseball. Team and bulk orders are welcome.', bridgeCta: 'See the custom pieces', navTees: 'Tees', teeEyebrow: 'Ready to wear', teeTitle: 'The Mini Baller series', teeKicker: 'Seven tees drawn by us. No design needed: pick your favorite, pick your size. Tap a card to flip it.', batting: 'Batting order', teeStyle: 'Style', teeStyleVal: 'Ready to wear, ready to play', teeSeries: 'Little Dugout · Mini Baller Series', comingSoon: 'Coming soon', mockSoon: 'Photo coming soon', teeAria: 'Tee',
       roles: { jersey: 'Leadoff', cap: 'Cleanup', ball: 'Closer' }, customs: { jersey: 'Name, number and logo', cap: 'Your logo', ball: 'Engraved text or artwork' },
       threePieces: 'Three pieces', designLink: 'Design it', design: 'Design', product: 'Product',
       nameLabel: 'Name · back, up to 12 letters', numberLabel: 'Number · front and back', engraveLabel: 'Engraved text · up to 16 letters',
@@ -489,10 +504,10 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
       }
     },
     es: {
-      bar: 'Diseña la tuya · Hecho a pedido', navAria: 'Secciones', navProducts: 'Productos', navDesign: 'Diseñar', navContact: 'Contacto',
+      bar: 'Diseña la tuya · Hecho a pedido', navAria: 'Secciones', navProducts: 'A medida', navDesign: 'Diseñar', navContact: 'Contacto',
       bag: 'Bolsa', yourBag: 'Tu bolsa', bagEmpty: 'Todavía no has agregado nada.', subtotal: 'Subtotal', checkoutSoon: 'El pago estará disponible pronto.', bagClear: 'Vaciar bolsa', remove: 'Quitar', less: 'Uno menos', more1: 'Uno más',
       videoPh: '[Video: niños jugando con las piezas · va aquí, sin sonido]', eyebrow: 'Béisbol para niños', headline: 'Un jersey, una gorra y una pelota. Tú los diseñas.', startDesign: 'Empezar a diseñar',
-      cardsTitle: 'Diseña la tuya', cardsKicker: 'Tres piezas que haces tuyas: nombre, número y logo. Toca una tarjeta para darle vuelta.', roomTitle: 'El showroom', roomKicker: 'Recorre el perchero. Abre una pieza para ver su tarjeta de jugador.', seeCard: 'Ver la tarjeta', prevPiece: 'Pieza anterior', nextPiece: 'Pieza siguiente', closeCard: 'Cerrar tarjeta', pieceOf: function (i, n) { return 'Pieza ' + i + ' de ' + n; }, flip: 'Voltear tarjeta', from: 'Desde', scouting: 'Reporte del scout', stPrice: 'Precio', stSizes: 'Tallas', stCustom: 'Personaliza', stMade: 'Hecho', madeTo: 'A pedido, uno por uno', series: 'Little Dugout · Serie 2026', customEyebrow: 'Taller a medida', navTees: 'Camisetas', teeEyebrow: 'Listas para usar', teeTitle: 'La serie Mini Baller', teeKicker: 'Siete camisetas dibujadas por nosotros. No hay que diseñar nada: elige tu favorita y tu talla. Toca una tarjeta para darle vuelta.', batting: 'Orden al bate', teeStyle: 'Estilo', teeStyleVal: 'Lista para usar, lista para jugar', teeSeries: 'Little Dugout · Serie Mini Baller', comingSoon: 'Próximamente', mockSoon: 'Foto próximamente', teeAria: 'Camiseta',
+      cardsTitle: 'Diseña la tuya', cardsKicker: 'Tres piezas que haces tuyas: nombre, número y logo. Toca una tarjeta para darle vuelta.', roomTitle: 'El showroom', roomKicker: 'Recorre el perchero. Abre una pieza para ver su tarjeta de jugador.', seeCard: 'Ver la tarjeta', prevPiece: 'Pieza anterior', nextPiece: 'Pieza siguiente', closeCard: 'Cerrar tarjeta', pieceOf: function (i, n) { return 'Pieza ' + i + ' de ' + n; }, flip: 'Voltear tarjeta', from: 'Desde', scouting: 'Reporte del scout', stPrice: 'Precio', stSizes: 'Tallas', stCustom: 'Personaliza', stMade: 'Hecho', madeTo: 'A pedido, uno por uno', series: 'Little Dugout · Serie 2026', customEyebrow: 'Taller a medida', bridgeEyebrow: 'A tu manera', bridgeTitle: '¿Buscas un detalle para un ser querido o tienes un pedido más grande?', bridgeText: 'Hazlo tuyo. Ponle nombre, número y tu propio logo a una jersey, una gorra o una bola. Los pedidos de equipos y al por mayor son bienvenidos.', bridgeCta: 'Ver las piezas a medida', navTees: 'Camisetas', teeEyebrow: 'Listas para usar', teeTitle: 'La serie Mini Baller', teeKicker: 'Siete camisetas dibujadas por nosotros. No hay que diseñar nada: elige tu favorita y tu talla. Toca una tarjeta para darle vuelta.', batting: 'Orden al bate', teeStyle: 'Estilo', teeStyleVal: 'Lista para usar, lista para jugar', teeSeries: 'Little Dugout · Serie Mini Baller', comingSoon: 'Próximamente', mockSoon: 'Foto próximamente', teeAria: 'Camiseta',
       roles: { jersey: 'Primer bate', cap: 'Cuarto bate', ball: 'Cerrador' }, customs: { jersey: 'Nombre, número y logo', cap: 'Tu logo', ball: 'Texto grabado o diseño' },
       threePieces: 'Tres piezas', designLink: 'Diseñar', design: 'Diseñar', product: 'Producto',
       nameLabel: 'Nombre · espalda, hasta 12 letras', numberLabel: 'Número · frente y espalda', engraveLabel: 'Texto grabado · hasta 16 letras',
