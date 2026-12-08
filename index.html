@@ -61,7 +61,7 @@ nav.main a{text-decoration:none;padding:14px 0}
 .hero h1{margin:8px 0 0;font-weight:400;font-size:28px;line-height:36px;max-width:460px}
 .hero .eyebrow{color:var(--gold)}
 .hero a{color:var(--white);display:inline-flex;align-items:center;min-height:44px;text-underline-offset:6px}
-section.block{padding-block:56px 64px}
+.block{padding-block:56px 64px}
 h2{margin:0;font-weight:400;font-size:20px;line-height:28px;color:var(--navy)}
 /* ---- Baseball cursor (mouse and trackpad only; phones have no cursor) ---- */
 @media (pointer:fine){
@@ -145,7 +145,7 @@ h2.big{font:900 italic clamp(34px,6vw,56px)/.95 var(--display);text-transform:up
 .pc-no b{display:block;font:900 italic 7cqw/1 var(--display);color:var(--gold);text-align:right;letter-spacing:0}
 .pc-plate{position:absolute;z-index:2;left:6cqw;right:18cqw;bottom:6cqw;background:#fdfaf2;border-left:2.2cqw solid var(--gold);padding:2cqw 3cqw;box-shadow:.9cqw .9cqw 0 var(--deep)}
 .pc-plate small{display:block;font:600 3.2cqw/1.1 Barlow,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-text)}
-.pc-plate strong{display:block;margin-top:.8cqw;font:900 7.6cqw/1 var(--display);text-transform:uppercase;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-plate strong{display:block;margin-top:.8cqw;font:900 6.2cqw/1.05 var(--display);text-transform:uppercase;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pc-seal{position:absolute;z-index:3;right:3cqw;bottom:3cqw;width:20cqw;height:20cqw;border-radius:50%;background:var(--gold);border:1cqw solid #fdfaf2;box-shadow:0 0 0 .5cqw var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--navy);transform:rotate(-8deg)}
 .pc-seal span{font:600 2.6cqw/1 Barlow,sans-serif;letter-spacing:.14em;text-transform:uppercase}
 .pc-seal b{font:900 5.6cqw/1.05 var(--display)}
@@ -210,7 +210,7 @@ input[type=file]{min-height:44px;font-size:14px}
 .userlogo{position:absolute;height:auto;transform:translate(-50%,-50%);cursor:move;touch-action:none;outline:1px dashed var(--ctl);outline-offset:4px}
 .turn{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
 .turn input{flex:1 1 160px;min-width:0}
-.ighead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 32px}
+.ighead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px}
 .ighead a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:6px}
 .reels{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:24px}
 .reels .ph{aspect-ratio:9/16;background:var(--tile);display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;color:var(--muted)}
@@ -258,6 +258,7 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
 .slot-empty svg{position:relative;width:34cqw;height:auto;color:rgba(27,42,74,.38)}
 .slot-empty span{position:relative;font:600 3.2cqw/1.2 Barlow,sans-serif;letter-spacing:.14em;text-transform:uppercase}
 #teeGrid .pcard{flex-basis:270px}
+@media (max-width:600px){#teeGrid .pcard{flex-basis:min(320px,100%)}.block{padding-block:44px 52px}}
 .sw{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px}
 .sw-b{width:22px;height:22px;border-radius:50%;border:2px solid #fdfaf2;box-shadow:0 0 0 1px rgba(27,42,74,.35);cursor:pointer;padding:0}
 .sw-b[aria-pressed=true]{box-shadow:0 0 0 2.5px var(--navy)}
