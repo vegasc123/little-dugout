@@ -237,6 +237,20 @@ footer{background:var(--navy);color:var(--white)}
 .legal .powered b{color:var(--gold);font-weight:600}
 .legal .powered:hover b{text-decoration:underline;text-underline-offset:4px}
 .legal .brand{color:var(--white);font-size:20px;min-height:0}.legal .brand span{color:var(--gold)}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.story-photos{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:12px}
+.sp{margin:0;overflow:hidden;background:var(--tile)}
+.sp-a{grid-column:1/3;aspect-ratio:3/2}.sp-b,.sp-c{aspect-ratio:1/1}
+.sp img{display:block;width:100%;height:100%;object-fit:cover}
+.sp-ph{display:flex;align-items:center;justify-content:center;height:100%;border:2px dashed var(--ctl);color:var(--muted);font:600 12px/1.2 Barlow,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:12px}
+.story-text h2{margin:0 0 20px}
+.story-text p{max-width:56ch;margin:0 0 16px;line-height:1.6}
+.st-facts{list-style:none;margin:24px 0;padding:0;display:flex;flex-wrap:wrap;gap:12px 32px}
+.st-facts li{display:flex;flex-direction:column;gap:2px}
+.st-facts b{font:800 32px/1 var(--display);color:var(--navy)}
+.st-facts span{font:600 11px/1.3 Barlow,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-text)}
+.st-sign{font-weight:600;color:var(--navy)}
+@media (max-width:860px){.story{grid-template-columns:1fr;gap:28px}}
 @media (max-width:600px){.wrap{padding-inline:20px}}
 @media (max-width:600px){.head{gap:0 12px}.brand img{height:44px}nav.main{order:3;flex:1 0 100%;flex-wrap:nowrap;justify-content:space-between;gap:0;border-top:1px solid var(--line)}nav.main a{padding:12px 0;font-size:11px;letter-spacing:.06em;white-space:nowrap}.tools{gap:14px}.tools .caps{font-size:11px;letter-spacing:.06em}}
 .lang{min-height:44px;padding:0 4px;border:0;background:none;color:var(--navy);cursor:pointer}
@@ -415,6 +429,29 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
   </div>
 </section>
 
+<section id="story" style="border-top:1px solid var(--line)">
+  <div class="wrap block story">
+    <div class="story-photos" aria-label="Luca with his mom and dad">
+      <figure class="sp sp-a"><div class="sp-ph" data-i18n="spPh"></div></figure>
+      <figure class="sp sp-b"><div class="sp-ph" data-i18n="spPh"></div></figure>
+      <figure class="sp sp-c"><div class="sp-ph" data-i18n="spPh"></div></figure>
+    </div>
+    <div class="story-text">
+      <div class="label eyebrow-s" data-i18n="stEyebrow"></div>
+      <h2 class="big" data-i18n="stTitle"></h2>
+      <p data-i18n="stP1"></p>
+      <p data-i18n="stP2"></p>
+      <ul class="st-facts">
+        <li><b data-i18n="stF1b"></b><span data-i18n="stF1"></span></li>
+        <li><b data-i18n="stF2b"></b><span data-i18n="stF2"></span></li>
+        <li><b data-i18n="stF3b"></b><span data-i18n="stF3"></span></li>
+      </ul>
+      <p data-i18n="stP3"></p>
+      <p class="st-sign" data-i18n="stSign"></p>
+    </div>
+  </div>
+</section>
+
 <section id="instagram" style="border-top:1px solid var(--line)">
   <div class="wrap block">
     <div class="ighead">
@@ -492,6 +529,12 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
       notPng: 'That file is not a PNG. Upload your logo as a PNG with a transparent background.', tooBig: 'That file is over 10 MB. Upload a lighter version.', unreadable: 'We could not read that file. Try another PNG.',
       logoSmall: function (w, h) { return 'Your logo is ' + w + ' × ' + h + ' px. It shows on screen, but we need at least 1000 px to produce it well.'; },
       logoOk: function (w, h) { return 'Logo ready: ' + w + ' × ' + h + ' px.'; },
+      stEyebrow: 'Our story', stTitle: 'Meet Luca', spPh: 'Family photo',
+      stP1: "Luca isn't even three years old, and he has been hitting baseballs since he could walk. Today he takes swings off a pitching machine at around 30 mph, in Spanish at home and in front of a camera that his mom and dad hold.",
+      stP2: "We opened @lucabaseball15 in September 2026 just to share his progress. His videos took off: reels past two million views, followers from the US, Venezuela, the Dominican Republic and beyond, and the first brands reaching out. Little Dugout grew out of that, as gear for kids who live baseball.",
+      stF1b: '3', stF1: 'Years old, almost', stF2b: '30 mph', stF2: 'Machine pitches he hits', stF3b: '2M+', stF3: 'Views on his reels',
+      stP3: "This page is also for you, if you are a parent who sees something special in your child's sport: a talent, a hunger, a dream. We believe those kids deserve a family that backs them all the way, with time, patience and belief. That is what we are trying to do for Luca, and we want to cheer you on while you do it for yours.",
+      stSign: 'Mom and Dad, and Luca',
       igTitle: 'Luca on Instagram', igText: 'The little slugger behind the shop. His videos have millions of views.', igFollow: 'Follow @lucabaseball15 on Instagram', igView: 'View on Instagram',
       contactTitle: 'Need something more specific?', contactText: 'Team orders, a different color, a special design: tell us what you have in mind and we will get back to you.',
       cName: 'Your name', cEmail: 'Your email', cAbout: 'What is it about?', cMsg: 'Tell us what you need', cSend: 'Send request',
@@ -533,6 +576,12 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
       notPng: 'Ese archivo no es PNG. Sube tu logo en PNG con fondo transparente.', tooBig: 'El archivo pesa más de 10 MB. Sube una versión más liviana.', unreadable: 'No pudimos leer ese archivo. Prueba con otro PNG.',
       logoSmall: function (w, h) { return 'Tu logo mide ' + w + ' × ' + h + ' px. Se ve en pantalla, pero para producir bien necesitamos al menos 1000 px.'; },
       logoOk: function (w, h) { return 'Logo listo: ' + w + ' × ' + h + ' px.'; },
+      stEyebrow: 'Nuestra historia', stTitle: 'Conoce a Luca', spPh: 'Foto familiar',
+      stP1: "Luca todavía no cumple tres años y le pega a la pelota desde que aprendió a caminar. Hoy batea lanzamientos de una máquina a unas 30 mph, hablando español en casa y frente a una cámara que sostienen su mamá y su papá.",
+      stP2: "Abrimos @lucabaseball15 en septiembre de 2026 solo para compartir su progreso. Sus videos despegaron: reels con más de dos millones de vistas, seguidores de Estados Unidos, Venezuela, República Dominicana y más, y las primeras marcas escribiéndonos. De ahí nació Little Dugout, ropa y equipo para niños que viven el béisbol.",
+      stF1b: '3', stF1: 'Años, casi', stF2b: '30 mph', stF2: 'Lanzamientos de máquina que batea', stF3b: '2M+', stF3: 'Vistas en sus reels',
+      stP3: "Esta página también es para ti, si eres papá o mamá y ves algo especial en el deporte de tu hijo: un talento, unas ganas, un sueño. Creemos que esos niños merecen una familia que los apoye a todo dar, con tiempo, paciencia y fe. Eso es lo que intentamos hacer por Luca, y queremos animarte mientras lo haces por el tuyo.",
+      stSign: 'Mamá y papá, y Luca',
       igTitle: 'Luca en Instagram', igText: 'El pequeño bateador detrás de la tienda. Sus videos suman millones de vistas.', igFollow: 'Seguir a @lucabaseball15 en Instagram', igView: 'Ver en Instagram',
       contactTitle: '¿Necesitas algo más específico?', contactText: 'Pedidos para un equipo, otro color, un diseño especial: cuéntanos qué tienes en mente y te respondemos.',
       cName: 'Tu nombre', cEmail: 'Tu correo', cAbout: '¿De qué se trata?', cMsg: 'Cuéntanos qué necesitas', cSend: 'Enviar solicitud',
