@@ -305,6 +305,9 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
 .sw-b:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .sw-l{flex-basis:100%;text-align:center;font:600 12px/1 Barlow,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .pc-actions .cta[disabled]{opacity:.55;cursor:not-allowed}
+.tsz{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px}.tsz select{min-height:36px;padding:0 10px;border:1px solid var(--ctl);background:var(--white);color:var(--ink);font:inherit}.pcard>.msg{display:block;text-align:center;margin-top:6px}
+#checkoutBtn{margin-top:12px}#checkoutBtn[disabled]{opacity:.6;cursor:wait}
+#bag .msg{margin:8px 0 0}
 .bridge{padding:64px 0;text-align:center;background:var(--navy);color:#fdfaf2}
 .bridge h2{margin:10px auto 0;max-width:820px;font:900 italic clamp(28px,5vw,46px)/1 var(--display);text-transform:uppercase;color:#fdfaf2}
 .bridge p{margin:14px auto 0;max-width:620px;color:var(--night-muted);font-size:15px;line-height:24px}
@@ -329,7 +332,10 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
     <p class="muted" id="bagEmpty" style="margin:8px 0 0" data-i18n="bagEmpty"></p>
     <div id="bagList"></div>
     <div class="total" id="bagTotal"><span data-i18n="subtotal"></span><span id="bagSum"></span></div>
+    <p class="note" id="bagCustomNote" data-i18n="customNote" hidden></p>
     <p class="note" data-i18n="checkoutSoon"></p>
+    <button class="cta" id="checkoutBtn" type="button" data-i18n="checkout"></button>
+    <p class="msg" id="bagMsg" role="status" aria-live="polite"></p>
     <button class="linkbtn caps u" id="bagClear" type="button" data-i18n="bagClear"></button>
   </div>
 </header>
@@ -541,7 +547,7 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
   var T = {
     en: {
       bar: 'Design your own · Made to order', navAria: 'Sections', navProducts: 'Custom', navDesign: 'Design', navContact: 'Contact',
-      bag: 'Bag', yourBag: 'Your bag', bagEmpty: 'Nothing in your bag yet.', subtotal: 'Subtotal', checkoutSoon: 'Checkout is coming soon.', bagClear: 'Empty bag', remove: 'Remove', less: 'One less', more1: 'One more',
+      bag: 'Bag', yourBag: 'Your bag', bagEmpty: 'Nothing in your bag yet.', subtotal: 'Subtotal', checkoutSoon: "Shipping is added at checkout (US only). Shipping outside the US? Contact us.", checkout: 'Checkout', checkoutGo: 'Taking you to secure payment…', checkoutErr: "We could not start the payment. Please try again or contact us.", checkoutOff: "Online payment is not available yet. Please contact us to order.", paidMsg: "Thank you! Your order is in. Stripe will email you the receipt.", cancelMsg: 'Payment cancelled. Your bag is still here.', customNote: "Custom pieces: your card is authorized now and charged only after we confirm your design.", addTee: 'Add to bag', teeSizeLbl: 'Size', teeAdded: 'Added to your bag: ', bagClear: 'Empty bag', remove: 'Remove', less: 'One less', more1: 'One more',
       videoPh: '[Video: kids playing in the gear · goes here, muted]', eyebrow: 'Baseball for kids', headline: 'A jersey, a cap and a ball. You design them.', startDesign: 'Start designing',
       cardsTitle: 'Design your own', cardsKicker: 'Three pieces you make yours: name, number and logo. Tap a card to flip it.', roomTitle: 'The showroom', roomKicker: 'Walk the rack. Open a piece to see its player card.', seeCard: 'See the card', prevPiece: 'Previous piece', nextPiece: 'Next piece', closeCard: 'Close card', pieceOf: function (i, n) { return 'Piece ' + i + ' of ' + n; }, flip: 'Flip card', from: 'From', scouting: 'Scouting report', stPrice: 'Price', stSizes: 'Sizes', stCustom: 'Custom', stMade: 'Made', madeTo: 'To order, one by one', series: 'Little Dugout · 2026 Series', customEyebrow: 'Custom shop', bridgeEyebrow: 'Made your way', bridgeTitle: 'Looking for something special for a loved one, or a bigger order?', bridgeText: 'Make it yours. Add a name, a number and your own logo to a jersey, a cap or a baseball. Team and bulk orders are welcome.', bridgeCta: 'See the custom pieces', navTees: 'Tees', teeLink: 'See the colors', teeEyebrow: 'Ready to wear', teeTitle: 'The Mini Baller series', teeKicker: 'Six tees drawn by us. No design needed: pick your favorite, your color and your size. Tap a card to flip it.', batting: 'Batting order', teeStyle: 'Style', teeStyleVal: 'Ready to wear, ready to play', teeSeries: 'Little Dugout · Mini Baller Series', comingSoon: 'Coming soon', mockSoon: 'Photo coming soon', teeAria: 'Tee',
       roles: { jersey: 'Leadoff', cap: 'Cleanup', ball: 'Closer' }, customs: { jersey: 'Name, number and logo', cap: 'Your logo', ball: 'Engraved text or artwork' },
@@ -588,7 +594,7 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
     },
     es: {
       bar: 'Diseña la tuya · Hecho a pedido', navAria: 'Secciones', navProducts: 'A medida', navDesign: 'Diseñar', navContact: 'Contacto',
-      bag: 'Bolsa', yourBag: 'Tu bolsa', bagEmpty: 'Todavía no has agregado nada.', subtotal: 'Subtotal', checkoutSoon: 'El pago estará disponible pronto.', bagClear: 'Vaciar bolsa', remove: 'Quitar', less: 'Uno menos', more1: 'Uno más',
+      bag: 'Bolsa', yourBag: 'Tu bolsa', bagEmpty: 'Todavía no has agregado nada.', subtotal: 'Subtotal', checkoutSoon: "El envío se agrega al pagar (solo Estados Unidos). ¿Envío fuera de EE. UU.? Contáctanos.", checkout: 'Pagar', checkoutGo: 'Te llevamos al pago seguro…', checkoutErr: "No pudimos iniciar el pago. Inténtalo de nuevo o contáctanos.", checkoutOff: "El pago en línea todavía no está disponible. Contáctanos para pedir.", paidMsg: "¡Gracias! Tu pedido está en camino. Stripe te enviará el recibo por correo.", cancelMsg: 'Pago cancelado. Tu bolsa sigue aquí.', customNote: "Piezas personalizadas: tu tarjeta se autoriza ahora y se cobra solo cuando confirmemos tu diseño.", addTee: 'Agregar a la bolsa', teeSizeLbl: 'Talla', teeAdded: 'Agregado a tu bolsa: ', bagClear: 'Vaciar bolsa', remove: 'Quitar', less: 'Uno menos', more1: 'Uno más',
       videoPh: '[Video: niños jugando con las piezas · va aquí, sin sonido]', eyebrow: 'Béisbol para niños', headline: 'Un jersey, una gorra y una pelota. Tú los diseñas.', startDesign: 'Empezar a diseñar',
       cardsTitle: 'Diseña la tuya', cardsKicker: 'Tres piezas que haces tuyas: nombre, número y logo. Toca una tarjeta para darle vuelta.', roomTitle: 'El showroom', roomKicker: 'Recorre el perchero. Abre una pieza para ver su tarjeta de jugador.', seeCard: 'Ver la tarjeta', prevPiece: 'Pieza anterior', nextPiece: 'Pieza siguiente', closeCard: 'Cerrar tarjeta', pieceOf: function (i, n) { return 'Pieza ' + i + ' de ' + n; }, flip: 'Voltear tarjeta', from: 'Desde', scouting: 'Reporte del scout', stPrice: 'Precio', stSizes: 'Tallas', stCustom: 'Personaliza', stMade: 'Hecho', madeTo: 'A pedido, uno por uno', series: 'Little Dugout · Serie 2026', customEyebrow: 'Taller a medida', bridgeEyebrow: 'A tu manera', bridgeTitle: '¿Buscas un detalle para un ser querido o tienes un pedido más grande?', bridgeText: 'Hazlo tuyo. Ponle nombre, número y tu propio logo a una jersey, una gorra o una bola. Los pedidos de equipos y al por mayor son bienvenidos.', bridgeCta: 'Ver las piezas a medida', navTees: 'Camisetas', teeLink: 'Ver los colores', teeEyebrow: 'Listas para usar', teeTitle: 'La serie Mini Baller', teeKicker: 'Seis camisetas dibujadas por nosotros. No hay que diseñar nada: elige tu favorita, tu color y tu talla. Toca una tarjeta para darle vuelta.', batting: 'Orden al bate', teeStyle: 'Estilo', teeStyleVal: 'Lista para usar, lista para jugar', teeSeries: 'Little Dugout · Serie Mini Baller', comingSoon: 'Próximamente', mockSoon: 'Foto próximamente', teeAria: 'Camiseta',
       roles: { jersey: 'Primer bate', cap: 'Cuarto bate', ball: 'Cerrador' }, customs: { jersey: 'Nombre, número y logo', cap: 'Tu logo', ball: 'Texto grabado o diseño' },
@@ -749,10 +755,18 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
       sw.appendChild(bt);
     });
     sw.appendChild(swl);
-    var act = el('div', 'pc-actions'), go = el("button", "cta", Lx.comingSoon); go.type = 'button'; go.disabled = true;
+    var act = el('div', 'pc-actions'), go = el('button', 'cta', Lx.addTee); go.type = 'button';
+    var szw = el('label', 'tsz'), szs = el('select'); szw.appendChild(el('span', 'label', Lx.teeSizeLbl)); TEE_SIZES.forEach(function (z) { var o = el('option', '', Lx.sizes[z]); o.value = z; szs.appendChild(o); }); szw.appendChild(szs);
+    var note = el('span', 'msg'); note.setAttribute('aria-live', 'polite');
+    go.addEventListener('click', function () {
+      var it = { id: 'tee', tee: p.id, color: cur, size: szs.value, qty: 1 };
+      var same = st.cart.filter(function (x) { return x.id === 'tee' && x.tee === it.tee && x.color === it.color && x.size === it.size; })[0];
+      if (same) same.qty += 1; else st.cart.push(it);
+      note.textContent = Lx.teeAdded + tx.name; commit(); openBag(true);
+    });
     var fl = el('button', 'linkbtn caps u', Lx.flip); fl.type = 'button'; fl.addEventListener('click', toggle);
     act.appendChild(go); act.appendChild(fl);
-    a.appendChild(pc); a.appendChild(sw); a.appendChild(act); return a;
+    a.appendChild(pc); a.appendChild(sw); a.appendChild(szw); a.appendChild(act); a.appendChild(note); return a;
   }
 
   // ---- Showroom rack ----
@@ -1067,6 +1081,7 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
   // ---- Bag (kept in the browser so it survives a reload) ----
   function detail(it) {
     var d = [];
+    if (it.id === 'tee') return L().colorNames[it.color] + ' · ' + L().sizeWord + L().sizes[it.size];
     if (it.id === 'jersey') d.push(it.font === 'own' ? L().fonts.own : (it.nombre || L().noName) + ' #' + (it.numero || '0') + (it.font && L().fonts[it.font] ? ' · ' + L().fonts[it.font] : ''));
     if (it.place) d.push(L().customPlace);
     if (it.design) d.push(L().designWord + it.design);
@@ -1077,13 +1092,15 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
     return d.join(' · ');
   }
   function priceOf(id) { var p = CAT.filter(function (c) { return c.id === id; })[0]; return p ? p.price : 0; }
+  function unit(it) { return it.id === 'tee' ? TEES[0].price : priceOf(it.id); }
+  function itemName(it) { return it.id === 'tee' ? L().tees[it.tee].name : L().p[it.id].name; }
   function renderBag() {
-    st.cart = st.cart.filter(function (it) { return it && priceOf(it.id) > 0 && it.qty > 0; });
+    st.cart = st.cart.filter(function (it) { return it && unit(it) > 0 && it.qty > 0 && (it.id !== 'tee' || (L().tees[it.tee] && L().colorNames[it.color])); });
     var count = 0, sum = 0;
     fill($('bagList'), st.cart.map(function (it, i) {
-      count += it.qty; sum += it.qty * priceOf(it.id);
+      count += it.qty; sum += it.qty * unit(it);
       var r = el('div', 'row'), info = el('div', 'info');
-      info.appendChild(el('span', '', L().p[it.id].name)); info.appendChild(el('span', '', detail(it)));
+      info.appendChild(el('span', '', itemName(it))); info.appendChild(el('span', '', detail(it)));
       var q = el('div', 'qty'), minus = el('button', '', '−'), out = el('output', '', String(it.qty)), plus = el('button', '', '+');
       minus.type = plus.type = 'button'; minus.setAttribute('aria-label', L().less); plus.setAttribute('aria-label', L().more1);
       minus.addEventListener('click', function () { it.qty -= 1; commit(); });
@@ -1091,16 +1108,39 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
       q.appendChild(minus); q.appendChild(out); q.appendChild(plus);
       var rm = el('button', 'linkbtn caps u', L().remove); rm.type = 'button';
       rm.addEventListener('click', function () { st.cart.splice(i, 1); commit(); });
-      r.appendChild(info); r.appendChild(q); r.appendChild(el('span', 'price', money(it.qty * priceOf(it.id)))); r.appendChild(rm);
+      r.appendChild(info); r.appendChild(q); r.appendChild(el('span', 'price', money(it.qty * unit(it)))); r.appendChild(rm);
       return r;
     }));
     $('bagCount').textContent = count; $('bagSum').textContent = money(sum);
     $('bagEmpty').hidden = count > 0; $('bagTotal').hidden = count === 0; $('bagClear').hidden = count === 0;
+    $('checkoutBtn').hidden = count === 0;
+    $('bagCustomNote').hidden = !st.cart.some(function (it) { return it.id !== 'tee'; });
   }
   function commit() { save('ld-cart', st.cart); renderBag(); }
   function openBag(open) { $('bag').hidden = !open; $('bagBtn').setAttribute('aria-expanded', open ? 'true' : 'false'); }
   $('bagBtn').addEventListener('click', function () { openBag($('bag').hidden); });
   $('bagClear').addEventListener('click', function () { st.cart = []; commit(); });
+  // ---- Checkout (Stripe's own payment page opens; the card never touches this site) ----
+  var paying = false;
+  $('checkoutBtn').addEventListener('click', function () {
+    if (paying || !st.cart.length) return;
+    paying = true; $('checkoutBtn').disabled = true; $('bagMsg').textContent = L().checkoutGo;
+    var items = st.cart.map(function (it) { return { id: it.id, tee: it.tee, color: it.color, size: it.size, qty: it.qty, font: it.font, nombre: it.nombre, numero: it.numero, texto: it.texto, files: it.files, design: it.design }; });
+    fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: items, lang: lang }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
+      .then(function (x) {
+        if (x.ok && x.j.url) { window.location.href = x.j.url; return; }
+        $('bagMsg').textContent = x.status === 503 ? L().checkoutOff : L().checkoutErr;
+        paying = false; $('checkoutBtn').disabled = false;
+      }, function () { $('bagMsg').textContent = L().checkoutErr; paying = false; $('checkoutBtn').disabled = false; });
+  });
+  (function () {
+    var m = /[?&]checkout=(success|cancel)/.exec(window.location.search);
+    if (!m) return;
+    if (m[1] === 'success') { st.cart = []; commit(); }
+    openBag(true); $('bagMsg').textContent = m[1] === 'success' ? L().paidMsg : L().cancelMsg;
+    if (window.history && history.replaceState) history.replaceState(null, '', window.location.pathname + window.location.hash);
+  })();
   // ---- Saving a design (uploaded files go to storage, the design goes to the database) ----
   var blobLib = null;
   function loadBlob() {
