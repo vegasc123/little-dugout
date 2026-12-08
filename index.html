@@ -253,6 +253,20 @@ footer{background:var(--navy);color:var(--white)}
 @media (max-width:600px){.st-facts{flex-wrap:nowrap;gap:12px}.st-facts b{font-size:26px}.st-facts span{font-size:10px;letter-spacing:.08em}}
 .st-sign{font-weight:600;color:var(--navy)}
 @media (max-width:860px){.story{grid-template-columns:1fr;gap:28px}.story-photos{grid-template-columns:1.1fr 1fr}}
+.igband{background:var(--navy);color:#fdfaf2;border-top:0}
+.igband h2.big{color:#fdfaf2;margin:0 0 10px}.igband .eyebrow-s{color:var(--gold)}.igband .note{color:var(--night-muted);margin:0}
+.igband .cta.follow{background:var(--gold);color:var(--navy)}.igband .cta.follow:hover{color:var(--navy);filter:brightness(1.08)}
+.igband :focus-visible{outline-color:var(--gold)}
+#contact{border-top:1px solid var(--line)}
+.contact .intro{max-width:520px}.contact .intro h2{margin:0 0 16px;font-size:clamp(32px,4.2vw,46px)}.contact .intro p{margin:0 0 16px;max-width:46ch;line-height:1.6}
+.ct-list{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:8px}
+.ct-list li{position:relative;padding-left:22px;font-weight:600;color:var(--navy)}
+.ct-list li::before{content:"";position:absolute;left:0;top:.5em;width:10px;height:10px;background:var(--gold);transform:rotate(45deg)}
+.ct-arrow{display:inline-flex;align-items:center;gap:14px;min-height:44px;color:var(--navy);text-decoration:none;font:800 20px/1 var(--display);letter-spacing:.08em;text-transform:uppercase}
+.ct-arrow:hover{color:var(--gold-text)}
+.ct-arrow svg{display:block;flex:none}
+@media (prefers-reduced-motion:no-preference){.ct-arrow svg{animation:nudge 1.8s ease-in-out infinite}@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}}
+@media (max-width:860px){.ct-arrow svg{transform:rotate(90deg);width:56px;height:20px}@media (prefers-reduced-motion:no-preference){.ct-arrow svg{animation:nudgeY 1.8s ease-in-out infinite}@keyframes nudgeY{0%,100%{transform:rotate(90deg) translateX(0)}50%{transform:rotate(90deg) translateX(8px)}}}}
 @media (max-width:600px){.wrap{padding-inline:20px}}
 @media (max-width:600px){.head{gap:0 12px}.brand img{height:44px}nav.main{order:3;flex:1 0 100%;flex-wrap:nowrap;justify-content:space-between;gap:0;border-top:1px solid var(--line)}nav.main a{padding:12px 0;font-size:11px;letter-spacing:.06em;white-space:nowrap}.tools{gap:14px}.tools .caps{font-size:11px;letter-spacing:.06em}}
 .lang{min-height:44px;padding:0 4px;border:0;background:none;color:var(--navy);cursor:pointer}
@@ -455,10 +469,10 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
   </div>
 </section>
 
-<section id="instagram" style="border-top:1px solid var(--line)">
+<section id="instagram" class="igband">
   <div class="wrap block">
     <div class="ighead">
-      <div><h2 data-i18n="igTitle"></h2><p class="note" style="margin-top:4px" data-i18n="igText"></p></div>
+      <div><div class="label eyebrow-s" data-i18n="igEyebrow"></div><h2 class="big" data-i18n="igTitle"></h2><p class="note" data-i18n="igText"></p></div>
       <a class="cta follow" href="https://www.instagram.com/lucabaseball15/" target="_blank" rel="noopener"><img src="img/instagram.svg" alt="" width="20" height="20" onerror="this.remove()"><span data-i18n="igFollow"></span></a>
     </div>
     <div class="reels" id="reels"></div>
@@ -467,7 +481,13 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
 
 <section id="contact" style="border-top:1px solid var(--line)">
   <div class="wrap block contact">
-    <div class="intro"><h2 data-i18n="contactTitle"></h2><p class="note" style="margin-top:4px" data-i18n="contactText"></p></div>
+    <div class="intro">
+      <div class="label eyebrow-s" data-i18n="contactEyebrow"></div>
+      <h2 class="big" data-i18n="contactTitle"></h2>
+      <p data-i18n="contactText"></p>
+      <ul class="ct-list"><li data-i18n="ctB1"></li><li data-i18n="ctB2"></li><li data-i18n="ctB3"></li></ul>
+      <a class="ct-arrow" href="#cName" aria-label=""><span data-i18n="ctArrow"></span><svg viewBox="0 0 120 40" width="96" height="32" aria-hidden="true" focusable="false"><path d="M2 20h108M92 4l18 16-18 16" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
     <form id="contactForm">
       <div class="rowf">
         <div class="field" style="flex:1 1 200px"><label class="label" for="cName" data-i18n="cName"></label><input id="cName" type="text" autocomplete="name" required></div>
@@ -538,8 +558,8 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
       stF1b: '3', stF1: 'Years old', stF2b: '30 mph', stF2: 'Machine pitches he hits', stF3b: '2M+', stF3: 'Views on his reels',
       stP3: "This page is also for you, if you are a parent who sees something special in your child's sport: a talent, a hunger, a dream. Kids like that deserve a family that backs them all the way, with time, patience and belief. That is what we are trying to do for Luca, and we want to cheer you on while you do it for yours.",
       stSign: "The Vegas Rangel family",
-      igTitle: 'Luca on Instagram', igText: 'The little slugger behind the shop. His videos have millions of views.', igFollow: 'Follow @lucabaseball15 on Instagram', igView: 'View on Instagram',
-      contactTitle: 'Need something more specific?', contactText: 'Team orders, a different color, a special design: tell us what you have in mind and we will get back to you.',
+      igEyebrow: '@lucabaseball15', igTitle: 'Luca on Instagram', igText: 'The little slugger behind the shop. His videos have millions of views.', igFollow: 'Follow @lucabaseball15 on Instagram', igView: 'View on Instagram',
+      contactEyebrow: 'Teams & leagues', contactTitle: 'Got a team? We can outfit the whole league.', contactText: "Uniforms, caps, tees and warm-ups for teams, leagues and tournaments, all with your names, numbers and logos. Tell us what you need and we will send you a quote.", ctB1: 'Full-team uniforms and jerseys', ctB2: 'Caps, tees and warm-ups', ctB3: 'Names, numbers and your club logo', ctArrow: 'Request a quote',
       cName: 'Your name', cEmail: 'Your email', cAbout: 'What is it about?', cMsg: 'Tell us what you need', cSend: 'Send request',
       aboutOpts: ['A custom design', 'A team or bulk order', 'A question about a product', 'Something else'],
       cOpening: 'Opening your email app to send the request…', cSoon: 'Thanks! This inbox is still being set up. For now, message us on Instagram @lucabaseball15.',
@@ -585,8 +605,8 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
       stF1b: '3', stF1: 'Años de edad', stF2b: '30 mph', stF2: 'Lanzamientos de máquina que batea', stF3b: '2M+', stF3: 'Vistas en sus reels',
       stP3: "Esta página también es para ti, si eres papá o mamá y ves algo especial en el deporte de tu hijo: un talento, unas ganas, un sueño. Los niños así merecen una familia que los apoye a todo dar, con tiempo, paciencia y fe. Eso es lo que intentamos hacer por Luca, y queremos animarte mientras lo haces por el tuyo.",
       stSign: "La familia Vegas Rangel",
-      igTitle: 'Luca en Instagram', igText: 'El pequeño bateador detrás de la tienda. Sus videos suman millones de vistas.', igFollow: 'Seguir a @lucabaseball15 en Instagram', igView: 'Ver en Instagram',
-      contactTitle: '¿Necesitas algo más específico?', contactText: 'Pedidos para un equipo, otro color, un diseño especial: cuéntanos qué tienes en mente y te respondemos.',
+      igEyebrow: '@lucabaseball15', igTitle: 'Luca en Instagram', igText: 'El pequeño bateador detrás de la tienda. Sus videos suman millones de vistas.', igFollow: 'Seguir a @lucabaseball15 en Instagram', igView: 'Ver en Instagram',
+      contactEyebrow: 'Equipos y ligas', contactTitle: '¿Tienes un equipo? Vestimos a toda la liga.', contactText: "Uniformes, gorras, camisetas y ropa de calentamiento para equipos, ligas y torneos, con sus nombres, números y logos. Cuéntanos qué necesitas y te enviamos una cotización.", ctB1: 'Uniformes completos para todo el equipo', ctB2: 'Gorras, camisetas y ropa de calentamiento', ctB3: 'Nombres, números y el logo de tu club', ctArrow: 'Pide tu cotización',
       cName: 'Tu nombre', cEmail: 'Tu correo', cAbout: '¿De qué se trata?', cMsg: 'Cuéntanos qué necesitas', cSend: 'Enviar solicitud',
       aboutOpts: ['Un diseño a medida', 'Un pedido para equipo o por cantidad', 'Una pregunta sobre un producto', 'Otra cosa'],
       cOpening: 'Abriendo tu aplicación de correo para enviar la solicitud…', cSoon: '¡Gracias! Este buzón todavía se está configurando. Por ahora, escríbenos por Instagram a @lucabaseball15.',
@@ -639,7 +659,7 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
     for (var j = 0; j < ar.length; j++) ar[j].setAttribute('aria-label', L()[ar[j].getAttribute('data-i18n-aria')]);
     $('langBtn').textContent = L().langBtn; $('langBtn').setAttribute('aria-label', L().langAria);
     document.title = 'Little Dugout — ' + L().eyebrow;
-    var sel = $('cAbout'), keep = sel.selectedIndex;
+    var sel = $('cAbout'), keep = sel.options.length ? sel.selectedIndex : 1;
     fill(sel, L().aboutOpts.map(function (o) { return el('option', '', o); })); sel.selectedIndex = Math.max(keep, 0);
     renderGrid(); render(); renderBag(); renderReelsLinks();
   }
