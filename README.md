@@ -48,3 +48,23 @@ Uploads are open to any visitor (PNG only, up to 10 MB each), with no rate limit
 | 5 | Order and shipping emails | Planned |
 | 6 | Marketing: newsletter, discount codes, analytics | Planned |
 | 7 | Go live: real payments, policies, custom domain | Planned |
+
+## Payments (Stripe)
+
+Checkout uses Stripe's own payment page. The card never touches this site.
+
+- `api/checkout.js` receives the bag, re-prices it from `lib/catalog.js` and opens a Stripe Checkout page.
+- Orders with custom pieces are only **authorized** (hold on the card); capture the payment in the Stripe Dashboard after reviewing the design (within 7 days). Ready-made tees are charged right away.
+- `api/webhook.js` saves each order in the `orders` table (same database as the designs).
+- Shipping is a placeholder table in `lib/shipping.js` (US only).
+
+Vercel → Settings → Environment Variables (start with Stripe **test** keys):
+
+| Name | Value |
+| --- | --- |
+| `STRIPE_SECRET_KEY` | `sk_test_…` (later `sk_live_…`) |
+| `STRIPE_WEBHOOK_SECRET` | `whsec_…` from the webhook endpoint `https://<site>/api/webhook` (events: `checkout.session.completed`, `payment_intent.succeeded`) |
+| `SITE_URL` | optional, e.g. `https://little-dugout.vercel.app` |
+| `STRIPE_TAX` | optional, `1` turns on automatic tax (set up Stripe Tax first) |
+
+Prices live in `lib/catalog.js` (server, the real ones) and in `CAT` / `TEES` in `index.html` (what the page shows). Change both.
