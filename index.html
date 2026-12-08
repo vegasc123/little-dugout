@@ -94,6 +94,7 @@ h2{margin:0;font-weight:400;font-size:20px;line-height:28px;color:var(--navy)}
 .slot[data-id=jersey] img{left:5.9%;width:88.2%;top:20.9%}
 .slot[data-id=cap] img{left:14.7%;width:70.6%;top:15.9%}
 .slot[data-id=ball] img{left:20.6%;width:58.8%;top:21.8%}
+.slot.tee img{left:12%;width:76%;top:21%}
 .rbtn{position:absolute;z-index:4;top:calc(var(--sw) * .42);width:52px;height:52px;border-radius:50%;border:3px solid #fdfaf2;background:var(--navy);color:var(--gold);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px -6px rgba(17,28,51,.5);cursor:pointer}
 .rbtn:disabled{opacity:.35;cursor:default}
 .rbtn.prev{left:max(4px,calc(50% - var(--sw) * .5 - 76px))}.rbtn.next{right:max(4px,calc(50% - var(--sw) * .5 - 76px))}
@@ -471,7 +472,7 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
       bar: 'Design your own · Made to order', navAria: 'Sections', navProducts: 'Custom', navDesign: 'Design', navContact: 'Contact',
       bag: 'Bag', yourBag: 'Your bag', bagEmpty: 'Nothing in your bag yet.', subtotal: 'Subtotal', checkoutSoon: 'Checkout is coming soon.', bagClear: 'Empty bag', remove: 'Remove', less: 'One less', more1: 'One more',
       videoPh: '[Video: kids playing in the gear · goes here, muted]', eyebrow: 'Baseball for kids', headline: 'A jersey, a cap and a ball. You design them.', startDesign: 'Start designing',
-      cardsTitle: 'Design your own', cardsKicker: 'Three pieces you make yours: name, number and logo. Tap a card to flip it.', roomTitle: 'The showroom', roomKicker: 'Walk the rack. Open a piece to see its player card.', seeCard: 'See the card', prevPiece: 'Previous piece', nextPiece: 'Next piece', closeCard: 'Close card', pieceOf: function (i, n) { return 'Piece ' + i + ' of ' + n; }, flip: 'Flip card', from: 'From', scouting: 'Scouting report', stPrice: 'Price', stSizes: 'Sizes', stCustom: 'Custom', stMade: 'Made', madeTo: 'To order, one by one', series: 'Little Dugout · 2026 Series', customEyebrow: 'Custom shop', bridgeEyebrow: 'Made your way', bridgeTitle: 'Looking for something special for a loved one, or a bigger order?', bridgeText: 'Make it yours. Add a name, a number and your own logo to a jersey, a cap or a baseball. Team and bulk orders are welcome.', bridgeCta: 'See the custom pieces', navTees: 'Tees', teeEyebrow: 'Ready to wear', teeTitle: 'The Mini Baller series', teeKicker: 'Six tees drawn by us. No design needed: pick your favorite, your color and your size. Tap a card to flip it.', batting: 'Batting order', teeStyle: 'Style', teeStyleVal: 'Ready to wear, ready to play', teeSeries: 'Little Dugout · Mini Baller Series', comingSoon: 'Coming soon', mockSoon: 'Photo coming soon', teeAria: 'Tee',
+      cardsTitle: 'Design your own', cardsKicker: 'Three pieces you make yours: name, number and logo. Tap a card to flip it.', roomTitle: 'The showroom', roomKicker: 'Walk the rack. Open a piece to see its player card.', seeCard: 'See the card', prevPiece: 'Previous piece', nextPiece: 'Next piece', closeCard: 'Close card', pieceOf: function (i, n) { return 'Piece ' + i + ' of ' + n; }, flip: 'Flip card', from: 'From', scouting: 'Scouting report', stPrice: 'Price', stSizes: 'Sizes', stCustom: 'Custom', stMade: 'Made', madeTo: 'To order, one by one', series: 'Little Dugout · 2026 Series', customEyebrow: 'Custom shop', bridgeEyebrow: 'Made your way', bridgeTitle: 'Looking for something special for a loved one, or a bigger order?', bridgeText: 'Make it yours. Add a name, a number and your own logo to a jersey, a cap or a baseball. Team and bulk orders are welcome.', bridgeCta: 'See the custom pieces', navTees: 'Tees', teeLink: 'See the colors', teeEyebrow: 'Ready to wear', teeTitle: 'The Mini Baller series', teeKicker: 'Six tees drawn by us. No design needed: pick your favorite, your color and your size. Tap a card to flip it.', batting: 'Batting order', teeStyle: 'Style', teeStyleVal: 'Ready to wear, ready to play', teeSeries: 'Little Dugout · Mini Baller Series', comingSoon: 'Coming soon', mockSoon: 'Photo coming soon', teeAria: 'Tee',
       roles: { jersey: 'Leadoff', cap: 'Cleanup', ball: 'Closer' }, customs: { jersey: 'Name, number and logo', cap: 'Your logo', ball: 'Engraved text or artwork' },
       threePieces: 'Three pieces', designLink: 'Design it', design: 'Design', product: 'Product',
       nameLabel: 'Name · back, up to 12 letters', numberLabel: 'Number · front and back', engraveLabel: 'Engraved text · up to 16 letters',
@@ -512,7 +513,7 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
       bar: 'Diseña la tuya · Hecho a pedido', navAria: 'Secciones', navProducts: 'A medida', navDesign: 'Diseñar', navContact: 'Contacto',
       bag: 'Bolsa', yourBag: 'Tu bolsa', bagEmpty: 'Todavía no has agregado nada.', subtotal: 'Subtotal', checkoutSoon: 'El pago estará disponible pronto.', bagClear: 'Vaciar bolsa', remove: 'Quitar', less: 'Uno menos', more1: 'Uno más',
       videoPh: '[Video: niños jugando con las piezas · va aquí, sin sonido]', eyebrow: 'Béisbol para niños', headline: 'Un jersey, una gorra y una pelota. Tú los diseñas.', startDesign: 'Empezar a diseñar',
-      cardsTitle: 'Diseña la tuya', cardsKicker: 'Tres piezas que haces tuyas: nombre, número y logo. Toca una tarjeta para darle vuelta.', roomTitle: 'El showroom', roomKicker: 'Recorre el perchero. Abre una pieza para ver su tarjeta de jugador.', seeCard: 'Ver la tarjeta', prevPiece: 'Pieza anterior', nextPiece: 'Pieza siguiente', closeCard: 'Cerrar tarjeta', pieceOf: function (i, n) { return 'Pieza ' + i + ' de ' + n; }, flip: 'Voltear tarjeta', from: 'Desde', scouting: 'Reporte del scout', stPrice: 'Precio', stSizes: 'Tallas', stCustom: 'Personaliza', stMade: 'Hecho', madeTo: 'A pedido, uno por uno', series: 'Little Dugout · Serie 2026', customEyebrow: 'Taller a medida', bridgeEyebrow: 'A tu manera', bridgeTitle: '¿Buscas un detalle para un ser querido o tienes un pedido más grande?', bridgeText: 'Hazlo tuyo. Ponle nombre, número y tu propio logo a una jersey, una gorra o una bola. Los pedidos de equipos y al por mayor son bienvenidos.', bridgeCta: 'Ver las piezas a medida', navTees: 'Camisetas', teeEyebrow: 'Listas para usar', teeTitle: 'La serie Mini Baller', teeKicker: 'Seis camisetas dibujadas por nosotros. No hay que diseñar nada: elige tu favorita, tu color y tu talla. Toca una tarjeta para darle vuelta.', batting: 'Orden al bate', teeStyle: 'Estilo', teeStyleVal: 'Lista para usar, lista para jugar', teeSeries: 'Little Dugout · Serie Mini Baller', comingSoon: 'Próximamente', mockSoon: 'Foto próximamente', teeAria: 'Camiseta',
+      cardsTitle: 'Diseña la tuya', cardsKicker: 'Tres piezas que haces tuyas: nombre, número y logo. Toca una tarjeta para darle vuelta.', roomTitle: 'El showroom', roomKicker: 'Recorre el perchero. Abre una pieza para ver su tarjeta de jugador.', seeCard: 'Ver la tarjeta', prevPiece: 'Pieza anterior', nextPiece: 'Pieza siguiente', closeCard: 'Cerrar tarjeta', pieceOf: function (i, n) { return 'Pieza ' + i + ' de ' + n; }, flip: 'Voltear tarjeta', from: 'Desde', scouting: 'Reporte del scout', stPrice: 'Precio', stSizes: 'Tallas', stCustom: 'Personaliza', stMade: 'Hecho', madeTo: 'A pedido, uno por uno', series: 'Little Dugout · Serie 2026', customEyebrow: 'Taller a medida', bridgeEyebrow: 'A tu manera', bridgeTitle: '¿Buscas un detalle para un ser querido o tienes un pedido más grande?', bridgeText: 'Hazlo tuyo. Ponle nombre, número y tu propio logo a una jersey, una gorra o una bola. Los pedidos de equipos y al por mayor son bienvenidos.', bridgeCta: 'Ver las piezas a medida', navTees: 'Camisetas', teeLink: 'Ver los colores', teeEyebrow: 'Listas para usar', teeTitle: 'La serie Mini Baller', teeKicker: 'Seis camisetas dibujadas por nosotros. No hay que diseñar nada: elige tu favorita, tu color y tu talla. Toca una tarjeta para darle vuelta.', batting: 'Orden al bate', teeStyle: 'Estilo', teeStyleVal: 'Lista para usar, lista para jugar', teeSeries: 'Little Dugout · Serie Mini Baller', comingSoon: 'Próximamente', mockSoon: 'Foto próximamente', teeAria: 'Camiseta',
       roles: { jersey: 'Primer bate', cap: 'Cuarto bate', ball: 'Cerrador' }, customs: { jersey: 'Nombre, número y logo', cap: 'Tu logo', ball: 'Texto grabado o diseño' },
       threePieces: 'Tres piezas', designLink: 'Diseñar', design: 'Diseñar', product: 'Producto',
       nameLabel: 'Nombre · espalda, hasta 12 letras', numberLabel: 'Número · frente y espalda', engraveLabel: 'Texto grabado · hasta 16 letras',
@@ -629,6 +630,7 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
     { id: 'rookie', file: '4-novato', price: 24.99, colors: ALLC },
     { id: 'dugout', file: '5-little-dugout', price: 24.99, colors: ALLC }
   ];
+  function teeCut(p) { return 'img/cut/' + p.file + '.webp'; }
   function teeImg(p, c) { return 'img/tees/' + p.file + '__' + c + '.webp'; }
   var TEE_SIZES = ['toddler', 'youth'];
   var TEE_SVG = '<svg viewBox="0 0 120 110" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" aria-hidden="true"><path d="M42 8 8 28l12 24 14-7v57h52V45l14 7 12-24L78 8c-3 9-10 14-18 14S45 17 42 8Z"/></svg>';
@@ -675,19 +677,23 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
     cap: { back: '<path d="M170 60V36c0-8 10-10 10-20a10 10 0 0 0-20 0" fill="none" stroke="#8f98a7" stroke-width="4" stroke-linecap="round"/>', front: '<rect x="158" y="56" width="24" height="26" rx="4" fill="#d9a441" stroke="#1b2a4a" stroke-width="2.5"/><line x1="163" y1="64" x2="177" y2="64" stroke="#1b2a4a" stroke-width="2"/>' },
     ball: { back: '<path d="M170 74V36c0-8 10-10 10-20a10 10 0 0 0-20 0" fill="none" stroke="#8f98a7" stroke-width="4" stroke-linecap="round"/><path d="M170 74L76 236M170 74l94 162" stroke="#d9a441" stroke-width="3"/><circle cx="170" cy="76" r="6" fill="#d9a441" stroke="#7a560f" stroke-width="2"/><path d="M76 236a94 15 0 0 1 188 0" fill="none" stroke="#b78a33" stroke-width="4"/>', front: '<path d="M76 236a94 15 0 0 0 188 0" fill="none" stroke="#d9a441" stroke-width="5" stroke-linecap="round"/>' }
   };
+  HANG.tee = HANG.jersey;
   st.room = st.room || 0;
   var slots = [];
+  function room() { return TEES.concat(CAT); }
+  function isTee(p) { return !!p.file; }
+  function pName(p) { return isTee(p) ? L().tees[p.id].name : L().p[p.id].name; }
   function svg(inner) { return '<svg viewBox="0 0 340 440" aria-hidden="true">' + inner + '</svg>'; }
   function renderGrid() {
     fill($('grid'), CAT.map(makeCard));
     fill($('teeGrid'), TEES.map(makeTeeCard));
     var tr = $('track'); slots = [];
-    fill(tr, CAT.map(function (p, i) {
-      var sl = el('div', 'slot'), h = el('div', 'hang'), im = el('img');
+    fill(tr, room().map(function (p, i) {
+      var sl = el('div', isTee(p) ? 'slot tee' : 'slot'), h = el('div', 'hang'), im = el('img'), hg = isTee(p) ? HANG.tee : HANG[p.id];
       sl.setAttribute('data-id', p.id);
-      im.src = CUT[p.id]; im.alt = L().p[p.id].name; im.draggable = false;
-      h.innerHTML = svg(HANG[p.id].back); h.appendChild(im);
-      if (HANG[p.id].front) h.insertAdjacentHTML('beforeend', svg(HANG[p.id].front));
+      im.src = isTee(p) ? teeCut(p) : CUT[p.id]; im.alt = pName(p); im.draggable = false;
+      h.innerHTML = svg(hg.back); h.appendChild(im);
+      if (hg.front) h.insertAdjacentHTML('beforeend', svg(hg.front));
       sl.appendChild(h);
       sl.addEventListener('click', function () { if (i === st.room) openCard(p); else go(i); });
       slots.push(sl); return sl;
@@ -695,7 +701,7 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
     go(st.room, true);
   }
   function go(i, quiet) {
-    var n = CAT.length; i = Math.max(0, Math.min(n - 1, i));
+    var R = room(), n = R.length; i = Math.max(0, Math.min(n - 1, i));
     var dir = i > st.room ? 1 : -1, moved = i !== st.room; st.room = i;
     var rack = $('rack'), sw = slots[0] ? slots[0].offsetWidth : 0;
     $('track').style.transform = 'translateX(' + (rack.clientWidth / 2 - (i + .5) * sw) + 'px)';
@@ -704,25 +710,25 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
       if (moved && !quiet) { sl.style.setProperty('--dir', dir); sl.classList.remove('swing'); void sl.offsetWidth; sl.classList.add('swing'); }
     });
     $('rPrev').disabled = i === 0; $('rNext').disabled = i === n - 1;
-    var p = CAT[i], tx = L().p[p.id], t = $('htag');
+    var p = R[i], t = $('htag'), tee = isTee(p);
     t.innerHTML = '';
-    t.appendChild(el('span', 'caps role', L().roles[p.id] + ' · No. ' + CARD_NO[p.id]));
-    t.appendChild(el('h3', '', tx.name));
+    t.appendChild(el('span', 'caps role', tee ? L().tees[p.id].role + ' · No. 0' + (TEES.indexOf(p) + 1) : L().roles[p.id] + ' · No. ' + CARD_NO[p.id]));
+    t.appendChild(el('h3', '', pName(p)));
     t.appendChild(el('span', 'price', money(p.price)));
-    var b = el('div', 'btns'), see = el('button', 'ghost', L().seeCard), d = el('a', 'cta', L().designLink);
+    var b = el('div', 'btns'), see = el('button', 'ghost', L().seeCard), d = el('a', 'cta', tee ? L().teeLink : L().designLink);
     see.type = 'button'; see.addEventListener('click', function () { openCard(p); });
-    d.href = '#design'; d.addEventListener('click', function () { pick(p.id); });
+    if (tee) { d.href = '#tees'; } else { d.href = '#design'; d.addEventListener('click', function () { pick(p.id); }); }
     b.appendChild(see); b.appendChild(d); t.appendChild(b);
     var dots = el('div', 'dots');
-    CAT.forEach(function (c, k) {
-      var x = el('button'); x.type = 'button'; x.setAttribute('aria-label', L().pieceOf(k + 1, n) + ' · ' + L().p[c.id].name);
+    R.forEach(function (c, k) {
+      var x = el('button'); x.type = 'button'; x.setAttribute('aria-label', L().pieceOf(k + 1, n) + ' · ' + pName(c));
       x.setAttribute('aria-current', k === i ? 'true' : 'false'); x.addEventListener('click', function () { go(k); }); dots.appendChild(x);
     });
     t.appendChild(dots);
   }
   function openCard(p) {
     var dl = $('cardDlg'), box = $('dlgCard');
-    box.innerHTML = ''; box.appendChild(makeCard(p));
+    box.innerHTML = ''; box.appendChild(isTee(p) ? makeTeeCard(p, TEES.indexOf(p)) : makeCard(p));
     if (dl.showModal) { if (!dl.open) dl.showModal(); } else dl.setAttribute('open', '');
   }
   function closeCard() { var dl = $('cardDlg'); if (dl.open) { if (dl.close) dl.close(); else dl.removeAttribute('open'); } }
