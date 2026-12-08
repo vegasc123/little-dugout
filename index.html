@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Little Dugout — Baseball for kids</title>
 <meta name="description" content="A baseball jersey, cap and ball for kids. Design your own: name, number and your logo.">
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/czv2ctn.css">
 <link rel="preload" href="fonts/dugout-varsity.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -42,7 +44,11 @@ header{border-bottom:1px solid var(--line);background:var(--white)}
 .brand{display:flex;align-items:center;min-height:44px;text-decoration:none;color:var(--navy);font:800 24px/1 var(--display);letter-spacing:.04em;text-transform:uppercase}
 .brand img{display:block;height:52px;width:auto}
 .hero-logo{display:block;width:min(440px,72vw);height:auto;margin-bottom:8px}
-.hero.night{min-height:600px}.hero.night .ph{bottom:150px;gap:10px}.hero.night .ph .play{width:48px;height:48px}
+.hero.night{min-height:600px;overflow:hidden}
+.hero-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;z-index:0}
+.hero.night::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(14,22,40,.30) 0,rgba(14,22,40,.22) 40%,rgba(14,22,40,.78) 100%)}
+.hero.night .ph,.hero.night .cap{z-index:2}
+.hero-mark{display:block;width:min(740px,86vw);height:auto;overflow:visible;filter:drop-shadow(0 6px 22px rgba(14,22,40,.55))}
 @media (max-width:720px){.hero.night{min-height:640px}.hero.night .ph{bottom:250px}}
 .wall-sign{position:absolute;right:32px;top:40px;width:150px;height:auto;padding:14px 16px;background:var(--navy);border-radius:6px;box-shadow:0 10px 22px -10px rgba(17,28,51,.55)}
 @media (max-width:720px){.wall-sign{display:none}}
@@ -57,7 +63,7 @@ nav.main a{text-decoration:none;padding:14px 0}
 .hero .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px;color:var(--night-muted)}
 .play{width:64px;height:64px;border-radius:50%;border:1px solid var(--white);display:flex;align-items:center;justify-content:center}
 .play i{border-block:9px solid transparent;border-left:15px solid var(--white);margin-left:4px}
-.hero .cap{position:relative;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px;padding-block:32px}
+.hero .cap{position:relative;width:100%;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:flex-end;gap:16px 32px;padding-block:32px}
 .hero h1{margin:8px 0 0;font-weight:400;font-size:28px;line-height:36px;max-width:460px}
 .hero .eyebrow{color:var(--gold)}
 .hero a{color:var(--white);display:inline-flex;align-items:center;min-height:44px;text-underline-offset:6px}
@@ -296,9 +302,9 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
 
 <main>
 <section class="hero night" id="top">
-  <div class="ph"><img class="hero-logo" src="img/logo-reverse.svg" alt="" width="440" height="261"><div class="play" aria-hidden="true"><i></i></div><div class="label" style="color:inherit" data-i18n="videoPh"></div></div>
+  <video class="hero-vid" id="heroVid" autoplay muted loop playsinline preload="auto" poster="video/hero-poster.jpg" aria-hidden="true" tabindex="-1"><source src="video/hero.mp4" type="video/mp4"></video>
+  <div class="ph"><svg class="hero-mark" viewBox="0 0 1000 380" role="heading" aria-level="1" aria-label="Baseball Apparel for Little Sluggers"><g font-family="campus-mn,Impact,sans-serif" font-weight="400" text-anchor="middle" fill="#FBF7EE"><text x="500" y="125" font-size="100" textLength="640" lengthAdjust="spacing">BASEBALL</text><text x="500" y="245" font-size="100" textLength="560" lengthAdjust="spacing">APPAREL</text><text x="500" y="330" font-size="52" textLength="780" lengthAdjust="spacing">FOR LITTLE SLUGGERS</text></g></svg></div>
   <div class="wrap cap">
-    <div><div class="label eyebrow" data-i18n="eyebrow"></div><h1 data-i18n="headline"></h1></div>
     <a class="caps" href="#design" data-i18n="startDesign"></a>
   </div>
 </section>
@@ -559,6 +565,7 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
   var st = { prod: 'jersey', font: 'varsity', nombre: 'LUCA', numero: '15', texto: 'Luca', size: {}, angle: 0, logos: {}, sel: {}, cart: load('ld-cart', []) };
   if (!Array.isArray(st.cart)) st.cart = [];
   var $ = function (id) { return document.getElementById(id); };
+  (function () { var v = document.getElementById('heroVid'); if (v && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); } })();
   var cur = function () { return CAT.filter(function (p) { return p.id === st.prod; })[0]; };
   var MAX_FILES = 6;
   var arts = function () { return st.logos[st.prod] || (st.logos[st.prod] = []); };
