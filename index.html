@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Little Dugout — Baseball for kids</title>
 <meta name="description" content="A baseball jersey, cap and ball for kids. Design your own: name, number and your logo.">
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/czv2ctn.css">
 <link rel="preload" href="fonts/dugout-varsity.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -46,7 +48,7 @@ header{border-bottom:1px solid var(--line);background:var(--white)}
 .hero-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;z-index:0}
 .hero.night::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(14,22,40,.30) 0,rgba(14,22,40,.22) 40%,rgba(14,22,40,.78) 100%)}
 .hero.night .ph,.hero.night .cap{z-index:2}
-.hero-mark{display:block;width:min(740px,86vw);height:auto;filter:drop-shadow(0 6px 22px rgba(14,22,40,.55))}
+.hero-mark{display:block;width:min(740px,86vw);height:auto;overflow:visible;filter:drop-shadow(0 6px 22px rgba(14,22,40,.55))}
 @media (max-width:720px){.hero.night{min-height:640px}.hero.night .ph{bottom:250px}}
 .wall-sign{position:absolute;right:32px;top:40px;width:150px;height:auto;padding:14px 16px;background:var(--navy);border-radius:6px;box-shadow:0 10px 22px -10px rgba(17,28,51,.55)}
 @media (max-width:720px){.wall-sign{display:none}}
@@ -300,7 +302,7 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
 <main>
 <section class="hero night" id="top">
   <video class="hero-vid" id="heroVid" autoplay muted loop playsinline preload="auto" poster="video/hero-poster.jpg" aria-hidden="true" tabindex="-1"><source src="video/hero.mp4" type="video/mp4"></video>
-  <div class="ph"><img class="hero-mark" src="img/hero-mark.svg" alt="Baseball Accessories for Little Sluggers" width="880" height="330"></div>
+  <div class="ph"><svg class="hero-mark" viewBox="0 0 1000 410" role="img" aria-label="Baseball Accessories for Little Sluggers"><defs><g id="hm" font-family="video,Georgia,serif" font-weight="700" text-anchor="middle"><text x="500" y="150" font-size="118" textLength="640" lengthAdjust="spacing">BASEBALL</text><text x="500" y="285" font-size="118" textLength="900" lengthAdjust="spacing">ACCESSORIES</text><text x="500" y="372" font-size="64" textLength="780" lengthAdjust="spacing">FOR LITTLE SLUGGERS</text></g></defs><use href="#hm" fill="#D9A441" stroke="#D9A441" stroke-width="30" stroke-linejoin="round"/><use href="#hm" fill="#1B2A4A" stroke="#1B2A4A" stroke-width="14" stroke-linejoin="round"/><use href="#hm" fill="#FBF7EE"/></svg></div>
   <div class="wrap cap">
     <div><div class="label eyebrow" data-i18n="eyebrow"></div><h1 data-i18n="headline"></h1></div>
     <a class="caps" href="#design" data-i18n="startDesign"></a>
