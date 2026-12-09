@@ -9,4 +9,10 @@
     <image:image><image:loc>https://www.littledugout.com/img/custom-kids-baseball-cap.jpg</image:loc><image:title>Custom kids baseball cap</image:title></image:image>
     <image:image><image:loc>https://www.littledugout.com/img/custom-engraved-baseball.jpg</image:loc><image:title>Custom engraved baseball</image:title></image:image>
   </url>
+  <url>
+    <loc>https://www.littledugout.com/disenar</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
