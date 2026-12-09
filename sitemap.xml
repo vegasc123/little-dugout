@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://www.littledugout.com/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image><image:loc>https://www.littledugout.com/img/custom-kids-baseball-jersey-front.jpg</image:loc><image:title>Custom kids baseball jersey</image:title></image:image>
+    <image:image><image:loc>https://www.littledugout.com/img/custom-kids-baseball-cap.jpg</image:loc><image:title>Custom kids baseball cap</image:title></image:image>
+    <image:image><image:loc>https://www.littledugout.com/img/custom-engraved-baseball.jpg</image:loc><image:title>Custom engraved baseball</image:title></image:image>
+  </url>
+</urlset>
