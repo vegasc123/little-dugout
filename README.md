@@ -2,7 +2,7 @@
 
 Baseball gear for kids that the customer designs: a jersey, a trucker cap and an engraved baseball.
 
-**Live site:** https://little-dugout.vercel.app
+**Live site:** https://www.littledugout.com
 
 ## What it does today
 
@@ -64,7 +64,7 @@ Vercel → Settings → Environment Variables (start with Stripe **test** keys):
 | --- | --- |
 | `STRIPE_SECRET_KEY` | `sk_test_…` (later `sk_live_…`) |
 | `STRIPE_WEBHOOK_SECRET` | `whsec_…` from the webhook endpoint `https://<site>/api/webhook` (events: `checkout.session.completed`, `payment_intent.succeeded`) |
-| `SITE_URL` | optional, e.g. `https://little-dugout.vercel.app` |
+| `SITE_URL` | optional, e.g. `https://www.littledugout.com` |
 | `STRIPE_TAX` | optional, `1` turns on automatic tax (set up Stripe Tax first) |
 
 Prices live in `lib/catalog.js` (server, the real ones) and in `CAT` / `TEES` in `index.html` (what the page shows). Change both.
