@@ -25,6 +25,9 @@ Baseball gear for kids that the customer designs: a jersey, a trucker cap and an
 - `api/upload.js`: a Vercel Function that gives the browser a short-lived token, so a customer's PNG goes straight to Vercel Blob storage.
 - `api/designs.js`: a Vercel Function that checks a design and saves it in a Postgres database (Neon), and reads it back by id.
 - `lib/design.js`: the rules a design must pass before it is saved.
+- `api/subscribe.js`: saves newsletter emails in the `subscribers` table of the same database.
+- `size-guide.html`, `shipping.html`, `returns.html`, `terms.html`, `privacy.html`: help and policy pages, each with an English and a Spanish block. `shipping.html` repeats the prices in `lib/shipping.js`; change both.
+- Kids sizes live in `KID_SIZES` in `lib/catalog.js` and in `app.js`, and are described in `size-guide.html`; change all three.
 - `fonts/dugout-varsity.woff2`: Dugout Varsity, the custom block lettering (A–Z, 0–9, Ñ, Á É Í Ó Ú Ü, & . - '). `tools/build-dugout-varsity.py` rebuilds it (Python: shapely, fontTools, brotli).
 - `vendor/blob-client.js`: the browser upload helper, bundled from `src/blob-client.js` with `npm run build:vendor`.
 

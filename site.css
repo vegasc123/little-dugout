@@ -294,3 +294,33 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
 .bridge .eyebrow{color:var(--gold)}
 .bridge a{display:inline-flex;align-items:center;min-height:48px;margin-top:22px;padding:0 26px;background:var(--gold);color:var(--navy);text-decoration:none;font-weight:600}
 .bridge a:hover{color:var(--navy);filter:brightness(1.08)}
+
+.szlink{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;font-size:13px;text-underline-offset:5px}
+.pcard>.szlink{align-self:center;margin:-10px 0 -12px}
+
+/* Designer: preview and form side by side; on narrow screens the preview goes first and stays in view while you type */
+.viewer{display:flex;flex-direction:column;gap:12px}
+@media (max-width:900px){
+  .design{flex-direction:column;align-items:stretch;gap:20px}
+  .design.block{padding-top:0}
+  .stagecol{display:contents}
+  .viewer{order:-2;gap:0;background:var(--white);padding-top:12px;border-bottom:1px solid var(--line)}
+  .stagecol>.note{order:-1}
+  .stage{background:none}
+  .spin{width:min(100%,38vh);width:min(100%,38svh);margin-inline:auto;background:var(--tile)}
+  .panel{flex:none;max-width:none}
+  .viewer .turn{flex-wrap:nowrap;gap:12px}
+  .viewer .turn input{flex:1 1 0}
+}
+@media (max-width:900px) and (min-height:600px){.viewer{position:sticky;top:70px;z-index:20}.panel :is(input,button,a){scroll-margin-top:calc(38vh + 180px)}}
+@media (max-width:600px) and (min-height:600px){.viewer{top:102px}}
+
+/* Policy pages */
+.policy{max-width:760px;padding-block:32px 72px;font-size:16px;line-height:1.6}
+.policy h1{margin:0 0 8px;font:900 italic clamp(34px,6vw,56px)/.95 var(--display);text-transform:uppercase;color:var(--navy)}
+.policy h2{margin:32px 0 8px;font-weight:600}
+.policy p,.policy ul{margin:0 0 14px}
+.policy li{margin-bottom:6px}
+.policy table{width:100%;border-collapse:collapse;margin:0 0 14px}
+.policy th,.policy td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);text-align:left}
+.policy th{font-size:13px;color:var(--muted)}
