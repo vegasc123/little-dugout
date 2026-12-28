@@ -61,7 +61,7 @@
         rookie: { name: 'The Rookie', role: 'Fifth', desc: 'Wide-eyed and ready for his first game.' },
         dugout: { name: 'Little Dugout', role: 'Sixth', desc: 'Our golden bat in full swing. The signature of the shop.' }
       },
-      colorsLbl: 'Color', stColors: 'Colors', colorNames: { 'gris-jaspeado': 'Heather gray', naranja: 'Orange', amarillo: 'Yellow', 'verde-claro': 'Light green', 'verde-menta': 'Mint', aqua: 'Aqua', azul: 'Blue', gris: 'Gray', 'azul-marino': 'Navy', carbon: 'Charcoal' },
+      colorsLbl: 'Color', stColors: 'Colors', colorNames: { 'heather': 'Heather gray', 'sunset': 'Sunset orange', 'butter': 'Butter yellow', 'sage': 'Sage green', 'saltwater': 'Saltwater', 'light-blue': 'Light blue', 'vintage-indigo': 'Vintage indigo', 'granite-heather': 'Granite heather', 'navy': 'Navy', 'vintage-smoke': 'Vintage smoke' },
       p: {
         jersey: { name: 'Baseball jersey', short: 'Jersey', desc: 'Two-button, navy with white collar and side panels. Name, number and your logo.', help: 'Type the name for the back, change the front and back number, and add your logo.' },
         cap: { name: 'Trucker cap', short: 'Cap', desc: 'Navy front, white mesh. With your logo on the front.', help: 'Upload your logo and place it on the front of the cap.' },
@@ -109,7 +109,7 @@
         rookie: { name: 'El Novato', role: 'Quinto', desc: 'Con los ojos bien abiertos para su primer juego.' },
         dugout: { name: 'Little Dugout', role: 'Sexto', desc: 'Nuestro bate dorado en pleno swing. La firma de la tienda.' }
       },
-      colorsLbl: 'Color', stColors: 'Colores', colorNames: { 'gris-jaspeado': 'Gris jaspeado', naranja: 'Naranja', amarillo: 'Amarillo', 'verde-claro': 'Verde claro', 'verde-menta': 'Menta', aqua: 'Aqua', azul: 'Azul', gris: 'Gris', 'azul-marino': 'Azul marino', carbon: 'Carbón' },
+      colorsLbl: 'Color', stColors: 'Colores', colorNames: { 'heather': 'Gris jaspeado', 'sunset': 'Naranja atardecer', 'butter': 'Amarillo mantequilla', 'sage': 'Verde salvia', 'saltwater': 'Verde agua', 'light-blue': 'Azul claro', 'vintage-indigo': 'Azul índigo', 'granite-heather': 'Gris granito', 'navy': 'Azul marino', 'vintage-smoke': 'Negro humo' },
       p: {
         jersey: { name: 'Jersey de béisbol', short: 'Jersey', desc: 'Dos botones, marino con cuello y costados blancos. Nombre, número y tu logo.', help: 'Escribe el nombre de la espalda, cambia el número del frente y la espalda, y súmale tu logo.' },
         cap: { name: 'Gorra trucker', short: 'Gorra', desc: 'Frente marino, malla blanca. Con tu logo al frente.', help: 'Sube tu logo y colócalo en el frente de la gorra.' },
@@ -195,9 +195,10 @@
 
   // ---- Ready-to-wear tees (Mini Baller series) ----
   // Drop the mockup of each tee in img/tees/ using the file name below (webp, jpg or png) and it shows up on its card.
-  var ALLC = ['gris-jaspeado', 'naranja', 'amarillo', 'verde-claro', 'verde-menta', 'aqua', 'azul', 'gris', 'azul-marino', 'carbon'];
-  var LIGHTC = ['gris-jaspeado', 'naranja', 'amarillo', 'verde-claro', 'verde-menta', 'aqua'];
-  var HEX = { 'gris-jaspeado': '#cfcecc', naranja: '#febe80', amarillo: '#f1d689', 'verde-claro': '#bdd8a5', 'verde-menta': '#86d3b3', aqua: '#9fcbd6', azul: '#577daa', gris: '#8d8d8d', 'azul-marino': '#2f435e', carbon: '#484848' };
+  // Real garment colors, sold in both Rabbit Skins 3321 and LAT 6101. Same ids in lib/catalog.js and in the file names of img/tees/.
+  var ALLC = ['heather', 'sunset', 'butter', 'sage', 'saltwater', 'light-blue', 'vintage-indigo', 'granite-heather', 'navy', 'vintage-smoke'];
+  var LIGHTC = ['heather', 'sunset', 'butter', 'sage', 'saltwater', 'light-blue'];
+  var HEX = { 'heather': '#adadae', 'sunset': '#f39c73', 'butter': '#fee894', 'sage': '#b5c6a6', 'saltwater': '#91d0c5', 'light-blue': '#bac9e7', 'vintage-indigo': '#647b99', 'granite-heather': '#8f8b90', 'navy': '#23263d', 'vintage-smoke': '#3c3a3a' };
   var TEES = [
     { id: 'miniballer', file: 'mini-baller', price: 24.99, colors: LIGHTC },
     { id: 'batter', file: 'the-slugger', price: 24.99, colors: ALLC },
@@ -207,8 +208,7 @@
     { id: 'dugout', file: 'little-dugout', price: 24.99, colors: ALLC }
   ];
   function teeCut(p) { return 'img/cut/kids-baseball-tee-' + p.file + '-cutout.webp'; }
-  var COLOR_FILE = { 'gris-jaspeado': 'heather-gray', naranja: 'orange', amarillo: 'yellow', 'verde-claro': 'light-green', 'verde-menta': 'mint', aqua: 'aqua', azul: 'blue', gris: 'gray', 'azul-marino': 'navy', carbon: 'charcoal' };
-  function teeImg(p, c) { return 'img/tees/kids-baseball-tee-' + p.file + '-' + COLOR_FILE[c] + '.webp'; }
+  function teeImg(p, c) { return 'img/tees/kids-baseball-tee-' + p.file + '-' + c + '.webp'; }
   var TEE_SVG = '<svg viewBox="0 0 120 110" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" aria-hidden="true"><path d="M42 8 8 28l12 24 14-7v57h52V45l14 7 12-24L78 8c-3 9-10 14-18 14S45 17 42 8Z"/></svg>';
   function makeTeeCard(p, idx) {
     var Lx = L(), tx = Lx.tees[p.id], no = ('0' + (idx + 1)).slice(-2);
