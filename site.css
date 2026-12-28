@@ -78,7 +78,7 @@ h2{margin:0;font-weight:400;font-size:20px;line-height:28px;color:var(--navy)}
 .hang svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .hang img{position:absolute;display:block;height:auto;filter:drop-shadow(0 14px 14px rgba(17,28,51,.22))}
 .slot[data-id=jersey] img{left:26%;width:48%;top:20.6%}
-.slot[data-id=cap] img{left:14.7%;width:70.6%;top:15.9%}
+.slot[data-id=cap] img{left:9.8%;width:70.6%;top:14.6%}
 .slot[data-id=ball] img{left:20.6%;width:58.8%;top:21.8%}
 .slot.tee img{left:12%;width:76%;top:21%}
 .rbtn{position:absolute;z-index:4;top:calc(var(--sw) * .42);width:52px;height:52px;border-radius:50%;border:3px solid #fdfaf2;background:var(--navy);color:var(--gold);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px -6px rgba(17,28,51,.5);cursor:pointer}
@@ -307,7 +307,7 @@ select{height:44px;padding:0 12px;border:1px solid var(--ctl);border-radius:0;ba
   .viewer{order:-2;gap:0;background:var(--white);padding-top:12px;border-bottom:1px solid var(--line)}
   .stagecol>.note{order:-1}
   .stage{background:none}
-  .spin{width:min(100%,38vh);width:min(100%,38svh);margin-inline:auto;background:var(--tile)}
+  .spin{width:38vh;width:38svh;max-width:100%;margin-inline:auto;background:var(--tile)}
   .panel{flex:none;max-width:none}
   .viewer .turn{flex-wrap:nowrap;gap:12px}
   .viewer .turn input{flex:1 1 0}

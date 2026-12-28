@@ -1,6 +1,6 @@
 # Little Dugout
 
-Baseball gear for kids that the customer designs: a jersey, a trucker cap and an engraved baseball.
+Baseball gear for kids that the customer designs: a jersey, a baseball cap and an engraved baseball.
 
 **Live site:** https://www.littledugout.com
 
@@ -10,7 +10,7 @@ Baseball gear for kids that the customer designs: a jersey, a trucker cap and an
 - A showroom rack below the designer: the three pieces hang on a rail and slide into place one at a time; each opens its player card.
 - Three products, each with its own designer.
   - **Jersey:** name on the back, number on the front and back in four lettering styles (Varsity is Dugout Varsity, the store's own font, built to match the logo) (or the customer's own name and number artwork), each one draggable and resizable inside a print area that keeps clear of the collar, buttons and sleeves, plus the customer's own logo placed anywhere.
-  - **Cap:** the customer's logo on the front panel.
+  - **Cap:** 1010 Hats youth 5-panel, black with white rope or blue, with the customer's logo on the front panel.
   - **Ball:** engraved text or the customer's own artwork.
 - Logo upload with checks: PNG only, up to 10 MB, and a warning when the image is under 1000 px.
 - Front/back preview of the jersey that the customer can rotate.
