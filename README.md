@@ -27,7 +27,8 @@ Baseball gear for kids that the customer designs: a jersey, a trucker cap and an
 - `lib/design.js`: the rules a design must pass before it is saved.
 - `api/subscribe.js`: saves newsletter emails in the `subscribers` table of the same database.
 - `size-guide.html`, `shipping.html`, `returns.html`, `terms.html`, `privacy.html`: help and policy pages, each with an English and a Spanish block. `shipping.html` repeats the prices in `lib/shipping.js`; change both.
-- Kids sizes live in `KID_SIZES` in `lib/catalog.js` and in `app.js`, and are described in `size-guide.html`; change all three.
+- Sizes live in `JERSEY_SIZES` and `TEE_SIZES` in `lib/catalog.js` and in `app.js`, and are described in `size-guide.html`; change all three.
+- Garments: jersey Champro BST72 youth (navy/white); tees Rabbit Skins 3321 (2T to 5/6) and LAT 6101 (YS to YXL).
 - `fonts/dugout-varsity.woff2`: Dugout Varsity, the custom block lettering (A–Z, 0–9, Ñ, Á É Í Ó Ú Ü, & . - '). `tools/build-dugout-varsity.py` rebuilds it (Python: shapely, fontTools, brotli).
 - `vendor/blob-client.js`: the browser upload helper, bundled from `src/blob-client.js` with `npm run build:vendor`.
 
