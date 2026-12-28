@@ -354,9 +354,9 @@
   function moved() { var o = {}, any = false; for (var k in DEF) { var a = st.pos[k], d = DEF[k]; if (a.x !== d.x || a.y !== d.y || a.s !== d.s) { o[k] = [a.x, a.y, Math.round(a.s * 100)]; any = true; } } return any ? o : null; }
   // ---- Print areas: artwork, name and numbers must stay inside these boxes (x0, y0, x1, y1 in % of the photo).
   // Front: two chest columns beside the button placket and the belly below it. Back: between the sleeves.
-  var ZONES = { jersey: { front: [[43, 21, 56, 85], [62, 21, 69.5, 85], [43, 33, 69.5, 85]], back: [[37.5, 23, 69.5, 85]] } };
+  var ZONES = { jersey: { front: [[43, 21, 56, 85], [62, 21, 69.5, 85], [43, 33, 69.5, 85]], back: [[37.5, 23, 68.3, 84]] } };
   // Outline of each face's print area as drawn on screen (same shape as the boxes above, merged).
-  var OUTLINE = { jersey: { front: 'M43 21H56V33H62V21H69.5V85H43Z', back: 'M37.5 23H69.5V85H37.5Z' } };
+  var OUTLINE = { jersey: { front: 'M43 21H56V33H62V21H69.5V85H43Z', back: 'M37.5 23H68.3V84H37.5Z' } };
   function zonesFor(side) { var z = ZONES[st.prod]; return z ? z[side] : null; }
   // Best spot for a box of w x h (%) wanted at x, y: inside the nearest print area, shrunk (k < 1) only if it cannot fit.
   function fit(side, x, y, w, h) {
