@@ -1,6 +1,6 @@
 # Little Dugout
 
-Baseball gear for kids that the customer designs: a jersey, a trucker cap and an engraved baseball.
+Baseball gear for kids that the customer designs: a jersey, a baseball cap and an engraved baseball.
 
 **Live site:** https://www.littledugout.com
 
@@ -10,7 +10,7 @@ Baseball gear for kids that the customer designs: a jersey, a trucker cap and an
 - A showroom rack below the designer: the three pieces hang on a rail and slide into place one at a time; each opens its player card.
 - Three products, each with its own designer.
   - **Jersey:** name on the back, number on the front and back in four lettering styles (Varsity is Dugout Varsity, the store's own font, built to match the logo) (or the customer's own name and number artwork), each one draggable and resizable inside a print area that keeps clear of the collar, buttons and sleeves, plus the customer's own logo placed anywhere.
-  - **Cap:** the customer's logo on the front panel.
+  - **Cap:** 1010 Hats youth 5-panel, black with white rope or blue, with the customer's logo on the front panel.
   - **Ball:** engraved text or the customer's own artwork.
 - Logo upload with checks: PNG only, up to 10 MB, and a warning when the image is under 1000 px.
 - Front/back preview of the jersey that the customer can rotate.
@@ -25,6 +25,10 @@ Baseball gear for kids that the customer designs: a jersey, a trucker cap and an
 - `api/upload.js`: a Vercel Function that gives the browser a short-lived token, so a customer's PNG goes straight to Vercel Blob storage.
 - `api/designs.js`: a Vercel Function that checks a design and saves it in a Postgres database (Neon), and reads it back by id.
 - `lib/design.js`: the rules a design must pass before it is saved.
+- `api/subscribe.js`: saves newsletter emails in the `subscribers` table of the same database.
+- `size-guide.html`, `shipping.html`, `returns.html`, `terms.html`, `privacy.html`: help and policy pages, each with an English and a Spanish block. `shipping.html` repeats the prices in `lib/shipping.js`; change both.
+- Sizes live in `JERSEY_SIZES` and `TEE_SIZES` in `lib/catalog.js` and in `app.js`, and are described in `size-guide.html`; change all three.
+- Garments: jersey Champro BST72 youth (navy/white); tees Rabbit Skins 3321 (2T to 5/6) and LAT 6101 (YS to YXL).
 - `fonts/dugout-varsity.woff2`: Dugout Varsity, the custom block lettering (A–Z, 0–9, Ñ, Á É Í Ó Ú Ü, & . - '). `tools/build-dugout-varsity.py` rebuilds it (Python: shapely, fontTools, brotli).
 - `vendor/blob-client.js`: the browser upload helper, bundled from `src/blob-client.js` with `npm run build:vendor`.
 

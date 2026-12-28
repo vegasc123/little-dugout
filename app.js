@@ -10,23 +10,29 @@
     'https://www.instagram.com/p/Dfk0SiETSBl/'
   ];
   var CUT = { jersey: 'img/cut/custom-baseball-jersey-cutout.webp', cap: 'img/cut/custom-baseball-cap-cutout.webp', ball: 'img/cut/custom-engraved-baseball-cutout.webp' };
-  var IMG = { jf: 'img/custom-kids-baseball-jersey-front.jpg', jb: 'img/custom-kids-baseball-jersey-back.jpg', cap: 'img/custom-kids-baseball-cap.jpg', ball: 'img/custom-engraved-baseball.jpg' };
+  var IMG = { jf: 'img/custom-kids-baseball-jersey-front.jpg', jb: 'img/custom-kids-baseball-jersey-back.jpg', ball: 'img/custom-engraved-baseball.jpg' };
+  // Real garment sizes. Keep in step with JERSEY_SIZES and TEE_SIZES in lib/catalog.js and with size-guide.html.
+  var JERSEY_SIZES = ['YXXS', 'YXS', 'YS', 'YM', 'YL', 'YXL', 'Y2XL'], JERSEY_RANGE = 'YXXS–Y2XL';
+  var TEE_SIZES = ['2T', '3T', '4T', '5/6', 'YS', 'YM', 'YL', 'YXL'], TEE_RANGE = '2T–5/6 · YS–YXL'; // short form for the back of the cards
+  // 1010 Hats youth 5-panel cap. Same color ids in lib/catalog.js and in the photo file names.
+  function capImg(c) { return 'img/custom-kids-baseball-cap-' + c + '.jpg'; }
   var CAT = [
-    { id: 'jersey', price: 34.99, img: IMG.jf, back: IMG.jb, sizes: ['toddler', 'youth'], logo: [50, 52, 22] },
-    { id: 'cap', price: 19.99, img: IMG.cap, back: '', sizes: ['one'], logo: [50, 42, 22] },
+    { id: 'jersey', price: 34.99, img: IMG.jf, back: IMG.jb, sizes: JERSEY_SIZES, logo: [56, 58, 20] },
+    { id: 'cap', price: 19.99, img: capImg('black-rope'), back: '', sizes: ['one'], colors: ['black-rope', 'deep-blue'], logo: [48.7, 46, 20] },
     { id: 'ball', price: 14.99, img: IMG.ball, back: '', sizes: ['official'], logo: [50, 62, 16] }
   ];
   var T = {
     en: {
+      pickSize: 'Choose a size first.', chooseSize: 'Choose a size', sizeHelp: 'See the size guide', needArt: 'Upload your name and number artwork first.', artFailed: 'We could not upload your artwork, so we did not add this piece to your bag. Your design is still here: please try again, or email us at ' + CONTACT_EMAIL + '.', placeFailed: 'We could not save where you placed the name and numbers, so we did not add this piece to your bag. Please try again.', artMissing: 'One piece in your bag is missing its artwork. Remove it and design it again so we receive your file.', subSending: 'Signing you up…', subBad: 'Check that email address and try again.', subErr: 'We could not sign you up. Please try again in a moment.', bagPolicy: 'Returns and shipping policy',
       bar: 'Design your own · Made to order', navAria: 'Sections', navProducts: 'Custom', navDesign: 'Design', navContact: 'Contact',
-      bag: 'Bag', yourBag: 'Your bag', bagEmpty: 'Nothing in your bag yet.', subtotal: 'Subtotal', checkoutSoon: "Shipping is added at checkout (US only). Shipping outside the US? Contact us.", checkout: 'Checkout', checkoutGo: 'Taking you to secure payment…', checkoutErr: "We could not start the payment. Please try again or contact us.", checkoutOff: "Online payment is not available yet. Please contact us to order.", paidMsg: "Thank you! Your order is in. Stripe will email you the receipt.", cancelMsg: 'Payment cancelled. Your bag is still here.', customNote: "Custom pieces: your card is authorized now and charged only after we confirm your design.", addTee: 'Add to bag', buyNow: 'Buy now', designH1: 'Design your own', metaTitleD: 'Design a Custom Kids Baseball Jersey, Cap or Baseball | Little Dugout', metaDescD: 'Design your own kids baseball jersey, trucker cap or engraved baseball: add a name, number and logo, preview it and order. Made to order.', designIntro: 'Pick a piece, make it yours and add it to your bag.', backHome: 'Back to the shop', teeSizeLbl: 'Size', teeAdded: 'Added to your bag: ', bagClear: 'Empty bag', remove: 'Remove', less: 'One less', more1: 'One more',
-      videoPh: '[Video: kids playing in the gear · goes here, muted]', metaTitle: 'Custom Kids Baseball Jerseys, Caps & Tees | Little Dugout', metaDesc: "Custom baseball jerseys, caps and engraved baseballs for toddlers and kids: add a name, number and logo. Plus ready-to-wear baseball tees. Made to order.", altP: { jersey: 'custom kids baseball jersey with name and number', cap: 'custom kids trucker baseball cap with your logo', ball: 'custom engraved baseball' }, altTee: 'kids baseball t-shirt', faqEyebrow: 'Good to know', faqTitle: 'Custom kids baseball gear: your questions', faq: [["Can I order a custom baseball jersey for a toddler?", "Yes. Our custom kids baseball jerseys come in toddler and youth sizes, and you can add a name, a number and your own logo."], ["Can I put my own logo on a kids baseball jersey or cap?", "Yes. Upload your logo, place it on the jersey or cap and preview it before you order. Jerseys also take a name and number, and baseballs can be engraved."], ["Do you make team and league uniforms?", "Team and bulk orders are welcome. Contact us with your team name, colors and sizes and we will help you put the order together."], ["When is my card charged for a custom piece?", "Your card is authorized when you order and charged only after we confirm your design with you."], ["Where do you ship?", "We ship within the United States. Shipping is added at checkout. If you are outside the US, contact us."], ["What are the baseball tees?", "The Mini Baller series is a set of six ready-to-wear kids baseball tees drawn by us, in toddler and youth sizes and several colors. No design needed."]], eyebrow: 'Baseball for kids', headline: 'A jersey, a cap and a ball. You design them.', startDesign: 'Start designing',
+      bag: 'Bag', yourBag: 'Your bag', bagEmpty: 'Nothing in your bag yet.', subtotal: 'Subtotal', checkoutSoon: "Shipping is added at checkout (US only). Shipping outside the US? Contact us.", checkout: 'Checkout', checkoutGo: 'Taking you to secure payment…', checkoutErr: "We could not start the payment. Please try again or contact us.", checkoutOff: "Online payment is not available yet. Please contact us to order.", paidMsg: "Thank you! Your order is in. Stripe will email you the receipt.", cancelMsg: 'Payment cancelled. Your bag is still here.', customNote: "Custom pieces: your card is authorized now and charged only after we confirm your design.", addTee: 'Add to bag', buyNow: 'Buy now', designH1: 'Design your own', metaTitleD: 'Design a Custom Kids Baseball Jersey, Cap or Baseball | Little Dugout', metaDescD: 'Design your own kids baseball jersey, baseball cap or engraved baseball: add a name, number and logo, preview it and order. Made to order.', designIntro: 'Pick a piece, make it yours and add it to your bag.', backHome: 'Back to the shop', teeSizeLbl: 'Size', teeAdded: 'Added to your bag: ', bagClear: 'Empty bag', remove: 'Remove', less: 'One less', more1: 'One more',
+      videoPh: '[Video: kids playing in the gear · goes here, muted]', metaTitle: 'Custom Kids Baseball Jerseys, Caps & Tees | Little Dugout', metaDesc: "Custom baseball jerseys, caps and engraved baseballs for toddlers and kids: add a name, number and logo. Plus ready-to-wear baseball tees. Made to order.", altP: { jersey: 'custom kids baseball jersey with name and number', cap: 'custom kids baseball cap with your logo', ball: 'custom engraved baseball' }, altTee: 'kids baseball t-shirt', faqEyebrow: 'Good to know', faqTitle: 'Custom kids baseball gear: your questions', faq: [["Can I order a custom baseball jersey for a toddler?", "Our jerseys start at Youth XXS, made for a 22 to 24 inch chest, so check the size guide for the smallest kids. Our baseball tees start at 2T."], ["Can I put my own logo on a kids baseball jersey or cap?", "Yes. Upload your logo, place it on the jersey or cap and preview it before you order. Jerseys also take a name and number, and baseballs can be engraved."], ["Do you make team and league uniforms?", "Team and bulk orders are welcome. Contact us with your team name, colors and sizes and we will help you put the order together."], ["When is my card charged for a custom piece?", "Your card is authorized when you order and charged only after we confirm your design with you."], ["Where do you ship?", "We ship within the United States. Shipping is added at checkout. If you are outside the US, contact us."], ["What are the baseball tees?", "The Mini Baller series is a set of six ready-to-wear kids baseball tees drawn by us, in toddler and youth sizes and several colors. No design needed."]], eyebrow: 'Baseball for kids', headline: 'A jersey, a cap and a ball. You design them.', startDesign: 'Start designing',
       cardsTitle: 'Design your own', cardsKicker: 'Three pieces you make yours: name, number and logo. Tap a card to flip it.', roomTitle: 'The showroom', roomKicker: 'Walk the rack. Open a piece to see its player card.', seeCard: 'See the card', prevPiece: 'Previous piece', nextPiece: 'Next piece', closeCard: 'Close card', pieceOf: function (i, n) { return 'Piece ' + i + ' of ' + n; }, flip: 'Flip card', from: 'From', scouting: 'Scouting report', stPrice: 'Price', stSizes: 'Sizes', stCustom: 'Custom', stMade: 'Made', madeTo: 'To order, one by one', series: 'Little Dugout · 2026 Series', customEyebrow: 'Custom shop', bridgeEyebrow: 'Made your way', bridgeTitle: 'Looking for something special for a loved one, or a bigger order?', bridgeText: 'Make it yours. Add a name, a number and your own logo to a jersey, a cap or a baseball. Team and bulk orders are welcome.', bridgeCta: 'See the custom pieces', navTees: 'Tees', teeLink: 'See the colors', teeEyebrow: 'Ready to wear', teeTitle: 'The Mini Baller series', teeKicker: 'Six tees drawn by us. No design needed: pick your favorite, your color and your size. Tap a card to flip it.', batting: 'Batting order', teeStyle: 'Style', teeStyleVal: 'Ready to wear, ready to play', teeSeries: 'Little Dugout · Mini Baller Series', comingSoon: 'Coming soon', mockSoon: 'Photo coming soon', teeAria: 'Tee',
       roles: { jersey: 'Leadoff', cap: 'Cleanup', ball: 'Closer' }, customs: { jersey: 'Name, number and logo', cap: 'Your logo', ball: 'Engraved text or artwork' },
       threePieces: 'Three pieces', designLink: 'Design it', design: 'Design', product: 'Product',
       nameLabel: 'Name · back, up to 12 letters', numberLabel: 'Number · front and back', engraveLabel: 'Engraved text · up to 16 letters',
       logoLabel: 'Your logo or artwork · PNG files', pieces: 'Uploaded files', fileWord: 'File ', maxFiles: 'You can add up to 6 files per piece.', ownHint: 'Upload your name and number as PNG files below, then drag each one into place.', logoNote: 'PNG with a transparent background, at least 1000 px on the long side, up to 10 MB.', dragHint: 'Drag each file on the piece to place it anywhere. Pick a file to resize or remove it.',
-      textTools: 'Placement and size · name and numbers', textHint: 'Drag the name or a number on the jersey to move it. Pick one to change its size. Everything stays inside the dashed print area, away from the collar, buttons and sleeves.', tNumFront: 'Front number', tName: 'Name', tNumBack: 'Back number', textSize: 'Size of this text', saving: 'Saving your design…', notSaved: 'We could not save this design online yet, so it is kept on this device only.', designWord: 'Design ', textReset: 'Reset placement', customPlace: 'custom placement',
+      textTools: 'Placement and size · name and numbers', textHint: 'Drag the name or a number on the jersey to move it. Pick one to change its size. Everything stays inside the dashed print area, away from the collar, buttons and sleeves.', tNumFront: 'Front number', tName: 'Name', tNumBack: 'Back number', textSize: 'Size of this text', saving: 'Saving your design…', designWord: 'Design ', textReset: 'Reset placement', customPlace: 'custom placement',
       logoSide: 'Side', logoSize: 'Size of this file', logoRemove: 'Remove this file', size: 'Size', addTo: 'Add to bag', added: 'Added: ',
       front: 'Front', back: 'Back', rotate: 'Rotate', previewNote: 'On-screen preview; final artwork is reviewed before production.',
       frontView: ', front view', backView: 'Back of the jersey', yourLogo: 'Your logo',
@@ -48,7 +54,7 @@
       shop: 'Shop', helpNav: 'Help', more: 'More', sizeGuide: 'Size guide', shipping: 'Shipping', returns: 'Returns', terms: 'Terms', privacy: 'Privacy',
       legal: '© 2026 Little Dugout · Baseball for kids, made to order.', poweredBy: 'Powered by', langBtn: 'Español', langAria: 'Cambiar a español',
       lettering: 'Lettering style', fonts: { varsity: 'Varsity', slab: 'Slab', block: 'Block', speed: 'Speed', own: 'My own artwork' }, noName: 'No name', engraved: 'Engraved: ', withFiles: function (n) { return n === 1 ? 'with 1 uploaded file' : 'with ' + n + ' uploaded files'; }, sizeWord: 'Size ',
-      sizes: { toddler: 'Toddler', youth: 'Youth', one: 'One size', official: 'Official' }, sides: { front: 'front', back: 'back' },
+      sizes: { '2T': '2T', '3T': '3T', '4T': '4T', '5/6': '5/6', 'YXXS': 'YXXS', 'YXS': 'YXS', 'YS': 'YS', 'YM': 'YM', 'YL': 'YL', 'YXL': 'YXL', 'Y2XL': 'Y2XL', one: 'One size (ages 4–8)', official: 'Official' }, sides: { front: 'front', back: 'back' },
       tees: {
         miniballer: { name: 'Mini Baller', role: 'Leadoff', desc: 'The one that gives the series its name. Cap-sized attitude, big-league lettering.' },
         batter: { name: 'The Slugger', role: 'Second', desc: 'Bat on the shoulder and a fierce stare. Ready for the pitch.' },
@@ -57,23 +63,24 @@
         rookie: { name: 'The Rookie', role: 'Fifth', desc: 'Wide-eyed and ready for his first game.' },
         dugout: { name: 'Little Dugout', role: 'Sixth', desc: 'Our golden bat in full swing. The signature of the shop.' }
       },
-      colorsLbl: 'Color', stColors: 'Colors', colorNames: { 'gris-jaspeado': 'Heather gray', naranja: 'Orange', amarillo: 'Yellow', 'verde-claro': 'Light green', 'verde-menta': 'Mint', aqua: 'Aqua', azul: 'Blue', gris: 'Gray', 'azul-marino': 'Navy', carbon: 'Charcoal' },
+      colorsLbl: 'Color', stColors: 'Colors', colorNames: { 'heather': 'Heather gray', 'sunset': 'Sunset orange', 'butter': 'Butter yellow', 'sage': 'Sage green', 'saltwater': 'Saltwater', 'light-blue': 'Light blue', 'vintage-indigo': 'Vintage indigo', 'granite-heather': 'Granite heather', 'navy': 'Navy', 'vintage-smoke': 'Vintage smoke', 'black-rope': 'Black with white rope', 'deep-blue': 'Blue' },
       p: {
-        jersey: { name: 'Baseball jersey', short: 'Jersey', desc: 'Two-button, navy with white panels. Name, number and your logo.', help: 'Type the name for the back, change the front and back number, and add your logo.' },
-        cap: { name: 'Trucker cap', short: 'Cap', desc: 'Navy front, white mesh. With your logo on the front.', help: 'Upload your logo and place it on the front of the cap.' },
+        jersey: { name: 'Baseball jersey', short: 'Jersey', desc: 'Two-button, navy with white collar and side panels. Name, number and your logo.', help: 'Type the name for the back, change the front and back number, and add your logo.' },
+        cap: { name: 'Baseball cap', short: 'Cap', desc: 'Smooth one-piece front with no center seam, so your logo stays whole. Perforated sides and an adjustable snap.', help: 'Upload your logo and place it on the front of the cap.' },
         ball: { name: 'Engraved baseball', short: 'Ball', desc: 'A baseball engraved with a name or your own design.', help: 'Type the name to engrave, or upload your own design.' }
       }
     },
     es: {
+      pickSize: 'Elige primero una talla.', chooseSize: 'Elige una talla', sizeHelp: 'Ver la guía de tallas', needArt: 'Sube primero el arte de tu nombre y número.', artFailed: 'No pudimos subir tu arte, así que no agregamos esta pieza a la bolsa. Tu diseño sigue aquí: inténtalo de nuevo o escríbenos a ' + CONTACT_EMAIL + '.', placeFailed: 'No pudimos guardar la posición del nombre y los números, así que no agregamos esta pieza a la bolsa. Inténtalo de nuevo.', artMissing: 'A una pieza de tu bolsa le falta su arte. Quítala y diséñala otra vez para que recibamos tu archivo.', subSending: 'Suscribiéndote…', subBad: 'Revisa ese correo e inténtalo de nuevo.', subErr: 'No pudimos suscribirte. Inténtalo de nuevo en un momento.', bagPolicy: 'Política de devoluciones y envíos',
       bar: 'Diseña la tuya · Hecho a pedido', navAria: 'Secciones', navProducts: 'A medida', navDesign: 'Diseñar', navContact: 'Contacto',
-      bag: 'Bolsa', yourBag: 'Tu bolsa', bagEmpty: 'Todavía no has agregado nada.', subtotal: 'Subtotal', checkoutSoon: "El envío se agrega al pagar (solo Estados Unidos). ¿Envío fuera de EE. UU.? Contáctanos.", checkout: 'Pagar', checkoutGo: 'Te llevamos al pago seguro…', checkoutErr: "No pudimos iniciar el pago. Inténtalo de nuevo o contáctanos.", checkoutOff: "El pago en línea todavía no está disponible. Contáctanos para pedir.", paidMsg: "¡Gracias! Tu pedido está en camino. Stripe te enviará el recibo por correo.", cancelMsg: 'Pago cancelado. Tu bolsa sigue aquí.', customNote: "Piezas personalizadas: tu tarjeta se autoriza ahora y se cobra solo cuando confirmemos tu diseño.", addTee: 'Agregar a la bolsa', buyNow: 'Comprar ya', designH1: 'Diseña la tuya', metaTitleD: 'Diseña un jersey, gorra o pelota de béisbol para niños | Little Dugout', metaDescD: 'Diseña tu propio jersey de béisbol, gorra trucker o pelota grabada para niños: añade nombre, número y logo, míralo y pídelo. Hecho a pedido.', designIntro: 'Elige una pieza, hazla tuya y agrégala a tu bolsa.', backHome: 'Volver a la tienda', teeSizeLbl: 'Talla', teeAdded: 'Agregado a tu bolsa: ', bagClear: 'Vaciar bolsa', remove: 'Quitar', less: 'Uno menos', more1: 'Uno más',
-      videoPh: '[Video: niños jugando con las piezas · va aquí, sin sonido]', metaTitle: 'Jerseys, gorras y camisetas de béisbol para niños | Little Dugout', metaDesc: 'Jerseys, gorras y pelotas de béisbol personalizados para niños y toddlers: añade nombre, número y logo. También camisetas de béisbol listas para usar. Hecho a pedido.', altP: { jersey: 'jersey de béisbol personalizado para niños con nombre y número', cap: 'gorra trucker de béisbol para niños con tu logo', ball: 'pelota de béisbol grabada a medida' }, altTee: 'camiseta de béisbol para niños', faqEyebrow: 'Bueno saber', faqTitle: 'Ropa de béisbol personalizada para niños: tus preguntas', faq: [["¿Puedo pedir un jersey de béisbol personalizado para un bebé o niño pequeño (toddler)?", "Sí. Nuestros jerseys de béisbol personalizados para niños vienen en tallas toddler y youth, y puedes añadir nombre, número y tu propio logo."], ["¿Puedo poner mi logo en un jersey o gorra de béisbol para niños?", "Sí. Sube tu logo, colócalo en el jersey o la gorra y míralo antes de pedir. Los jerseys también llevan nombre y número, y las pelotas se pueden grabar."], ["¿Hacen uniformes para equipos y ligas?", "Los pedidos de equipos y al por mayor son bienvenidos. Escríbenos con el nombre del equipo, los colores y las tallas y te ayudamos a armar el pedido."], ["¿Cuándo se cobra mi tarjeta en una pieza personalizada?", "Tu tarjeta se autoriza al pedir y se cobra solo después de que confirmemos tu diseño contigo."], ["¿A dónde envían?", "Enviamos dentro de Estados Unidos. El envío se añade al pagar. Si estás fuera de EE. UU., contáctanos."], ["¿Qué son las camisetas de béisbol?", "La serie Mini Baller son seis camisetas de béisbol para niños listas para usar, dibujadas por nosotros, en tallas toddler y youth y varios colores. No necesitas diseñar nada."]], eyebrow: 'Béisbol para niños', headline: 'Un jersey, una gorra y una pelota. Tú los diseñas.', startDesign: 'Empezar a diseñar',
+      bag: 'Bolsa', yourBag: 'Tu bolsa', bagEmpty: 'Todavía no has agregado nada.', subtotal: 'Subtotal', checkoutSoon: "El envío se agrega al pagar (solo Estados Unidos). ¿Envío fuera de EE. UU.? Contáctanos.", checkout: 'Pagar', checkoutGo: 'Te llevamos al pago seguro…', checkoutErr: "No pudimos iniciar el pago. Inténtalo de nuevo o contáctanos.", checkoutOff: "El pago en línea todavía no está disponible. Contáctanos para pedir.", paidMsg: "¡Gracias! Tu pedido está en camino. Stripe te enviará el recibo por correo.", cancelMsg: 'Pago cancelado. Tu bolsa sigue aquí.', customNote: "Piezas personalizadas: tu tarjeta se autoriza ahora y se cobra solo cuando confirmemos tu diseño.", addTee: 'Agregar a la bolsa', buyNow: 'Comprar ya', designH1: 'Diseña la tuya', metaTitleD: 'Diseña un jersey, gorra o pelota de béisbol para niños | Little Dugout', metaDescD: 'Diseña tu propio jersey de béisbol, gorra de béisbol o pelota grabada para niños: añade nombre, número y logo, míralo y pídelo. Hecho a pedido.', designIntro: 'Elige una pieza, hazla tuya y agrégala a tu bolsa.', backHome: 'Volver a la tienda', teeSizeLbl: 'Talla', teeAdded: 'Agregado a tu bolsa: ', bagClear: 'Vaciar bolsa', remove: 'Quitar', less: 'Uno menos', more1: 'Uno más',
+      videoPh: '[Video: niños jugando con las piezas · va aquí, sin sonido]', metaTitle: 'Jerseys, gorras y camisetas de béisbol para niños | Little Dugout', metaDesc: 'Jerseys, gorras y pelotas de béisbol personalizados para niños y toddlers: añade nombre, número y logo. También camisetas de béisbol listas para usar. Hecho a pedido.', altP: { jersey: 'jersey de béisbol personalizado para niños con nombre y número', cap: 'gorra de béisbol para niños con tu logo', ball: 'pelota de béisbol grabada a medida' }, altTee: 'camiseta de béisbol para niños', faqEyebrow: 'Bueno saber', faqTitle: 'Ropa de béisbol personalizada para niños: tus preguntas', faq: [["¿Puedo pedir un jersey de béisbol personalizado para un bebé o niño pequeño (toddler)?", "Nuestros jerseys empiezan en Youth XXS, para un pecho de 22 a 24 pulgadas, así que mira la guía de tallas si es muy pequeño. Las camisetas de béisbol empiezan en 2T."], ["¿Puedo poner mi logo en un jersey o gorra de béisbol para niños?", "Sí. Sube tu logo, colócalo en el jersey o la gorra y míralo antes de pedir. Los jerseys también llevan nombre y número, y las pelotas se pueden grabar."], ["¿Hacen uniformes para equipos y ligas?", "Los pedidos de equipos y al por mayor son bienvenidos. Escríbenos con el nombre del equipo, los colores y las tallas y te ayudamos a armar el pedido."], ["¿Cuándo se cobra mi tarjeta en una pieza personalizada?", "Tu tarjeta se autoriza al pedir y se cobra solo después de que confirmemos tu diseño contigo."], ["¿A dónde envían?", "Enviamos dentro de Estados Unidos. El envío se añade al pagar. Si estás fuera de EE. UU., contáctanos."], ["¿Qué son las camisetas de béisbol?", "La serie Mini Baller son seis camisetas de béisbol para niños listas para usar, dibujadas por nosotros, en tallas toddler y youth y varios colores. No necesitas diseñar nada."]], eyebrow: 'Béisbol para niños', headline: 'Un jersey, una gorra y una pelota. Tú los diseñas.', startDesign: 'Empezar a diseñar',
       cardsTitle: 'Diseña la tuya', cardsKicker: 'Tres piezas que haces tuyas: nombre, número y logo. Toca una tarjeta para darle vuelta.', roomTitle: 'El showroom', roomKicker: 'Recorre el perchero. Abre una pieza para ver su tarjeta de jugador.', seeCard: 'Ver la tarjeta', prevPiece: 'Pieza anterior', nextPiece: 'Pieza siguiente', closeCard: 'Cerrar tarjeta', pieceOf: function (i, n) { return 'Pieza ' + i + ' de ' + n; }, flip: 'Voltear tarjeta', from: 'Desde', scouting: 'Reporte del scout', stPrice: 'Precio', stSizes: 'Tallas', stCustom: 'Personaliza', stMade: 'Hecho', madeTo: 'A pedido, uno por uno', series: 'Little Dugout · Serie 2026', customEyebrow: 'Taller a medida', bridgeEyebrow: 'A tu manera', bridgeTitle: '¿Buscas un detalle para un ser querido o tienes un pedido más grande?', bridgeText: 'Hazlo tuyo. Ponle nombre, número y tu propio logo a una jersey, una gorra o una bola. Los pedidos de equipos y al por mayor son bienvenidos.', bridgeCta: 'Ver las piezas a medida', navTees: 'Camisetas', teeLink: 'Ver los colores', teeEyebrow: 'Listas para usar', teeTitle: 'La serie Mini Baller', teeKicker: 'Seis camisetas dibujadas por nosotros. No hay que diseñar nada: elige tu favorita, tu color y tu talla. Toca una tarjeta para darle vuelta.', batting: 'Orden al bate', teeStyle: 'Estilo', teeStyleVal: 'Lista para usar, lista para jugar', teeSeries: 'Little Dugout · Serie Mini Baller', comingSoon: 'Próximamente', mockSoon: 'Foto próximamente', teeAria: 'Camiseta',
       roles: { jersey: 'Primer bate', cap: 'Cuarto bate', ball: 'Cerrador' }, customs: { jersey: 'Nombre, número y logo', cap: 'Tu logo', ball: 'Texto grabado o diseño' },
       threePieces: 'Tres piezas', designLink: 'Diseñar', design: 'Diseñar', product: 'Producto',
       nameLabel: 'Nombre · espalda, hasta 12 letras', numberLabel: 'Número · frente y espalda', engraveLabel: 'Texto grabado · hasta 16 letras',
       logoLabel: 'Tu logo o diseño · archivos PNG', pieces: 'Archivos subidos', fileWord: 'Archivo ', maxFiles: 'Puedes agregar hasta 6 archivos por pieza.', ownHint: 'Sube tu nombre y tu número como archivos PNG aquí abajo y arrastra cada uno a su lugar.', logoNote: 'PNG con fondo transparente, mínimo 1000 px por lado, hasta 10 MB.', dragHint: 'Arrastra cada archivo sobre la pieza para ponerlo donde quieras. Elige un archivo para cambiar su tamaño o quitarlo.',
-      textTools: 'Posición y tamaño · nombre y números', textHint: 'Arrastra el nombre o un número sobre el jersey para moverlo. Elige uno para cambiar su tamaño. Todo se queda dentro del área de impresión punteada, lejos del cuello, los botones y las mangas.', tNumFront: 'Número del frente', tName: 'Nombre', tNumBack: 'Número de la espalda', textSize: 'Tamaño de este texto', saving: 'Guardando tu diseño…', notSaved: 'Todavía no pudimos guardar este diseño en línea; queda solo en este dispositivo.', designWord: 'Diseño ', textReset: 'Restablecer posición', customPlace: 'posición personalizada',
+      textTools: 'Posición y tamaño · nombre y números', textHint: 'Arrastra el nombre o un número sobre el jersey para moverlo. Elige uno para cambiar su tamaño. Todo se queda dentro del área de impresión punteada, lejos del cuello, los botones y las mangas.', tNumFront: 'Número del frente', tName: 'Nombre', tNumBack: 'Número de la espalda', textSize: 'Tamaño de este texto', saving: 'Guardando tu diseño…', designWord: 'Diseño ', textReset: 'Restablecer posición', customPlace: 'posición personalizada',
       logoSide: 'Lado', logoSize: 'Tamaño de este archivo', logoRemove: 'Quitar este archivo', size: 'Talla', addTo: 'Agregar a la bolsa', added: 'Agregado: ',
       front: 'Frente', back: 'Espalda', rotate: 'Girar', previewNote: 'Vista previa de pantalla; el arte final se revisa antes de producir.',
       frontView: ', vista de frente', backView: 'Espalda del jersey', yourLogo: 'Tu logo',
@@ -95,7 +102,7 @@
       shop: 'Tienda', helpNav: 'Ayuda', more: 'Más', sizeGuide: 'Guía de tallas', shipping: 'Envíos', returns: 'Devoluciones', terms: 'Términos', privacy: 'Privacidad',
       legal: '© 2026 Little Dugout · Béisbol para niños, hecho a pedido.', poweredBy: 'Producido por', langBtn: 'English', langAria: 'Switch to English',
       lettering: 'Estilo de letra', fonts: { varsity: 'Varsity', slab: 'Slab', block: 'Bloque', speed: 'Veloz', own: 'Mi propio arte' }, noName: 'Sin nombre', engraved: 'Grabado: ', withFiles: function (n) { return n === 1 ? 'con 1 archivo subido' : 'con ' + n + ' archivos subidos'; }, sizeWord: 'Talla ',
-      sizes: { toddler: 'Toddler', youth: 'Youth', one: 'Única', official: 'Oficial' }, sides: { front: 'frente', back: 'espalda' },
+      sizes: { '2T': '2T', '3T': '3T', '4T': '4T', '5/6': '5/6', 'YXXS': 'YXXS', 'YXS': 'YXS', 'YS': 'YS', 'YM': 'YM', 'YL': 'YL', 'YXL': 'YXL', 'Y2XL': 'Y2XL', one: 'Única (4 a 8 años)', official: 'Oficial' }, sides: { front: 'frente', back: 'espalda' },
       tees: {
         miniballer: { name: 'Mini Baller', role: 'Primero', desc: 'La que le da nombre a la serie. Actitud de grandes ligas en tamaño mini.' },
         batter: { name: 'El Bateador', role: 'Segundo', desc: 'Con el bate al hombro y la mirada fija. Listo para el lanzamiento.' },
@@ -104,10 +111,10 @@
         rookie: { name: 'El Novato', role: 'Quinto', desc: 'Con los ojos bien abiertos para su primer juego.' },
         dugout: { name: 'Little Dugout', role: 'Sexto', desc: 'Nuestro bate dorado en pleno swing. La firma de la tienda.' }
       },
-      colorsLbl: 'Color', stColors: 'Colores', colorNames: { 'gris-jaspeado': 'Gris jaspeado', naranja: 'Naranja', amarillo: 'Amarillo', 'verde-claro': 'Verde claro', 'verde-menta': 'Menta', aqua: 'Aqua', azul: 'Azul', gris: 'Gris', 'azul-marino': 'Azul marino', carbon: 'Carbón' },
+      colorsLbl: 'Color', stColors: 'Colores', colorNames: { 'heather': 'Gris jaspeado', 'sunset': 'Naranja atardecer', 'butter': 'Amarillo mantequilla', 'sage': 'Verde salvia', 'saltwater': 'Verde agua', 'light-blue': 'Azul claro', 'vintage-indigo': 'Azul índigo', 'granite-heather': 'Gris granito', 'navy': 'Azul marino', 'vintage-smoke': 'Negro humo', 'black-rope': 'Negra con cordón blanco', 'deep-blue': 'Azul' },
       p: {
-        jersey: { name: 'Jersey de béisbol', short: 'Jersey', desc: 'Dos botones, marino con paneles blancos. Nombre, número y tu logo.', help: 'Escribe el nombre de la espalda, cambia el número del frente y la espalda, y súmale tu logo.' },
-        cap: { name: 'Gorra trucker', short: 'Gorra', desc: 'Frente marino, malla blanca. Con tu logo al frente.', help: 'Sube tu logo y colócalo en el frente de la gorra.' },
+        jersey: { name: 'Jersey de béisbol', short: 'Jersey', desc: 'Dos botones, marino con cuello y costados blancos. Nombre, número y tu logo.', help: 'Escribe el nombre de la espalda, cambia el número del frente y la espalda, y súmale tu logo.' },
+        cap: { name: 'Gorra de béisbol', short: 'Gorra', desc: 'Frente liso de una sola pieza, sin costura en el medio, para que tu logo se vea completo. Lados perforados y broche ajustable.', help: 'Sube tu logo y colócalo en el frente de la gorra.' },
         ball: { name: 'Pelota grabada', short: 'Pelota', desc: 'Pelota de béisbol con un nombre o tu diseño grabado.', help: 'Escribe el nombre que quieres grabar o sube tu propio diseño.' }
       }
     }
@@ -116,7 +123,7 @@
   function save(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) {} }
   var lang = load('ld-lang', 'en') === 'es' ? 'es' : 'en';
   var L = function () { return T[lang]; };
-  var st = { prod: 'jersey', font: 'varsity', nombre: 'LUCA', numero: '15', texto: 'Luca', size: {}, angle: 0, logos: {}, sel: {}, cart: load('ld-cart', []) };
+  var st = { prod: 'jersey', font: 'varsity', nombre: 'LUCA', numero: '15', texto: 'Luca', size: {}, color: {}, angle: 0, logos: {}, sel: {}, cart: load('ld-cart', []) };
   if (!Array.isArray(st.cart)) st.cart = [];
   var PAGE = document.body.getAttribute('data-page') || 'home';
   var HAS_HOME = !!document.getElementById('track'), HAS_DESIGN = !!document.getElementById('stage');
@@ -144,6 +151,9 @@
     for (var j = 0; j < ar.length; j++) ar[j].setAttribute('aria-label', L()[ar[j].getAttribute('data-i18n-aria')]);
     $('langBtn').textContent = L().langBtn; $('langBtn').setAttribute('aria-label', L().langAria);
     var mt = PAGE === 'design' ? L().metaTitleD : L().metaTitle, mdsc = PAGE === 'design' ? L().metaDescD : L().metaDesc;
+    if (PAGE === 'policy') { mt = document.body.getAttribute('data-title-' + lang); mdsc = document.body.getAttribute('data-desc-' + lang); }
+    var blocks = document.querySelectorAll('[data-lang]');
+    for (var k = 0; k < blocks.length; k++) blocks[k].hidden = blocks[k].getAttribute('data-lang') !== lang;
     document.title = mt; var md = document.querySelector('meta[name=description]'); if (md) md.setAttribute('content', mdsc);
     fill($('faqList'), L().faq.map(function (r) { var d = el('details'); d.appendChild(el('summary', '', r[0])); d.appendChild(el('p', '', r[1])); return d; }));
     var sel = $('cAbout');
@@ -151,6 +161,20 @@
     if (HAS_HOME) renderGrid(); if (HAS_DESIGN) render(); renderBag(); renderReelsLinks();
   }
   $('langBtn').addEventListener('click', function () { lang = lang === 'en' ? 'es' : 'en'; save('ld-lang', lang); applyLang(); });
+
+  // Row of color buttons with the name of the chosen one below. onPick gets the color id.
+  function swatches(colors, cur, onPick) {
+    var Lx = L(), sw = el('div', 'sw'), name = el('span', 'sw-l', Lx.colorNames[cur]);
+    sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', Lx.colorsLbl);
+    colors.forEach(function (c) {
+      var bt = el('button', 'sw-b'); bt.type = 'button'; bt.style.background = HEX[c]; bt.title = Lx.colorNames[c]; bt.setAttribute('aria-label', Lx.colorNames[c]); bt.setAttribute('aria-pressed', c === cur ? 'true' : 'false');
+      bt.addEventListener('click', function () { name.textContent = Lx.colorNames[c]; Array.prototype.forEach.call(sw.querySelectorAll('.sw-b'), function (x) { x.setAttribute('aria-pressed', x === bt ? 'true' : 'false'); }); onPick(c); });
+      sw.appendChild(bt);
+    });
+    sw.appendChild(name); return sw;
+  }
+  function colorOf(p) { return p.colors ? (st.color[p.id] || p.colors[0]) : ''; }
+  function photoOf(p) { return p.colors ? capImg(colorOf(p)) : p.img; }
 
   var CARD_NO = { jersey: '15', cap: '02', ball: '03' };
   function makeCard(p) {
@@ -160,7 +184,7 @@
       pc.setAttribute('role', 'button'); pc.tabIndex = 0; pc.setAttribute('aria-label', Lx.flip + ': ' + tx.name); pc.setAttribute('aria-pressed', 'false');
       // front
       var f = el('div', 'pc-f front'), fr = el('div', 'pc-frame'), ph = el('div', 'pc-photo'), im = el('img');
-      im.src = p.id === 'ball' ? CUT.ball : p.img; if (p.id === 'ball') ph.className += ' fit'; im.alt = tx.name + ' — ' + Lx.altP[p.id]; im.draggable = false; ph.appendChild(im);
+      im.src = p.id === 'ball' ? CUT.ball : photoOf(p); if (p.id === 'ball') ph.className += ' fit'; im.alt = tx.name + ' — ' + Lx.altP[p.id]; im.draggable = false; ph.appendChild(im);
       var team = el('div', 'pc-team', tx.short), no = el('div', 'pc-no', 'No.'); no.appendChild(el('b', '', CARD_NO[p.id]));
       var plate = el('div', 'pc-plate'); plate.appendChild(el('small', '', Lx.roles[p.id])); plate.appendChild(el('strong', '', tx.name));
       var seal = el('div', 'pc-seal'); seal.appendChild(el('span', '', Lx.from)); seal.appendChild(el('b', '', money(p.price)));
@@ -169,7 +193,8 @@
       var b = el('div', 'pc-f back'), bk = el('div', 'pc-back'), hd = el('header');
       hd.appendChild(el('b', '', tx.name)); hd.appendChild(el('span', '', '#' + CARD_NO[p.id])); bk.appendChild(hd);
       bk.appendChild(el('h4', '', Lx.scouting)); bk.appendChild(el('p', '', tx.desc));
-      var tb = el('table'), rows = [[Lx.stPrice, money(p.price)], [Lx.stSizes, p.sizes.map(function (z) { return Lx.sizes[z]; }).join(' · ')], [Lx.stCustom, Lx.customs[p.id]], [Lx.stMade, Lx.madeTo]];
+      var tb = el('table'), rows = [[Lx.stPrice, money(p.price)], [Lx.stSizes, p.sizes === JERSEY_SIZES ? JERSEY_RANGE : p.sizes.map(function (z) { return Lx.sizes[z]; }).join(' · ')], [Lx.stCustom, Lx.customs[p.id]], [Lx.stMade, Lx.madeTo]];
+      if (p.colors) rows.splice(1, 0, [Lx.stColors, p.colors.map(function (c) { return Lx.colorNames[c]; }).join(' · ')]);
       rows.forEach(function (r) { var tr = el('tr'); tr.appendChild(el('th', '', r[0])); tr.appendChild(el('td', '', r[1])); tb.appendChild(tr); });
       bk.appendChild(tb); bk.appendChild(el('footer', '', Lx.series)); b.appendChild(bk);
       inn.appendChild(f); inn.appendChild(b); pc.appendChild(inn);
@@ -178,18 +203,21 @@
       pc.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
       // actions under the card
       var act = el('div', 'pc-actions'), go = el('a', 'cta', Lx.designLink + ' · ' + money(p.price));
-      go.href = '/disenar?p=' + p.id;
+      go.href = '/disenar?p=' + p.id + (p.colors ? '&c=' + colorOf(p) : '');
       var fl = el('button', 'linkbtn caps u', Lx.flip); fl.type = 'button'; fl.addEventListener('click', toggle);
       act.appendChild(go); act.appendChild(fl);
-      a.appendChild(pc); a.appendChild(act); return a;
+      a.appendChild(pc);
+      if (p.colors) a.appendChild(swatches(p.colors, colorOf(p), function (c) { st.color[p.id] = c; im.src = capImg(c); go.href = '/disenar?p=' + p.id + '&c=' + c; }));
+      a.appendChild(act); return a;
     }
   }
 
   // ---- Ready-to-wear tees (Mini Baller series) ----
   // Drop the mockup of each tee in img/tees/ using the file name below (webp, jpg or png) and it shows up on its card.
-  var ALLC = ['gris-jaspeado', 'naranja', 'amarillo', 'verde-claro', 'verde-menta', 'aqua', 'azul', 'gris', 'azul-marino', 'carbon'];
-  var LIGHTC = ['gris-jaspeado', 'naranja', 'amarillo', 'verde-claro', 'verde-menta', 'aqua'];
-  var HEX = { 'gris-jaspeado': '#cfcecc', naranja: '#febe80', amarillo: '#f1d689', 'verde-claro': '#bdd8a5', 'verde-menta': '#86d3b3', aqua: '#9fcbd6', azul: '#577daa', gris: '#8d8d8d', 'azul-marino': '#2f435e', carbon: '#484848' };
+  // Real garment colors, sold in both Rabbit Skins 3321 and LAT 6101. Same ids in lib/catalog.js and in the file names of img/tees/.
+  var ALLC = ['heather', 'sunset', 'butter', 'sage', 'saltwater', 'light-blue', 'vintage-indigo', 'granite-heather', 'navy', 'vintage-smoke'];
+  var LIGHTC = ['heather', 'sunset', 'butter', 'sage', 'saltwater', 'light-blue'];
+  var HEX = { 'heather': '#adadae', 'sunset': '#f39c73', 'butter': '#fee894', 'sage': '#b5c6a6', 'saltwater': '#91d0c5', 'light-blue': '#bac9e7', 'vintage-indigo': '#647b99', 'granite-heather': '#8f8b90', 'navy': '#23263d', 'vintage-smoke': '#3c3a3a', 'black-rope': '#141414', 'deep-blue': '#4b719d' };
   var TEES = [
     { id: 'miniballer', file: 'mini-baller', price: 24.99, colors: LIGHTC },
     { id: 'batter', file: 'the-slugger', price: 24.99, colors: ALLC },
@@ -199,9 +227,7 @@
     { id: 'dugout', file: 'little-dugout', price: 24.99, colors: ALLC }
   ];
   function teeCut(p) { return 'img/cut/kids-baseball-tee-' + p.file + '-cutout.webp'; }
-  var COLOR_FILE = { 'gris-jaspeado': 'heather-gray', naranja: 'orange', amarillo: 'yellow', 'verde-claro': 'light-green', 'verde-menta': 'mint', aqua: 'aqua', azul: 'blue', gris: 'gray', 'azul-marino': 'navy', carbon: 'charcoal' };
-  function teeImg(p, c) { return 'img/tees/kids-baseball-tee-' + p.file + '-' + COLOR_FILE[c] + '.webp'; }
-  var TEE_SIZES = ['toddler', 'youth'];
+  function teeImg(p, c) { return 'img/tees/kids-baseball-tee-' + p.file + '-' + c + '.webp'; }
   var TEE_SVG = '<svg viewBox="0 0 120 110" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" aria-hidden="true"><path d="M42 8 8 28l12 24 14-7v57h52V45l14 7 12-24L78 8c-3 9-10 14-18 14S45 17 42 8Z"/></svg>';
   function makeTeeCard(p, idx) {
     var Lx = L(), tx = Lx.tees[p.id], no = ('0' + (idx + 1)).slice(-2);
@@ -220,27 +246,26 @@
     var b = el('div', 'pc-f back'), bk = el('div', 'pc-back'), hd = el('header');
     hd.appendChild(el('b', '', tx.name)); hd.appendChild(el('span', '', '#' + no)); bk.appendChild(hd);
     bk.appendChild(el('h4', '', Lx.scouting)); bk.appendChild(el('p', '', tx.desc));
-    var tb = el('table'), rows = [[Lx.batting, tx.role], [Lx.stPrice, money(p.price)], [Lx.stColors, p.colors.map(function (c) { return Lx.colorNames[c]; }).join(' · ')], [Lx.stSizes, TEE_SIZES.map(function (z) { return Lx.sizes[z]; }).join(' · ')], [Lx.teeStyle, Lx.teeStyleVal], [Lx.stMade, Lx.madeTo]];
+    var tb = el('table'), rows = [[Lx.batting, tx.role], [Lx.stPrice, money(p.price)], [Lx.stColors, p.colors.map(function (c) { return Lx.colorNames[c]; }).join(' · ')], [Lx.stSizes, TEE_RANGE], [Lx.teeStyle, Lx.teeStyleVal], [Lx.stMade, Lx.madeTo]];
     rows.forEach(function (r) { var tr = el('tr'); tr.appendChild(el('th', '', r[0])); tr.appendChild(el('td', '', r[1])); tb.appendChild(tr); });
     bk.appendChild(tb); bk.appendChild(el('footer', '', Lx.teeSeries)); b.appendChild(bk);
     inn.appendChild(f); inn.appendChild(b); pc.appendChild(inn);
     var toggle = function () { var on = a.classList.toggle('flip'); pc.setAttribute('aria-pressed', on ? 'true' : 'false'); };
     pc.addEventListener('click', toggle);
     pc.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
-    var sw = el('div', 'sw'), swl = el('span', 'sw-l', Lx.colorNames[cur]); sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', Lx.colorsLbl);
-    p.colors.forEach(function (c) {
-      var bt = el('button', 'sw-b'); bt.type = 'button'; bt.style.background = HEX[c]; bt.title = Lx.colorNames[c]; bt.setAttribute('aria-label', Lx.colorNames[c]); bt.setAttribute('aria-pressed', c === cur ? 'true' : 'false');
-      bt.addEventListener('click', function () { cur = c; im.src = teeImg(p, c); im.alt = tx.name + ' — ' + Lx.colorNames[c] + ' ' + Lx.altTee; swl.textContent = Lx.colorNames[c]; Array.prototype.forEach.call(sw.querySelectorAll('.sw-b'), function (x) { x.setAttribute('aria-pressed', x === bt ? 'true' : 'false'); }); });
-      sw.appendChild(bt);
-    });
-    sw.appendChild(swl);
+    var sw = swatches(p.colors, cur, function (c) { cur = c; im.src = teeImg(p, c); im.alt = tx.name + ' — ' + Lx.colorNames[c] + ' ' + Lx.altTee; });
     var act = el('div', 'pc-actions'), go = el('button', 'cta', Lx.buyNow), add = el('button', 'linkbtn caps u', Lx.addTee); go.type = 'button'; add.type = 'button';
-    var szw = el('label', 'tsz'), szs = el('select'); szw.appendChild(el('span', 'label', Lx.teeSizeLbl)); TEE_SIZES.forEach(function (z) { var o = el('option', '', Lx.sizes[z]); o.value = z; szs.appendChild(o); }); szw.appendChild(szs);
+    var szw = el('label', 'tsz'), szs = el('select'); szw.appendChild(el('span', 'label', Lx.teeSizeLbl)); var ask = el('option', '', Lx.chooseSize); ask.value = ''; szs.appendChild(ask); TEE_SIZES.forEach(function (z) { var o = el('option', '', Lx.sizes[z]); o.value = z; szs.appendChild(o); }); szw.appendChild(szs);
     var note = el('span', 'msg'); note.setAttribute('aria-live', 'polite');
+    var guide = el('a', 'szlink', Lx.sizeHelp); guide.href = '/size-guide';
+    var sized = function () { if (szs.value) return true; note.textContent = Lx.pickSize; szs.focus(); return false; };
+    szs.addEventListener('change', function () { note.textContent = ''; });
     go.addEventListener('click', function () {
+      if (!sized()) return;
       startCheckout([{ id: 'tee', tee: p.id, color: cur, size: szs.value, qty: 1 }], note, go);
     });
     add.addEventListener('click', function () {
+      if (!sized()) return;
       var it = { id: 'tee', tee: p.id, color: cur, size: szs.value, qty: 1 };
       var same = st.cart.filter(function (x) { return x.id === 'tee' && x.tee === it.tee && x.color === it.color && x.size === it.size; })[0];
       if (same) same.qty += 1; else st.cart.push(it);
@@ -248,7 +273,7 @@
     });
     var fl = el('button', 'linkbtn caps u', Lx.flip); fl.type = 'button'; fl.addEventListener('click', toggle);
     act.appendChild(go); act.appendChild(add); act.appendChild(fl);
-    a.appendChild(pc); a.appendChild(sw); a.appendChild(szw); a.appendChild(act); a.appendChild(note); return a;
+    a.appendChild(pc); a.appendChild(sw); a.appendChild(szw); a.appendChild(guide); a.appendChild(act); a.appendChild(note); return a;
   }
 
   // ---- Showroom rack ----
@@ -336,15 +361,16 @@
   var artEls = []; // uploaded-file elements, in the same order as arts()
   // Built-in name and numbers: where each one sits (x, y in % of the jersey) and its size (s, 1 = standard).
   var TEXTS = [['numFront', 'tNumFront', 0], ['nameBack', 'tName', 180], ['numBack', 'tNumBack', 180]];
-  var DEF = { numFront: { x: 61, y: 35, s: 1 }, nameBack: { x: 50, y: 27, s: 1 }, numBack: { x: 50, y: 47, s: 1 } };
+  var DEF = { numFront: { x: 49.7, y: 30, s: 1 }, nameBack: { x: 53.4, y: 29, s: 1 }, numBack: { x: 53.4, y: 50, s: 1 } };
   function defPos() { var o = {}; for (var k in DEF) o[k] = { x: DEF[k].x, y: DEF[k].y, s: DEF[k].s }; return o; }
   st.pos = defPos(); st.tsel = 'numFront';
   function moved() { var o = {}, any = false; for (var k in DEF) { var a = st.pos[k], d = DEF[k]; if (a.x !== d.x || a.y !== d.y || a.s !== d.s) { o[k] = [a.x, a.y, Math.round(a.s * 100)]; any = true; } } return any ? o : null; }
   // ---- Print areas: artwork, name and numbers must stay inside these boxes (x0, y0, x1, y1 in % of the photo).
-  // Front: two chest columns beside the button placket and the belly below it. Back: between the sleeves.
-  var ZONES = { jersey: { front: [[32, 23, 46, 76], [54, 23, 68, 76], [32, 39, 68, 76]], back: [[31, 19, 69, 74]] } };
+  // Cap: the flat part of the one-piece front, below the short pleat.
+  // Jersey front: two chest columns beside the button placket and the belly below it. Back: between the sleeves.
+  var ZONES = { jersey: { front: [[43, 21, 56, 85], [62, 21, 69.5, 85], [43, 33, 69.5, 85]], back: [[37.5, 23, 68.3, 84]] }, cap: { front: [[33.5, 34.5, 64, 55.4]] } };
   // Outline of each face's print area as drawn on screen (same shape as the boxes above, merged).
-  var OUTLINE = { jersey: { front: 'M32 23H46V39H54V23H68V76H32Z', back: 'M31 19H69V74H31Z' } };
+  var OUTLINE = { jersey: { front: 'M43 21H56V33H62V21H69.5V85H43Z', back: 'M37.5 23H68.3V84H37.5Z' }, cap: { front: 'M33.5 34.5H64V55.4H33.5Z' } };
   function zonesFor(side) { var z = ZONES[st.prod]; return z ? z[side] : null; }
   // Best spot for a box of w x h (%) wanted at x, y: inside the nearest print area, shrunk (k < 1) only if it cannot fit.
   function fit(side, x, y, w, h) {
@@ -476,6 +502,8 @@
     var a = cur().back ? st.angle : 0;
     $('spin').style.transform = 'rotateY(' + a + 'deg)'; $('angle').value = a;
   }
+  // One-size pieces need no choice; for the rest the customer has to pick, so nobody gets a size by accident.
+  function sizeOf(p) { return st.size[p.id] || (p.sizes.length === 1 ? p.sizes[0] : ''); }
   function render() {
     var p = cur(), tx = L().p[p.id], isJ = p.id === 'jersey', isB = p.id === 'ball';
     $('help').textContent = tx.help;
@@ -490,10 +518,12 @@
       return c;
     }).concat([chip(L().fonts.own, own, function () { st.font = 'own'; render(); })]));
     $('nombre').value = st.nombre; $('numero').value = st.numero; $('texto').value = st.texto;
-    var size = st.size[p.id] || p.sizes[0];
-    fill($('sizes'), p.sizes.map(function (s) { return chip(L().sizes[s], s === size, function () { st.size[p.id] = s; render(); }); }));
+    $('fColor').hidden = !p.colors;
+    if (p.colors) fill($('colors'), p.colors.map(function (c) { return chip(L().colorNames[c], c === colorOf(p), function () { st.color[p.id] = c; $('addMsg').textContent = ''; render(); }); }));
+    var size = sizeOf(p);
+    fill($('sizes'), p.sizes.map(function (s) { return chip(L().sizes[s], s === size, function () { st.size[p.id] = s; $('addMsg').textContent = ''; render(); }); }));
     $('add').textContent = L().addTo + ' · ' + money(p.price);
-    if ($('frontImg').getAttribute('src') !== p.img) $('frontImg').src = p.img; $('frontImg').alt = tx.name + L().frontView;
+    if ($('frontImg').getAttribute('src') !== photoOf(p)) $('frontImg').src = photoOf(p); $('frontImg').alt = tx.name + L().frontView;
     $('back').hidden = !p.back; if (p.back) { if ($('backImg').getAttribute('src') !== p.back) $('backImg').src = p.back; $('backImg').alt = L().backView; }
     $('turn').hidden = !p.back; $('stage').style.cursor = p.back ? 'grab' : 'default';
     $('numFront').hidden = !isJ || own; $('numFront').textContent = st.numero; $('numBack').textContent = st.numero; $('numBack').hidden = own;
@@ -507,6 +537,9 @@
   $('nombre').addEventListener('input', function (e) { st.nombre = e.target.value.toUpperCase().replace(/[^A-ZÁÉÍÓÚÑÜ .'-]/g, '').slice(0, 12); render(); });
   $('numero').addEventListener('input', function (e) { st.numero = e.target.value.replace(/[^0-9]/g, '').slice(0, 2); render(); });
   $('texto').addEventListener('input', function (e) { st.texto = e.target.value.slice(0, 16); render(); });
+  // Show the side of the jersey that is being typed on.
+  $('nombre').addEventListener('focus', function () { st.tsel = 'nameBack'; st.angle = 180; applyAngle(); placeText(); });
+  $('numero').addEventListener('focus', function () { st.tsel = 'numFront'; st.angle = 0; applyAngle(); placeText(); });
   $('angle').addEventListener('input', function (e) { st.angle = Number(e.target.value) || 0; applyAngle(); });
   $('toFront').addEventListener('click', function () { st.angle = 0; applyAngle(); });
   $('toBack').addEventListener('click', function () { st.angle = 180; applyAngle(); });
@@ -564,6 +597,7 @@
   function detail(it) {
     var d = [];
     if (it.id === 'tee') return L().colorNames[it.color] + ' · ' + L().sizeWord + L().sizes[it.size];
+    if (it.id === 'cap') d.push(L().colorNames[it.color]);
     if (it.id === 'jersey') d.push(it.font === 'own' ? L().fonts.own : (it.nombre || L().noName) + ' #' + (it.numero || '0') + (it.font && L().fonts[it.font] ? ' · ' + L().fonts[it.font] : ''));
     if (it.place) d.push(L().customPlace);
     if (it.design) d.push(L().designWord + it.design);
@@ -576,8 +610,9 @@
   function priceOf(id) { var p = CAT.filter(function (c) { return c.id === id; })[0]; return p ? p.price : 0; }
   function unit(it) { return it.id === 'tee' ? TEES[0].price : priceOf(it.id); }
   function itemName(it) { return it.id === 'tee' ? L().tees[it.tee].name : L().p[it.id].name; }
+  function validSize(it) { return it.id === 'tee' ? TEE_SIZES.indexOf(it.size) >= 0 : CAT.some(function (c) { return c.id === it.id && c.sizes.indexOf(it.size) >= 0 && (!c.colors || c.colors.indexOf(it.color) >= 0); }); }
   function renderBag() {
-    st.cart = st.cart.filter(function (it) { return it && unit(it) > 0 && it.qty > 0 && (it.id !== 'tee' || (L().tees[it.tee] && L().colorNames[it.color])); });
+    st.cart = st.cart.filter(function (it) { return it && unit(it) > 0 && it.qty > 0 && validSize(it) && (it.id !== 'tee' || (L().tees[it.tee] && L().colorNames[it.color])); });
     var count = 0, sum = 0;
     fill($('bagList'), st.cart.map(function (it, i) {
       count += it.qty; sum += it.qty * unit(it);
@@ -608,6 +643,7 @@
   // Sends the given items to Stripe's payment page. msgEl shows status; btn is disabled while we wait.
   function startCheckout(list, msgEl, btn) {
     if (paying || !list.length) return;
+    if (list.some(function (it) { return (it.files || it.font === 'own') && !it.design; })) { msgEl.textContent = L().artMissing; return; }
     paying = true; btn.disabled = true; msgEl.textContent = L().checkoutGo;
     var fail = function (text) { msgEl.textContent = text; paying = false; btn.disabled = false; };
     fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: cartItems(list), lang: lang }) })
@@ -645,7 +681,7 @@
   }
   function saveDesign(it, list) {
     return Promise.all(list.map(uploadFile)).then(function (urls) {
-      var d = { id: it.id, size: it.size, font: it.font, nombre: it.nombre, numero: it.numero, texto: it.texto, place: it.place,
+      var d = { id: it.id, size: it.size, color: it.color, font: it.font, nombre: it.nombre, numero: it.numero, texto: it.texto, place: it.place,
         files: list.map(function (lg, i) { return { url: urls[i], side: lg.side || 'front', x: lg.x, y: lg.y, w: lg.w }; }) };
       return fetch('/api/designs', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
     }).then(function (r) { if (!r.ok) throw new Error('save ' + r.status); return r.json(); }).then(function (j) { if (!j.id) throw new Error('save'); return j.id; });
@@ -654,22 +690,42 @@
   $('add').addEventListener('click', function () {
     if (saving) return;
     var p = cur(), list = arts().slice();
-    var it = { id: p.id, size: st.size[p.id] || p.sizes[0], files: list.length, qty: 1 };
+    var it = { id: p.id, size: sizeOf(p), files: list.length, qty: 1 };
+    if (!it.size) { $('addMsg').textContent = L().pickSize; return; }
+    if (p.id === 'jersey' && st.font === 'own' && !list.length) { $('addMsg').textContent = L().needArt; return; }
     if (p.id === 'jersey') { it.font = st.font; if (st.font !== 'own') { it.nombre = st.nombre; it.numero = st.numero; var mv = moved(); if (mv) it.place = mv; } }
+    if (p.colors) it.color = colorOf(p);
     if (p.id === 'ball') it.texto = st.texto;
     var put = function (note) {
-      var key = function (x) { return [x.id, x.size, x.files, x.nombre, x.numero, x.texto, x.font, JSON.stringify(x.place || ''), x.design || ''].join('|'); };
+      var key = function (x) { return [x.id, x.color || '', x.size, x.files, x.nombre, x.numero, x.texto, x.font, JSON.stringify(x.place || ''), x.design || ''].join('|'); };
       var same = it.design ? null : st.cart.filter(function (x) { return !x.design && key(x) === key(it); })[0];
       if (same) same.qty += 1; else st.cart.push(it);
       $('addMsg').textContent = L().added + L().p[p.id].name + '.' + (note ? ' ' + note : '');
       commit(); openBag(true);
     };
     saving = true; $('add').disabled = true; $('addMsg').textContent = L().saving;
-    saveDesign(it, list).then(function (id) { it.design = id; put(''); }, function () { put(L().notSaved); })
+    saveDesign(it, list).then(function (id) { it.design = id; put(''); }, function () {
+      // Without the saved design we would never see the files or the placement, so do not sell the piece.
+      if (list.length) $('addMsg').textContent = L().artFailed;
+      else if (it.place) $('addMsg').textContent = L().placeFailed;
+      else put('');
+    })
       .then(function () { saving = false; $('add').disabled = false; });
   });
 
-  $('news').addEventListener('submit', function (e) { e.preventDefault(); $('newsMsg').textContent = L().subscribed; });
+  var joining = false;
+  $('news').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (joining) return;
+    var out = $('newsMsg');
+    joining = true; out.textContent = L().subSending;
+    fetch('/api/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: $('email').value, lang: lang }) })
+      .then(function (r) {
+        out.textContent = r.ok ? L().subscribed : r.status === 400 ? L().subBad : L().subErr;
+        if (r.ok) $('email').value = '';
+      }, function () { out.textContent = L().subErr; })
+      .then(function () { joining = false; });
+  });
   $('contactForm').addEventListener('submit', function (e) {
     e.preventDefault();
     if (!CONTACT_EMAIL) { $('cOut').textContent = L().cSoon; return; }
@@ -689,11 +745,11 @@
       var a = el('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener';
       q.appendChild(a); box.appendChild(q);
     });
-    if (REELS.length) { var sc = el('script'); sc.async = true; sc.src = 'https://www.instagram.com/embed.js'; document.body.appendChild(sc); }
+    if (HAS_HOME && REELS.length) { var sc = el('script'); sc.async = true; sc.src = 'https://www.instagram.com/embed.js'; document.body.appendChild(sc); }
   })();
 
   ['frontImg', 'backImg'].forEach(function (id) { $(id).addEventListener('load', function () { render(); }); });
-  if (HAS_DESIGN) { var mp = /[?&]p=(jersey|cap|ball)/.exec(window.location.search); if (mp) st.prod = mp[1]; }
+  if (HAS_DESIGN) { var mp = /[?&]p=(jersey|cap|ball)/.exec(window.location.search); if (mp) st.prod = mp[1]; var mc = /[?&]c=([a-z-]+)/.exec(window.location.search); if (mc && cur().colors && cur().colors.indexOf(mc[1]) >= 0) st.color[st.prod] = mc[1]; }
   applyLang();
   if (HAS_DESIGN && document.fonts && document.fonts.ready) document.fonts.ready.then(function () { render(); });
 })();

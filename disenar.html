@@ -11,7 +11,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Design a Custom Kids Baseball Jersey, Cap or Baseball | Little Dugout</title>
-<meta name="description" content="Design your own kids baseball jersey, trucker cap or engraved baseball: add a name, number and logo, preview it and order. Made to order.">
+<meta name="description" content="Design your own kids baseball jersey, baseball cap or engraved baseball: add a name, number and logo, preview it and order. Made to order.">
 <link rel="canonical" href="https://www.littledugout.com/disenar">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="Little Dugout">
@@ -27,7 +27,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="es_US">
 <meta property="og:title" content="Design a Custom Kids Baseball Jersey, Cap or Baseball | Little Dugout">
-<meta property="og:description" content="Design your own kids baseball jersey, trucker cap or engraved baseball: add a name, number and logo, preview it and order. Made to order.">
+<meta property="og:description" content="Design your own kids baseball jersey, baseball cap or engraved baseball: add a name, number and logo, preview it and order. Made to order.">
 <meta property="og:url" content="https://www.littledugout.com/disenar">
 <meta property="og:image" content="https://www.littledugout.com/img/little-dugout-kids-baseball-apparel.jpg">
 <meta property="og:image:alt" content="Little Dugout: custom baseball jerseys, caps and tees for kids">
@@ -35,7 +35,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Design a Custom Kids Baseball Jersey, Cap or Baseball | Little Dugout">
-<meta name="twitter:description" content="Design your own kids baseball jersey, trucker cap or engraved baseball: add a name, number and logo, preview it and order. Made to order.">
+<meta name="twitter:description" content="Design your own kids baseball jersey, baseball cap or engraved baseball: add a name, number and logo, preview it and order. Made to order.">
 <meta name="twitter:image" content="https://www.littledugout.com/img/little-dugout-kids-baseball-apparel.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,6 +60,7 @@
     <div class="total" id="bagTotal"><span data-i18n="subtotal"></span><span id="bagSum"></span></div>
     <p class="note" id="bagCustomNote" data-i18n="customNote" hidden></p>
     <p class="note" data-i18n="checkoutSoon"></p>
+    <p class="note"><a href="/returns" data-i18n="bagPolicy"></a></p>
     <button class="cta" id="checkoutBtn" type="button" data-i18n="checkout"></button>
     <p class="msg" id="bagMsg" role="status" aria-live="polite"></p>
     <button class="linkbtn caps u" id="bagClear" type="button" data-i18n="bagClear"></button>
@@ -101,11 +102,13 @@
           <div><button class="linkbtn caps u" id="logoRemove" type="button" data-i18n="logoRemove"></button></div>
         </div>
       </div>
-      <div class="field" role="group" data-i18n-aria="size"><div class="label" data-i18n="size"></div><div class="chips" id="sizes"></div></div>
+      <div class="field" id="fColor" role="group" data-i18n-aria="colorsLbl" hidden><div class="label" data-i18n="stColors"></div><div class="chips" id="colors"></div></div>
+      <div class="field" role="group" data-i18n-aria="size"><div class="label" data-i18n="size"></div><div class="chips" id="sizes"></div><a class="szlink" href="/size-guide" data-i18n="sizeHelp"></a></div>
       <button class="cta" id="add" type="button"></button>
       <div class="msg" id="addMsg" aria-live="polite" style="min-height:22px"></div>
     </div>
     <div class="stagecol">
+      <div class="viewer">
       <div class="stage" id="stage">
         <div class="spin" id="spin">
           <div class="face" id="front">
@@ -126,6 +129,7 @@
         <input id="angle" type="range" min="0" max="360" step="1" value="0">
         <button class="linkbtn caps u" id="toBack" type="button" data-i18n="back"></button>
       </div>
+      </div>
       <p class="note" data-i18n="previewNote"></p>
     </div>
   </div>
@@ -140,8 +144,8 @@
       <div class="msg" id="newsMsg" aria-live="polite"></div>
     </div>
     <nav data-i18n-aria="shop"><div class="label" data-i18n="shop"></div><a href="/#tees" data-i18n="navTees"></a><a href="/#products" data-i18n="navProducts"></a><a href="/disenar" data-i18n="navDesign"></a><a href="/#contact" data-i18n="navContact"></a></nav>
-    <nav data-i18n-aria="helpNav"><div class="label" data-i18n="helpNav"></div><a href="#top" data-i18n="sizeGuide"></a><a href="#top" data-i18n="shipping"></a><a href="#top" data-i18n="returns"></a></nav>
-    <nav data-i18n-aria="more"><div class="label" data-i18n="more"></div><a href="#top" data-i18n="terms"></a><a href="#top" data-i18n="privacy"></a><a href="https://www.instagram.com/lucabaseball15/">Instagram</a></nav>
+    <nav data-i18n-aria="helpNav"><div class="label" data-i18n="helpNav"></div><a href="/size-guide" data-i18n="sizeGuide"></a><a href="/shipping" data-i18n="shipping"></a><a href="/returns" data-i18n="returns"></a></nav>
+    <nav data-i18n-aria="more"><div class="label" data-i18n="more"></div><a href="/terms" data-i18n="terms"></a><a href="/privacy" data-i18n="privacy"></a><a href="https://www.instagram.com/lucabaseball15/">Instagram</a></nav>
   </div>
   <div class="wrap legal"><div class="brand"><img src="img/logo-reverse.svg" alt="Little Dugout" width="88" height="52"></div><div data-i18n="legal"></div><a class="powered" href="https://dynastycustom.com/" target="_blank" rel="noopener"><span data-i18n="poweredBy"></span> <b>Dynasty Custom</b></a></div>
 </footer>
